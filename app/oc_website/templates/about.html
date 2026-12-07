@@ -90,9 +90,12 @@ favor quality over speed.</p>
 </p>
 
 
-<p>Our releases should hash to checksums in form of <code>XXXXYZZZ</code>,
-where <code>XXXX</code> is magic content hash, <code>Y</code> is release
-version and <code>ZZZ</code> is the episode number.</p>
+<p>The checksum in the name of our releases is the file's CRC32, so you
+can check your download against it. A fixed release says so next to the
+episode number, as in <code>[OldCastle] Title - 05v2 [CRC32].mkv</code>.
+Our older releases carry the version in the checksum instead, which
+reads <code>XXXXYZZZ</code>: <code>Y</code> is the version and
+<code>ZZZ</code> the episode number.</p>
 
 <p><a href='{% url 'featured_images' %}'>Here</a> you can see previous featured images.</p>
 {% endblock %}
