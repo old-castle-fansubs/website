@@ -109,3 +109,34 @@ def test_add_release_check_saves_nothing(
     assert not ProjectRelease.objects.exists()
     project.refresh_from_db()
     assert not project.is_visible
+
+
+@pytest.mark.django_db
+def test_add_release_refuses_a_known_torrent(
+    project: Project, tmp_path: Path
+) -> None:
+    call_command("add_release", str(write_release(tmp_path, [MAGNET])))
+    path = write_release(
+        tmp_path, [MAGNET.upper().replace("MAGNET", "magnet")]
+    )
+    data = json.loads(path.read_text())
+    data["release_date"] = "2026-12-21T18:00:00+01:00"
+    path.write_text(json.dumps(data))
+
+    with pytest.raises(CommandError, match="already has this torrent"):
+        call_command("add_release", str(path), "--check")
+    assert ProjectRelease.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_add_release_new_torrent_for_the_same_project(
+    project: Project, tmp_path: Path
+) -> None:
+    call_command("add_release", str(write_release(tmp_path, [MAGNET])))
+    path = write_release(tmp_path, ["magnet:?xt=urn:btih:" + "cd" * 20])
+    data = json.loads(path.read_text())
+    data["release_date"] = "2026-12-21T18:00:00+01:00"
+    path.write_text(json.dumps(data))
+
+    call_command("add_release", str(path))
+    assert ProjectRelease.objects.count() == 2
