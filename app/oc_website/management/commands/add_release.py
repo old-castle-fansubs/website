@@ -1,5 +1,6 @@
 import argparse
 import json
+import re
 import sys
 from datetime import datetime
 from typing import Any
@@ -16,21 +17,44 @@ from oc_website.models import (
 )
 
 
+def get_btihs(urls: list[str]) -> list[str]:
+    return [
+        match.group(1).lower()
+        for url in urls
+        if (match := re.search(r"btih:([0-9a-f]{40})", url, flags=re.I))
+    ]
+
+
 def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
     """Create the release described by data, or add new links to it.
 
     Running it again for the same project and release date adds only the
     links the release doesn't have yet, so a publish that failed half way
-    can be retried.
+    can be retried. A torrent the site already has under another release
+    is refused, so nothing is released twice.
     """
     try:
         project = Project.objects.get(title=data["project"])
     except Project.DoesNotExist:
         raise CommandError(f'no project titled "{data["project"]}"') from None
 
+    release_date = datetime.fromisoformat(data["release_date"])
+    for btih in get_btihs(data["links"]):
+        if (
+            existing := ProjectRelease.objects.filter(
+                links__url__icontains=f"btih:{btih}"
+            )
+            .exclude(project=project, release_date=release_date)
+            .first()
+        ):
+            raise CommandError(
+                f"the site already has this torrent: {existing} "
+                f"(#{existing.pk})"
+            )
+
     release, created = ProjectRelease.objects.get_or_create(
         project=project,
-        release_date=datetime.fromisoformat(data["release_date"]),
+        release_date=release_date,
         defaults={"is_visible": True},
     )
 
@@ -79,7 +103,8 @@ class Command(BaseCommand):
     }
 
 The project is looked up by title. Running it again for the same project
-and release date only adds the links the release doesn't have yet.
+and release date only adds the links the release doesn't have yet, and a
+torrent the site already has under another release is refused.
 
 With --check nothing is saved: it only reports what it would do.
 """
