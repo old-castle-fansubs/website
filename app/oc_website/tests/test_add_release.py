@@ -1,0 +1,111 @@
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+import pytest
+from django.core.management import call_command
+from django.core.management.base import CommandError
+
+from oc_website.models import Project, ProjectRelease
+
+MAGNET = "magnet:?xt=urn:btih:" + "ab" * 20
+NYAA = "https://nyaa.si/view/1"
+
+
+@pytest.fixture(name="project")
+def fixture_project() -> Project:
+    return Project.objects.create(
+        title="Cuore",
+        slug="cuore",
+        status="finished",
+        synopsis="Heart.",
+        is_visible=False,
+        big_image="projects/big/cuore.jpg",
+        small_image="projects/small/cuore.jpg",
+    )
+
+
+def write_release(tmp_path: Path, links: list[str]) -> Path:
+    path = tmp_path / "release.json"
+    path.write_text(
+        json.dumps(
+            {
+                "project": "Cuore",
+                "release_date": "2026-12-14T18:00:00+01:00",
+                "links": links,
+                "files": [
+                    {
+                        "file_name": "[OldCastle] Cuore - 01 [14061001].mkv",
+                        "file_version": 1,
+                        "episode_number": 1,
+                        "episode_title": "The new school",
+                        "languages": ["en", "pl"],
+                    },
+                    {
+                        "file_name": "[OldCastle] Cuore - 02 [B3901002].mkv",
+                        "file_version": 1,
+                        "episode_number": 2,
+                        "episode_title": None,
+                        "languages": ["en"],
+                    },
+                ],
+            }
+        )
+    )
+    return path
+
+
+@pytest.mark.django_db
+def test_add_release(project: Project, tmp_path: Path) -> None:
+    call_command("add_release", str(write_release(tmp_path, [MAGNET])))
+
+    release = ProjectRelease.objects.get()
+    assert release.project == project
+    assert release.is_visible
+    assert release.release_date == datetime(
+        2026, 12, 14, 17, tzinfo=timezone.utc
+    )
+    assert release.btih == "ab" * 20
+    files = list(release.files.all())
+    assert [file.episode_number for file in files] == [1, 2]
+    assert files[0].episode_title == "The new school"
+    assert sorted(files[0].languages.values_list("name", flat=True)) == [
+        "en",
+        "pl",
+    ]
+    project.refresh_from_db()
+    assert project.is_visible
+
+
+@pytest.mark.django_db
+def test_add_release_again_adds_only_new_links(
+    project: Project, tmp_path: Path
+) -> None:
+    call_command("add_release", str(write_release(tmp_path, [MAGNET])))
+    call_command("add_release", str(write_release(tmp_path, [MAGNET, NYAA])))
+
+    release = ProjectRelease.objects.get()
+    assert set(release.links.values_list("url", flat=True)) == {
+        MAGNET,
+        NYAA,
+    }
+    assert release.files.count() == 2
+
+
+@pytest.mark.django_db
+def test_add_release_unknown_project(tmp_path: Path) -> None:
+    with pytest.raises(CommandError, match="no project titled"):
+        call_command("add_release", str(write_release(tmp_path, [])))
+
+
+@pytest.mark.django_db
+def test_add_release_check_saves_nothing(
+    project: Project, tmp_path: Path
+) -> None:
+    call_command(
+        "add_release", str(write_release(tmp_path, [MAGNET])), "--check"
+    )
+
+    assert not ProjectRelease.objects.exists()
+    project.refresh_from_db()
+    assert not project.is_visible
