@@ -1,6 +1,6 @@
 <h1 class='fancy-title'><span>{{ title }}</span></h1>
 {% if not projects|length %}
-  Nothing… yet!
+  <p class='empty'>Nothing… yet!</p>
 {% endif %}
 <ul class='projects'>
   {% for project in projects %}

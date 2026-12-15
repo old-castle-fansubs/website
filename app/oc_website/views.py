@@ -6,7 +6,8 @@ from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import Http404, HttpRequest, HttpResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.urls import reverse
 from django.utils import timezone
 
 from oc_website.models import (
@@ -19,6 +20,7 @@ from oc_website.models import (
 from oc_website.taxonomies import ProjectStatus
 
 MAX_GUESTBOOK_COMMENTS_PER_PAGE = 10
+NEWS_PER_PAGE = 5
 MAX_ANIME_REQUESTS_PER_PAGE = 10
 
 
@@ -44,15 +46,15 @@ def staff_only(
 
 
 def view_home(request: HttpRequest) -> HttpResponse:
-    featured_image = FeaturedImage.objects.filter(
-        feature_date__lte=timezone.now()
-    ).first()
+    paginator = Paginator(
+        News.objects.filter(publication_date__lte=timezone.now()),
+        NEWS_PER_PAGE,
+    )
+    page = paginator.get_page(get_page_number(request))
     return render(
         request,
-        "home.html",
-        context=dict(
-            featured_image=featured_image,
-        ),
+        "news.html",
+        context=dict(news_entries=page.object_list, page=page, single=False),
     )
 
 
@@ -95,17 +97,22 @@ def view_about(request: HttpRequest) -> HttpResponse:
 def view_news(
     request: HttpRequest, news_id: Optional[int] = None
 ) -> HttpResponse:
-    if news_id:
-        news_entries = News.objects.filter(pk=news_id)
-    else:
-        news_entries = News.objects.filter(
-            publication_date__lte=timezone.now()
-        )
+    if not news_id:
+        # The news list is the home page now; keep old links working.
+        return redirect(reverse("home") + _query(request))
+    news_entries = News.objects.filter(pk=news_id)
+    if not news_entries:
+        raise Http404("News does not exist")
     return render(
         request,
         "news.html",
-        context=dict(news_entries=news_entries),
+        context=dict(news_entries=news_entries, single=True),
     )
+
+
+def _query(request: HttpRequest) -> str:
+    query = request.GET.urlencode()
+    return f"?{query}" if query else ""
 
 
 def view_featured_images(request: HttpRequest) -> HttpResponse:

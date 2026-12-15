@@ -10,40 +10,105 @@
   <link rel='icon' href='{% static 'favicon.ico' %}' type='image/x-icon'/>
   <link rel='preload' href='{% static 'style.css' %}?{% deployment_id %}' as='style'/>
   <link rel='preload' href='{% static 'comments.css' %}?{% deployment_id %}' as='style'/>
-  <link rel='preload' href='{% static 'img/blue.jpg' %}' as='image' type='image/jpeg'/>
-  <link rel='preload' href='{% static 'img/stone.jpg' %}' as='image' type='image/jpeg'/>
-  <link rel='preload' href='{% static 'fonts/unifrakturcook-700-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
-  <link rel='preload' href='{% static 'fonts/roboto-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='{% static 'img/ui/sky-banner.webp' %}' as='image' type='image/webp'/>
+  <link rel='preload' href='{% static 'fonts/eb-garamond-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='{% static 'fonts/eb-garamond-italic-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
   <link rel='stylesheet' href='{% static 'fonts/fonts.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'style.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'comments.css' %}?{% deployment_id %}'/>
   {% endblock %}
 </head>
 <body id='{% block id %}{% endblock %}'>
-  <main>
+  {% with here=request.resolver_match.url_name %}
+  <div id='page'>
     <header id='top-header'>
-      <h1>
-        <a href='{% url 'home' %}'>
-          Old Castle<br/>
-          <small>fansub group</small>
-        </a>
-      </h1>
+      <div id='sky'>
+        <img class='castle' src='{% static 'img/ui/cloud-castle.webp' %}' width='900' height='416' alt=''/>
+        <img class='lily' src='{% static 'img/sheet/lily-dreamy.webp' %}' width='410' height='343' alt=''/>
+        <h1>
+          <a href='{% url 'home' %}'>Old Castle <small>fansub group</small></a>
+        </h1>
+      </div>
       <nav id='top-nav'>
         <ul>
-          <li><a href='{% url 'home' %}'>Home</a></li>
-          <li><a href='{% url 'news' %}'>News</a></li>
-          <li><a href='{% url 'projects' %}'>Releases</a></li>
-          {% if user.is_staff %}
-          <li><a href='{% url 'guest_book' %}'>Guest book</a></li>
-          <li><a href='{% url 'anime_requests' %}'>Requests</a></li>
-          {% endif %}
-          <li><a href='{% url 'about' %}'>About</a></li>
+          <li><a href='{% url 'home' %}'{% if here == 'home' or here == 'news' %} aria-current='page'{% endif %}>Home</a></li>
+          <li><a href='{% url 'projects' %}'{% if here == 'projects' or here == 'project' %} aria-current='page'{% endif %}>Releases</a></li>
+          <li><a href='{% url 'about' %}'{% if here == 'about' %} aria-current='page'{% endif %}>About</a></li>
         </ul>
       </nav>
     </header>
-    <div id='content'>
-      {% block content %}{% endblock %}
+
+    <div id='columns'>
+      <aside id='sidebar'>
+        {% with releases=sidebar_latest_releases %}
+        {% if releases %}
+        <section class='latest'>
+          <h2>Latest releases</h2>
+          <ul>
+            {% for release in releases %}
+            <li>
+              <a href='{% url 'project' release.project.slug %}'>{{ release.project.title|striptags }}</a>
+              <small>{% if release.episodes %}{{ release.episodes }} · {% endif %}{{ release.date|date:'M j, Y' }}</small>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        {% with status=sidebar_status %}
+        <section class='status'>
+          <h2>Status</h2>
+          <dl>
+            <dt>Ongoing</dt><dd>{{ status.ongoing }}</dd>
+            <dt>Finished</dt><dd>{{ status.finished }}</dd>
+            <dt>Releases</dt><dd>{{ status.releases }}</dd>
+          </dl>
+        </section>
+        {% endwith %}
+
+        {% with featured=sidebar_featured_image %}
+        {% if featured %}
+        <section class='featured'>
+          <h2>Featured</h2>
+          <a href='{% url 'featured_images' %}' title='Previously featured images'>
+            <img src='{{ featured.image.url }}' alt='Featured image from {{ featured.feature_date|date }}'/>
+          </a>
+        </section>
+        {% endif %}
+        {% endwith %}
+
+        <section>
+          <h2>Links</h2>
+          <ul>
+            <li><a href='{% url 'featured_images' %}'>Featured images</a></li>
+            <li><a href='https://southwindsubs.wordpress.com/'>South Wind Subs</a></li>
+            <li><a href='https://johnnyenglishsubs.wordpress.com/'>Johnny English Subs</a></li>
+            <li><a href='mailto:contact@oldcastle.moe'>Contact</a></li>
+          </ul>
+        </section>
+        {% if user.is_staff %}
+        <section>
+          <h2>Staff</h2>
+          <ul>
+            <li><a href='{% url 'guest_book' %}'{% if here == 'guest_book' %} aria-current='page'{% endif %}>Guest book</a></li>
+            <li><a href='{% url 'anime_requests' %}'{% if here == 'anime_requests' or here == 'anime_request' %} aria-current='page'{% endif %}>Requests</a></li>
+            <li><a href='{% url 'admin:index' %}'>Admin</a></li>
+          </ul>
+        </section>
+        {% endif %}
+      </aside>
+
+      <main id='content'>
+        {% block content %}{% endblock %}
+      </main>
     </div>
-  </main>
+
+    <footer id='bottom'>
+      <img class='garland' src='{% static 'img/ui/garland.webp' %}' width='948' height='171' alt=''/>
+      <span>Old Castle Fansub Group</span>
+    </footer>
+  </div>
+  {% endwith %}
 </body>
 </html>

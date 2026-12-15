@@ -1,12 +1,14 @@
 {% extends "base.html" %}
-{% block title %}News{% endblock %}
+{% block title %}{% if single %}{{ news_entries.0.title }}{% else %}News{% endif %}{% endblock %}
 {% block id %}news{% endblock %}
 {% block content %}
 <h1 class='fancy-title'><span>News</span></h1>
 
 {% for news_entry in news_entries %}
-  <div class='news'>
-    <h2 class='fancy-title'><span>{{ news_entry.title }}</span></h2>
+  <article class='news'>
+    <h2 class='fancy-title'>
+      <a href='{% url 'news' news_entry.pk %}'>{{ news_entry.title }}</a>
+    </h2>
     <div class='date'>
       {{ news_entry.publication_date }} by {{ news_entry.author }}
     </div>
@@ -15,7 +17,10 @@
 
     <div class='clear'></div>
     <hr/>
-  </div>
+  </article>
 {% endfor %}
 
+{% if not single and page.paginator.num_pages > 1 %}
+  {% include 'pager.html' %}
+{% endif %}
 {% endblock %}

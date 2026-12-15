@@ -4,22 +4,26 @@
 }
 
 .comment {
+  position: relative;
   display: flex;
   width: 100%;
   margin-top: 0.75em;
-  padding-top: 0.75em;
+  padding-top: 1.75em;
 }
-.comment,
-.follow-up > .comment {
-  border-top: 5px solid transparent;
-  border-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA8AAAAPCAYAAAA71pVKAAAAFUlEQVR4AWMgEjigC4xqpAUYBaMAALsAAUGk8YXgAAAAAElFTkSuQmCC")
-    5 round;
+.comment::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.comment.preview::before {
+  display: none;
 }
 
 .comment.preview {
   margin-top: 0;
   padding-top: 0;
-  border: none;
 }
 
 .comment > .avatar,
@@ -65,7 +69,6 @@
   font-weight: bold;
 }
 .comment > .text-wrapper > .text blockquote {
-  border-left: 3px solid var(--blockquote-border-color);
   background: var(--blockquote-background-color);
   margin: 1em 0;
   padding: 0.1em 0.1em 0.1em 0.5em;

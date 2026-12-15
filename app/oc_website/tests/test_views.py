@@ -82,7 +82,7 @@ def fixture_content() -> dict[str, int]:
     "url",
     [
         "/",
-        "/news/",
+        "/?page=2",
         "/news/{news}/",
         "/about/",
         "/projects/",
@@ -162,7 +162,29 @@ def test_admin_list_renders(
 
 
 @pytest.mark.django_db
+def test_news_list_redirects_home(client: Client) -> None:
+    response = client.get("/news/?page=2")
+    assert response.status_code == 302
+    assert response["Location"] == "/?page=2"
+
+
+@pytest.mark.django_db
+def test_home_lists_news_and_sidebar(
+    content: dict[str, int], client: Client
+) -> None:
+    response = client.get("/")
+    assert b"Hello" in response.content
+    assert b"Latest releases" in response.content
+    assert b"ep. 1" in response.content
+
+
+@pytest.mark.django_db
+def test_missing_news_is_404(client: Client) -> None:
+    assert client.get("/news/999/").status_code == 404
+
+
+@pytest.mark.django_db
 def test_home_without_featured_image(client: Client) -> None:
     response = client.get("/")
     assert response.status_code == 200
-    assert b"id='featured'" not in response.content
+    assert b"class='featured'" not in response.content
