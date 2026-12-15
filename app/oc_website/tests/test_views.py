@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+from typing import Any
 
 import pytest
 from django.contrib.auth.models import User
@@ -17,6 +18,7 @@ from oc_website.models import (
     ProjectRelease,
     ProjectReleaseFile,
     ProjectReleaseLink,
+    ProjectScreenshot,
 )
 
 PAST = datetime(2021, 12, 1, tzinfo=timezone.utc)
@@ -35,9 +37,7 @@ def fixture_content() -> dict[str, int]:
     ProjectExternalLink.objects.create(
         project=project, url="https://anidb.net/anime/1"
     )
-    release = ProjectRelease.objects.create(
-        project=project, release_date=PAST
-    )
+    release = ProjectRelease.objects.create(project=project, release_date=PAST)
     ProjectReleaseLink.objects.create(
         release=release, url="magnet:?xt=urn:btih:" + "ab" * 20
     )
@@ -91,7 +91,9 @@ def fixture_content() -> dict[str, int]:
         "/admin/login/",
     ],
 )
-def test_page_renders(content: dict[str, int], client: Client, url: str) -> None:
+def test_page_renders(
+    content: dict[str, int], client: Client, url: str
+) -> None:
     response = client.get(url.format(**content))
     assert response.status_code == 200
 
@@ -107,9 +109,7 @@ STAFF_URLS = [
 @pytest.fixture(name="staff_client")
 def fixture_staff_client(client: Client) -> Client:
     client.force_login(
-        User.objects.create(
-            username="admin", is_staff=True, is_superuser=True
-        )
+        User.objects.create(username="admin", is_staff=True, is_superuser=True)
     )
     return client
 
@@ -184,7 +184,85 @@ def test_missing_news_is_404(client: Client) -> None:
 
 
 @pytest.mark.django_db
-def test_home_without_featured_image(client: Client) -> None:
+def test_empty_site_has_no_archive_pick(client: Client) -> None:
     response = client.get("/")
     assert response.status_code == 200
-    assert b"class='featured'" not in response.content
+    assert b"From the archive" not in response.content
+
+
+@pytest.mark.django_db
+def test_archive_pick_shows_a_finished_project(
+    content: dict[str, int], client: Client
+) -> None:
+    Project.objects.update(status="finished")
+    response = client.get("/")
+    assert b"From the archive" in response.content
+    assert b"/project/glass-mask/" in response.content
+
+
+@pytest.mark.django_db
+def test_archive_pick_shows_the_tagline_whole(
+    content: dict[str, int], client: Client
+) -> None:
+    Project.objects.update(status="finished", tagline="Maya wants to act.")
+    response = client.get("/")
+    assert b"Maya wants to act." in response.content
+    assert b"An actress" not in response.content
+
+
+@pytest.mark.django_db
+def test_archive_pick_prefers_a_project_with_a_still(
+    content: dict[str, int], client: Client
+) -> None:
+    Project.objects.update(status="finished", slug="cuore")
+    response = client.get("/")
+    assert b"img/stills/cuore/" in response.content
+
+
+@pytest.mark.django_db
+def test_status_mentions_hiatus_only_without_ongoing_projects(
+    content: dict[str, int], client: Client
+) -> None:
+    assert b"indefinite hiatus" not in client.get("/").content
+    Project.objects.update(status="finished")
+    assert b"indefinite hiatus" in client.get("/").content
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize(
+    ("choice", "picture"),
+    [
+        ("chin", b"img/stone/mascot-chin.webp"),
+        ("sniff", b"img/stone/mascot-sniff.webp"),
+        ("nonsense", b"img/stone/mascot-chin.webp"),
+    ],
+)
+def test_header_mascot_follows_setting(
+    client: Client, settings: Any, choice: str, picture: bytes
+) -> None:
+    settings.MASCOT = choice
+    response = client.get("/")
+    assert picture in response.content
+
+
+@pytest.mark.django_db
+def test_random_mascot_is_one_of_them(client: Client, settings: Any) -> None:
+    settings.MASCOT = "random"
+    content = client.get("/").content
+    assert b"mascot-chin" in content or b"mascot-sniff" in content
+
+
+@pytest.mark.django_db
+def test_project_shows_its_screenshots(
+    content: dict[str, int], client: Client
+) -> None:
+    project = Project.objects.get()
+    assert b"Screenshots" not in client.get("/project/glass-mask/").content
+    ProjectScreenshot.objects.create(
+        project=project, image="projects/screenshots/glass-mask-0.webp"
+    )
+    response = client.get("/project/glass-mask/")
+    assert b"Screenshots" in response.content
+    assert (
+        b"/uploads/projects/screenshots/glass-mask-0.webp" in response.content
+    )

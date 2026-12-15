@@ -58,6 +58,8 @@ class Project(models.Model):
         max_length=30, choices=ProjectStatus.get_choices()
     )
     synopsis = models.TextField()
+    # One line for places too small for the synopsis, like the sidebar.
+    tagline = models.CharField(max_length=120, blank=True)
     notes = models.TextField(null=True, blank=True)
     takedown_request = models.CharField(blank=True, null=True, max_length=100)
     is_visible = models.BooleanField(default=True)
@@ -81,6 +83,23 @@ class Project(models.Model):
 
     def __str__(self) -> str:
         return self.title
+
+
+class ProjectScreenshot(models.Model):
+    """A frame from one of the project's releases, subtitles and all, at the
+    release's own resolution."""
+
+    project = models.ForeignKey(
+        Project, on_delete=models.CASCADE, related_name="screenshots"
+    )
+    image = models.FileField(upload_to="projects/screenshots/")
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "pk"]
+
+    def __str__(self) -> str:
+        return f"{self.project} screenshot {self.order}"
 
 
 class ProjectExternalLink(models.Model):
@@ -109,6 +128,22 @@ class ProjectRelease(models.Model):
         return list(
             OrderedDict.fromkeys(sum((f.languages for f in self.files), []))
         )
+
+    @property
+    def episodes(self) -> str:
+        """The episode range the release covers, like "ep. 1–26"."""
+        numbers = sorted(
+            {
+                file.episode_number
+                for file in self.files.all()
+                if file.episode_number is not None
+            }
+        )
+        if not numbers:
+            return ""
+        if len(numbers) == 1:
+            return f"ep. {numbers[0]}"
+        return f"ep. {numbers[0]}–{numbers[-1]}"
 
     @property
     def btih(self) -> Optional[str]:

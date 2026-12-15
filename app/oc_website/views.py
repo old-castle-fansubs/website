@@ -20,7 +20,7 @@ from oc_website.models import (
 from oc_website.taxonomies import ProjectStatus
 
 MAX_GUESTBOOK_COMMENTS_PER_PAGE = 10
-NEWS_PER_PAGE = 5
+NEWS_PER_PAGE = 3
 MAX_ANIME_REQUESTS_PER_PAGE = 10
 
 
@@ -32,7 +32,7 @@ def get_page_number(request: HttpRequest) -> int:
 
 
 def staff_only(
-    view: Callable[..., HttpResponse]
+    view: Callable[..., HttpResponse],
 ) -> Callable[..., HttpResponse]:
     @functools.wraps(view)
     def wrapper(

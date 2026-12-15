@@ -22,6 +22,10 @@ SECRET_KEY = get_setting("SECRET_KEY")
 DEBUG = os.environ.get("DEBUG", "False").lower() in {"1", "true"}
 ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS", "*").split(",")
 
+# Which Lily the header shows: "chin" (chin on her gauntlets), "sniff"
+# (smelling her lily) or "random" (either, picked per page view).
+MASCOT = os.environ.get("MASCOT", "chin")
+
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
@@ -61,6 +65,7 @@ TEMPLATES = [
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
                 "oc_website.context_processors.sidebar",
+                "oc_website.context_processors.mascot",
             ],
         },
     },
@@ -122,4 +127,3 @@ MEDIA_ROOT = DATA_DIR / "uploads"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 FILE_UPLOAD_PERMISSIONS = 0o644
-

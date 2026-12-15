@@ -15,6 +15,7 @@ from oc_website.models import (
     ProjectRelease,
     ProjectReleaseFile,
     ProjectReleaseLink,
+    ProjectScreenshot,
 )
 
 
@@ -42,12 +43,18 @@ class ProjectExternalLinkInline(admin.StackedInline):
     model = ProjectExternalLink
 
 
+class ProjectScreenshotInline(admin.TabularInline):
+    model = ProjectScreenshot
+    extra = 0
+
+
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
     inlines = [
         ProjectExternalLinkInline,
+        ProjectScreenshotInline,
     ]
-    list_display = ["title", "slug", "status", "is_visible"]
+    list_display = ["title", "slug", "status", "is_visible", "tagline"]
     ordering = ["-is_visible", "status", "title"]
 
 

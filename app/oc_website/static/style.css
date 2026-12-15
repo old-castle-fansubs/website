@@ -1,45 +1,60 @@
 :root {
-  --ink: #1f2350;
-  --muted: #4d4a72;
-  --crimson: #a95676;
-  --crimson-dark: #7c3556;
+  --ink: #16205a;
+  --muted: #474d78;
+  --accent: #2c4fae;
 
-  --background-color: #dfe8fb;
-  --text-color: #1b1830;
-  --link-text-color: var(--crimson-dark);
-  --visited-link-text-color: #6a3a62;
-  --hovered-link-text-color: var(--crimson);
-  --input-background-color: #fffdfc;
-  --button-background-color-disabled: #c9c0c6;
+  --background-color: #ffffff;
+  --text-color: #1b1d33;
+  --link-text-color: #1d3f9a;
+  --visited-link-text-color: #4a3c8f;
+  --hovered-link-text-color: #3d6ad6;
+  --input-background-color: #fffdf8;
+  --button-background-color-disabled: #c9c6c0;
   --button-text-color-disabled: #6d6878;
-  --blockquote-background-color: rgba(169, 86, 118, 0.08);
+  --blockquote-background-color: rgba(44, 79, 174, 0.07);
 
   --serif: "EB Garamond", "Garamond", "Georgia", serif;
+  --blackletter: "UnifrakturCook", "Pirata One", serif;
 }
 
-/* Every frame, tab and ribbon below is art from img/ui, cut from the
-   frames sheet and drawn with border-image (9-slice): the borders they ride
-   on are transparent, so no CSS-drawn line shows anywhere. The slice
-   numbers are the size of each piece's corners in its image. */
+/* Every frame, button and rule below is art from img/stone, cut from the
+   generated asset sheets and drawn with border-image (9-slice) or as
+   backgrounds: the borders they ride on are transparent, so no CSS-drawn
+   line shows anywhere. The slice numbers are the size of each piece's
+   corners in its image. */
 
 html {
+  overflow-x: clip;
   font-size: 15pt;
   line-height: 1.55;
 }
 body {
   overflow-y: scroll;
   margin: 0;
-  padding: 1rem 0;
-  background: var(--background-color) url("img/ui/sky-texture.webp") repeat;
-  background-size: 640px;
+  padding: 0 0 0;
+  background: var(--background-color);
   color: var(--text-color);
   font-family: var(--serif);
+}
+
+/* The painted sky behind the header, fading into the white page. */
+body::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 34rem;
+  background: #c8d8f7 url("img/ui/sky-texture.webp") repeat;
+  background-size: 640px;
+  background-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, #000 35%, transparent);
+  pointer-events: none;
 }
 
 #page {
   container-type: inline-size;
   position: relative;
-  max-width: 1199px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
   box-sizing: border-box;
@@ -64,245 +79,349 @@ a:hover {
   color: var(--hovered-link-text-color);
 }
 
-/* Header: the sky banner in the ornate header frame, the cloud castle on
-   the right, and Lily in front of it all with her ears out of the top of
-   the frame. */
+/* Header: the blackletter wordmark on the left, the castle on its cloud in
+   the middle and Lily on the right, leaning on the stone nav bar. */
 #top-header {
   position: relative;
   z-index: 1;
 }
 #sky {
   position: relative;
-  aspect-ratio: 1100 / 175;
-  margin-top: 4.2rem;
-  border: 6px solid transparent;
-  border-image: url("img/ui/frame-header.webp") 95 92 / 38px 37px stretch;
-  background: url("img/ui/sky-banner.webp") center 70% / cover padding-box;
+  margin-top: 1.8rem;
+  height: 17cqw;
+  max-height: 13rem;
 }
-#sky img {
+#sky img,
+#sky .clouds {
   position: absolute;
   height: auto;
   pointer-events: none;
 }
-#sky .lily {
-  left: 4.5%;
-  bottom: -6px;
-  width: auto;
-  height: calc(100% + 4rem);
+#sky .clouds {
+  left: -2%;
+  right: -2%;
+  bottom: -3.4cqw;
+  height: 9cqw;
+  background: url("img/stone/clouds.webp") repeat-x left bottom / auto 100%;
+  /* The strip is cut flat along the bottom: fade it out where it shows
+     past the ends of the bar. */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 92%);
 }
 #sky .castle {
-  right: 3%;
-  bottom: 3%;
-  width: 26%;
+  left: 1%;
+  bottom: -0.5cqw;
+  width: 30%;
+}
+#sky .mascot {
+  right: 5%;
+  bottom: -1.2cqw;
+  width: auto;
+  height: 118%;
+}
+#sky .mascot-sniff {
+  scale: -1 1;
 }
 #sky h1 {
   position: absolute;
   z-index: 1;
   left: 50%;
-  top: 14%;
-  translate: -50% 0;
+  top: 50%;
+  translate: -50% -46%;
   margin: 0;
-  font-size: 6.2cqw;
-  font-style: italic;
-  font-weight: 600;
-  line-height: 1;
+  font-family: var(--blackletter);
+  text-align: center;
+  font-size: 7.4cqw;
+  font-weight: 700;
+  line-height: 0.95;
   white-space: nowrap;
 }
 #sky h1 a {
-  color: #26306b;
+  color: var(--ink);
   text-decoration: none;
-  text-shadow: 0 0 0.08em #fff8f4, 0 0 0.3em rgba(255, 248, 244, 0.9);
+  text-shadow: 0 0 0.06em #fff, 0 0 0.25em rgba(255, 255, 255, 0.95), 0 0 0.6em rgba(255, 255, 255, 0.6);
 }
 #sky h1 small {
   display: block;
-  margin-top: 0.35em;
-  font-size: 0.26em;
-  font-style: normal;
-  font-weight: 600;
-  letter-spacing: 0.45em;
-  text-align: center;
-  text-transform: uppercase;
+  font-size: 0.62em;
 }
 
+/* The nav bar is a stone ledge on corbels, built from its pieces at a
+   fixed height: end caps and as many corbel spans as fit between them. The
+   stone buttons stand on top of it and ivy hangs from both ends. */
+#page {
+  --bar: clamp(1.9rem, 3.9cqw, 2.9rem);
+}
 #top-nav {
   position: relative;
-  margin: -0.8rem 1.4rem 0;
+  z-index: 2;
+  padding-bottom: calc(var(--bar) * 0.92);
+}
+#top-nav .bar {
+  position: absolute;
+  inset: auto 0 0;
+}
+/* The ledge under the nav, built from its pieces. */
+.ledge {
+  display: flex;
+  height: var(--bar);
+  pointer-events: none;
+}
+.ledge i {
+  height: 100%;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  background-size: auto 100%;
+}
+.ledge i + i {
+  margin-left: -1px;
+}
+.ledge .cap-left {
+  width: calc(var(--bar) * 185 / 71);
+  background-image: url("img/stone/ledge-left.webp");
+}
+.ledge .cap-right {
+  width: calc(var(--bar) * 185 / 71);
+  background-image: url("img/stone/ledge-right.webp");
+}
+.ledge .span {
+  flex: 1;
+  background-image: url("img/stone/ledge-span.webp");
+  background-repeat: round no-repeat;
+}
+#top-nav::before,
+#top-nav::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--bar) * -1.1);
+  width: 7.5rem;
+  aspect-ratio: 1;
+  background: no-repeat top center / contain;
+  pointer-events: none;
+}
+#top-nav::before {
+  left: -2.4rem;
+  background-image: url("img/stone/ivy-left.webp");
+}
+#top-nav::after {
+  right: -2.4rem;
+  background-image: url("img/stone/ivy-right.webp");
 }
 #top-nav ul {
+  position: relative;
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
-  gap: 1rem;
+  gap: 0;
+  padding: 0 calc(var(--bar) * 0.3);
 }
 #top-nav li {
-  position: relative;
-  flex: 1;
-}
-#top-nav li + li::before {
-  content: "";
-  position: absolute;
-  left: -0.85rem;
-  top: 50%;
-  width: 0.7rem;
-  aspect-ratio: 85 / 88;
-  translate: 0 -50%;
-  background: url("img/ui/sparkle-crimson.webp") no-repeat center / contain;
+  flex: 1 1 0;
 }
 #top-nav a {
   display: block;
-  padding: 0 1.2rem 0.1rem;
+  padding: 0.1rem 1rem 0.2rem;
   border-style: solid;
   border-color: transparent;
-  border-width: 4px 0;
-  border-image: url("img/ui/tab.webp") 30 46 fill / 17px 26px stretch;
+  border-width: 6px 0;
+  border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px stretch;
+  font-family: var(--serif);
   font-size: 1.45rem;
-  font-style: italic;
   font-weight: 600;
-  line-height: 1.25;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
   text-align: center;
   white-space: nowrap;
   color: var(--ink);
   text-decoration: none;
 }
-#top-nav a:hover {
-  color: var(--crimson-dark);
+#top-nav a:hover,
+#top-nav a[aria-current] {
+  border-image-source: url("img/stone/button-active.webp");
+  color: #0c1446;
 }
 #top-nav a[aria-current] {
-  border-image-source: url("img/ui/tab-active.webp");
-  color: #fff8f4;
-  text-shadow: 0 1px 1px rgba(60, 10, 30, 0.45);
+  text-shadow: 0 0 0.3em rgba(255, 235, 190, 0.9);
 }
 
+/* Below the bar: the news in its framed paper panel and the sidebar's
+   boxes beside it. */
 #columns {
   display: grid;
-  grid-template-columns: 15rem minmax(0, 1fr);
-  gap: 1.25rem;
-  padding-top: 1.5rem;
+  grid-template-columns: 13.5rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "left content" "right content";
+  gap: 0 2rem;
+  align-items: start;
+  margin: 1.75rem 3.1% 0;
 }
 
-/* Paper panels: the paper fills the padding box, which begins where the
-   panel frame's line is drawn. */
-#sidebar,
 #content {
+  grid-area: content;
+}
+#sidebar-left {
+  grid-area: left;
+}
+#sidebar-right {
+  grid-area: right;
+  padding-top: 2rem;
+}
+.sidebar {
+  padding-top: 0;
+  font-size: 0.95rem;
+}
+/* Each sidebar section is its own framed box, its stone label sitting on
+   the box's top edge. */
+.sidebar section {
+  padding: 0 0.8rem 0.85rem;
   border: 4px solid transparent;
   border-image: url("img/ui/frame-panel.webp") 36 / 16px stretch;
-  background: url("img/ui/paper-texture.webp") repeat padding-box;
-  background-size: 512px;
+  /* Warm cream paper: the texture multiplied over a parchment tone, then
+     lifted with a light cream wash. */
+  background:
+    linear-gradient(#fff9eddd, #fff9eddd) padding-box,
+    #fff5e4 url("img/ui/paper-texture.webp") repeat padding-box;
+  background-size: auto, 512px;
+  background-blend-mode: normal, multiply;
 }
-
-#sidebar {
-  align-self: start;
-  padding: 1.25rem 0.9rem;
+.sidebar section + section {
+  margin-top: 2rem;
 }
-#sidebar section + section {
-  margin-top: 1.6rem;
-}
-#sidebar h2 {
-  width: 88%;
-  margin: 0 auto 0.6rem;
-  padding: 0 0 0.1rem;
+.sidebar h2 {
+  margin: 0.6rem -0.2rem 0.6rem;
+  padding: 0.1rem 1.7rem 0.15rem;
   border: 0 solid transparent;
-  border-image: url("img/ui/ribbon.webp") 22 52 fill / 0.6rem 1.6rem stretch;
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 600;
+  border-image: url("img/stone/label.webp") 18 22 fill / 9px 11px stretch;
   text-align: center;
-  color: var(--crimson-dark);
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
 }
-#sidebar ul {
+.sidebar ul {
   margin: 0;
   padding: 0 0 0 0.3rem;
   list-style: none;
 }
-#sidebar li {
+.sidebar li {
   margin: 0.2rem 0;
-  padding-left: 1.2rem;
-  background: url("img/ui/sparkle-gold.webp") no-repeat left 0.45em / 0.65rem;
+  padding-left: 1.1rem;
+  background: url("img/stone/bullet.webp") no-repeat left 0.45em / auto 0.6rem;
 }
-#sidebar a {
-  color: var(--ink);
+.sidebar a {
   text-decoration: none;
 }
-#sidebar a:hover,
-#sidebar a[aria-current] {
-  color: var(--crimson);
+.sidebar a:hover,
+.sidebar a[aria-current] {
+  text-decoration: underline;
+  color: var(--hovered-link-text-color);
 }
 
-#sidebar .featured a {
+.sidebar .archive a {
   display: block;
-  line-height: 0;
+  text-align: center;
 }
-#sidebar .featured img {
+.sidebar .archive img {
+  display: block;
   box-sizing: border-box;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  height: auto;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
+  margin-bottom: 0.4rem;
   border: 3px solid transparent;
   border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
 }
-#sidebar .latest li {
+.sidebar .archive strong {
+  font-size: 1.05rem;
+  line-height: 1.25;
+}
+.sidebar .archive p,
+.sidebar .hiatus {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.sidebar .hiatus {
+  margin: 0 0 0.6rem;
+  text-align: center;
+}
+.sidebar .friends {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+.sidebar .friends h2 {
+  align-self: stretch;
+  margin-bottom: 0;
+}
+.sidebar .friends a {
+  line-height: 0;
+}
+.sidebar .friends img {
+  border: 3px solid transparent;
+  border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
+}
+.sidebar .latest li {
   line-height: 1.25;
   margin-bottom: 0.45rem;
 }
-#sidebar .latest small {
+.sidebar .latest small {
   display: block;
   font-size: 0.85rem;
-  font-style: italic;
   color: var(--muted);
 }
-#sidebar .status dl {
+.sidebar .status dl {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: 0.15rem 0.5rem;
   margin: 0;
   padding: 0 0.3rem;
 }
-#sidebar .status dt {
-  font-style: italic;
+.sidebar .status dt {
 }
-#sidebar .status dd {
+.sidebar .status dd {
   margin: 0;
-  font-weight: 600;
-  color: var(--crimson-dark);
+  font-weight: 700;
+  color: var(--ink);
 }
 
 #content {
   position: relative;
   min-width: 0;
-  padding: 1.5rem 2.25rem 2rem;
-}
-/* The corner vine sits over the panel's top-right corner without taking
-   part in layout. */
-#content::before {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  right: 0.3rem;
-  width: 7.5rem;
-  aspect-ratio: 230 / 190;
-  background: url("img/sheet/corner-vine.webp") no-repeat top right / contain;
-  pointer-events: none;
+  border: 4px solid transparent;
+  border-image: url("img/ui/frame-panel.webp") 36 / 16px stretch;
+  /* Warm cream paper: the texture multiplied over a parchment tone, then
+     lifted with a light cream wash. */
+  background:
+    linear-gradient(#fff9eddd, #fff9eddd) padding-box,
+    #fff5e4 url("img/ui/paper-texture.webp") repeat padding-box;
+  background-size: auto, 512px;
+  background-blend-mode: normal, multiply;
+  padding: 2.25rem 2.25rem 2.5rem;
 }
 
 #content h1 {
   margin: 0 0 1.5rem;
-  font-size: 2.8rem;
-  font-style: italic;
+  font-family: var(--serif);
+  font-size: 2.6rem;
   font-weight: 600;
   line-height: 1.1;
-  text-align: left;
+  text-align: center;
   color: var(--ink);
 }
 #content h1::after {
   content: "";
-  margin-top: 0.4rem;
-  --rule-h: 17px;
+  margin: 0.35rem 0 0;
+  --rule-h: 14px;
 }
 #content h2 {
-  font-size: 1.45rem;
-  font-style: italic;
+  font-size: 1.55rem;
   font-weight: 700;
+  line-height: 1.2;
   color: var(--ink);
 }
 #content > *:first-child {
@@ -312,21 +431,36 @@ a:hover {
   margin-bottom: 0;
 }
 
+/* Footer: one painting of a stone ledge on clouds, ivy and lilies at its
+   ends, with the wordmark lettered on its blank plaque and the contact
+   address in the clouds. Its white background is the page's own. */
 #bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  padding: 1.5rem 0 2rem;
-  font-size: 1.15rem;
-  font-style: italic;
-  font-weight: 600;
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+#bottom img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#bottom p {
+  position: absolute;
+  left: 50%;
+  translate: -50% -50%;
+  margin: 0;
+  white-space: nowrap;
+}
+#bottom .plaque {
+  top: 32.5%;
+  font-family: var(--blackletter);
+  font-size: clamp(0.9rem, 2.2cqw, 1.75rem);
+  font-weight: 700;
   color: var(--ink);
 }
-#bottom .garland {
-  width: min(30rem, 90%);
-  height: auto;
-  pointer-events: none;
+#bottom .contact {
+  top: 86%;
+  font-size: 0.95rem;
 }
 
 /* Section headings below the title carry the same rule, lighter. */
@@ -337,68 +471,77 @@ a:hover {
   margin-top: 0.3rem;
 }
 
-.release td:first-child {
-  padding-right: 1rem;
-  color: var(--crimson-dark);
-  font-variant: small-caps;
-  letter-spacing: 0.03em;
-}
 
 .empty {
-  font-style: italic;
-  color: #3b3862;
+  color: var(--muted);
 }
 
 @media (max-width: 760px) {
   html {
     font-size: 12pt;
   }
-  body {
-    padding: 0.4rem 0;
-  }
   #page {
     padding: 0 0.6rem;
   }
+  #page {
+    --bar: 1.6rem;
+  }
   #sky {
-    aspect-ratio: 1100 / 300;
-    margin-top: 2.2rem;
-    border-image-width: 26px 25px;
-  }
-  #sky .lily {
-    height: calc(100% + 2rem);
-  }
-  #sky h1 {
-    left: 64%;
-    top: 16%;
-    font-size: 7.8cqw;
-  }
-  #sky h1 small {
-    font-size: 0.3em;
-  }
-  #content::before {
-    width: 5.5rem;
+    margin-top: 1rem;
+    height: 30cqw;
   }
   #sky .castle {
-    right: 2%;
-    bottom: 2%;
-    width: 28%;
-  }
-  #top-nav ul {
-    gap: 0.25rem;
-  }
-  #top-nav li + li::before {
     display: none;
   }
+  #sky h1 {
+    left: 3%;
+    translate: 0 -46%;
+    font-size: 11cqw;
+    text-align: left;
+  }
+  #sky h1 small {
+    padding-left: 0.6em;
+  }
+  #sky .mascot {
+    right: 1%;
+    height: 100%;
+  }
+  #top-nav::before,
+  #top-nav::after {
+    width: 4rem;
+    bottom: calc(var(--bar) * -1);
+  }
+  #top-nav::before {
+    left: -1.4rem;
+  }
+  #top-nav::after {
+    right: -1.4rem;
+  }
   #top-nav a {
-    padding: 0.1rem 0.6rem 0.15rem;
-    border-image-width: 14px 19px;
-    font-size: 1.15rem;
+    padding: 0 0.4rem 0.1rem;
+    border-image-width: 11px 12px;
+    font-size: 1.1rem;
+  }
+  #top-nav::before,
+  #top-nav::after {
+    width: 2.6rem;
+  }
+  #top-nav::before {
+    left: -0.6rem;
+  }
+  #top-nav::after {
+    right: -0.6rem;
   }
   #columns {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "content" "left" "right";
+    gap: 0;
   }
-  #sidebar {
-    order: 1;
+  #content {
+  }
+  .sidebar {
+    padding: 1.75rem 0.5rem 0;
   }
   .pagination {
     font-size: 0.9rem;
@@ -410,20 +553,24 @@ a:hover {
   #content {
     padding: 1.25rem 1.25rem 1.5rem;
   }
-
-}
-@media (max-width: 480px) {
-  #sky .castle {
-    display: none;
+  #bottom img {
+    width: 170%;
+    margin-left: -35%;
+  }
+  #bottom .plaque {
+    font-size: 1rem;
+  }
+  #project #project-aside {
+    float: none;
+    width: min(15rem, 80%);
+    margin: 0 auto 1.25rem;
   }
 }
 
 .news {
   margin: 0 0 1.75rem;
-  padding-left: 1.6rem;
 }
 .news h2 {
-  position: relative;
   margin: 0;
 }
 .news h2 a {
@@ -431,22 +578,12 @@ a:hover {
   text-decoration: none;
 }
 .news h2 a:hover {
-  color: var(--crimson);
-}
-.news h2::before {
-  content: "";
-  position: absolute;
-  left: -1.7rem;
-  top: 0.4em;
-  width: 0.95rem;
-  aspect-ratio: 85 / 88;
-  background: url("img/ui/sparkle-crimson.webp") no-repeat center / contain;
+  color: var(--accent);
 }
 .news .date {
   margin-bottom: 0.75rem;
   font-size: 1rem;
-  font-style: italic;
-  color: #3b3862;
+  color: var(--muted);
 }
 .news li {
   margin-bottom: 0.5rem;
@@ -455,8 +592,7 @@ a:hover {
   max-width: 100%;
 }
 .news hr {
-  margin: 1.75rem 0 0 -1.6rem;
-  width: calc(100% + 1.6rem);
+  margin: 1.75rem 0 0;
 }
 .news:last-of-type hr {
   display: none;
@@ -467,23 +603,20 @@ hr {
   margin: 1.5rem 0;
 }
 
-/* Rules span their box: the sheet's divider cut into caps, a centre diamond
-   and a plain stretch of line that stretches between the caps. */
+/* Rules span their box: the sheet's divider cut into a plain stretch of
+   line and its centre diamond. */
 hr,
 #content h1::after,
 #project #content > h2::after,
 #about #content > h2::after,
 .comment::before {
-  --rule-h: 15px;
-  --cap: calc(var(--rule-h) * 42 / 34);
+  --rule-h: 11px;
   display: block;
   height: var(--rule-h);
   border: 0;
   background:
-    url("img/ui/rule-cap-left.webp") left center / auto 100% no-repeat,
-    url("img/ui/rule-cap-right.webp") right center / auto 100% no-repeat,
-    url("img/ui/rule-diamond.webp") center / auto 100% no-repeat,
-    url("img/ui/rule-line.webp") center / calc(100% - 2 * var(--cap) + 2px) 100% no-repeat;
+    url("img/stone/divider-diamond.webp") center / auto 100% no-repeat,
+    url("img/stone/divider-line.webp") center / 100% 70% no-repeat;
 }
 
 blockquote {
@@ -529,7 +662,6 @@ figure.small img {
   width: 50%;
 }
 figure figcaption {
-  font-style: italic;
 }
 figure.left {
   float: left;
@@ -546,10 +678,10 @@ img.flag {
   vertical-align: bottom;
 }
 
-#about h2 small {
+#about #content h2 small {
   font-weight: normal;
 }
-#about h2 {
+#about #content h2 {
   margin-top: 2rem;
 }
 #about td.flag {
@@ -587,8 +719,8 @@ img.flag {
 }
 #featured-images #content img {
   box-sizing: border-box;
-  border: 3px solid transparent;
-  border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
+  border: 0 solid transparent;
+  border-image: url("img/stone/frame-line.webp") 24 / 16px / 5px stretch;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -605,7 +737,7 @@ img.flag {
   margin: 1rem 0 2rem 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
   gap: 1.25rem;
 }
 #projects #content li.project {
@@ -616,12 +748,11 @@ img.flag {
 #projects #content li.project a {
   display: block;
   color: var(--ink);
-  font-style: italic;
   line-height: 1.25;
   text-decoration: none;
 }
 #projects #content li.project a:hover {
-  color: var(--crimson);
+  color: var(--accent);
 }
 #projects #content .cover {
   background-size: cover;
@@ -636,8 +767,8 @@ img.flag {
   width: 100%;
   aspect-ratio: 13 / 9;
   box-sizing: border-box;
-  border: 3px solid transparent;
-  border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
+  border: 0 solid transparent;
+  border-image: url("img/stone/frame-line.webp") 24 / 16px / 5px stretch;
   background-clip: padding-box;
 }
 #projects ul.languages {
@@ -651,47 +782,69 @@ img.flag {
   display: inline-block;
 }
 
+/* A project: its tagline under the title, the synopsis with the framed
+   cover set into it on the right, then its releases, one line each. */
+#project .tagline {
+  margin: -0.5rem 0 1.75rem;
+  text-align: center;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
 #project #project-wrapper {
-  display: flex;
+  display: flow-root;
+  margin-bottom: 2.5rem;
 }
 #project #project-aside {
+  float: right;
+  width: min(13rem, 40%);
+  margin: 0.3rem 0 1rem 1.75rem;
   text-align: center;
-  flex: 1;
-  margin-right: 1rem;
 }
-#project #project-aside img {
-  max-width: 100%;
+#project #project-aside > a {
+  display: block;
+  line-height: 0;
 }
-#project #project-details {
-  flex: 2;
+#project #project-aside img:not(.flag) {
+  box-sizing: border-box;
+  width: 100%;
+  border: 3px solid transparent;
+  border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
 }
-#project #project-notes {
-  font-size: 0.9rem;
+#project .facts {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
 }
-#project #project-external-links {
-  font-size: 0.9rem;
+#project .facts .flag {
+  height: 0.85em;
+  margin-left: 0.3rem;
+  vertical-align: -0.05em;
 }
-#project #project-external-links ul {
+#project .elsewhere {
+  margin: 0.2rem 0 0;
   padding: 0;
-  margin: 0;
-  list-style-type: none;
+  list-style: none;
 }
-#project #project-external-links li {
-  padding: 0;
-  margin: 0;
+#project #project-synopsis {
+  font-size: 1.08rem;
 }
 #project #project-synopsis p:first-of-type {
   margin-top: 0;
 }
-#project ul.languages {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
+#project #project-notes {
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 4px;
+  background: rgba(22, 32, 90, 0.045);
+  font-size: 0.95rem;
 }
-#project li.language {
-  margin: 0 0.5rem 0 0;
-  padding: 0;
-  display: inline-block;
+#project #project-notes h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+#project #project-notes p {
+  margin: 0;
 }
 
 #thread.loading:before {
@@ -713,8 +866,8 @@ input {
   background: var(--input-background-color) padding-box;
   color: var(--text-color);
   outline: 0;
-  border: 3px solid transparent;
-  border-image: url("img/ui/frame-thumb.webp") 38 / 12px stretch;
+  border: 0 solid transparent;
+  border-image: url("img/stone/frame-line.webp") 24 / 16px / 5px stretch;
 }
 button {
   padding: 0.2rem 1.6rem 0.3rem;
@@ -722,15 +875,13 @@ button {
   border-style: solid;
   border-color: transparent;
   border-width: 4px 0;
-  border-image: url("img/ui/tab.webp") 30 46 fill / 13px 20px stretch;
+  border-image: url("img/stone/button.webp") 24 28 fill / 10px 12px stretch;
   color: var(--ink);
-  font-style: italic;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
 }
 button:hover {
-  border-image-source: url("img/ui/tab-active.webp");
-  color: #fff8f4;
+  border-image-source: url("img/stone/button-active.webp");
 }
 button[readonly] {
   opacity: 0.5;
@@ -745,7 +896,29 @@ textarea {
 
 textarea:focus,
 input:focus {
-  background-color: #fff4f2;
+  background-color: #f4f6ff;
+}
+
+/* Screenshots from the releases: a grid of framed frames, each opening at
+   its full size. */
+.screenshots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+.screenshots a {
+  display: block;
+  line-height: 0;
+}
+.screenshots img {
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 3px solid transparent;
+  border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
 }
 
 .release {
@@ -753,45 +926,85 @@ input:focus {
   margin: 0;
   padding: 0;
 }
-.release li {
-  margin: 0 0 2rem 0;
+.release > li {
+  padding: 0.75rem 0 0.9rem;
+}
+.release > li + li {
+  background: url("img/stone/divider-line.webp") top center / 100% 9px
+    no-repeat;
+  padding-top: 1.1rem;
+}
+.release header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.9rem;
+}
+.release .episodes {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.release .date,
+.release .btih,
+.release .takedown {
+  color: var(--muted);
+}
+.release .links {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0 0 0 auto;
   padding: 0;
+  list-style: none;
+  align-self: center;
 }
-.release td:first-child {
-  width: 1%;
+.release .links a {
+  display: inline-block;
+  padding: 0.15rem 0.45rem 0.2rem;
+  border: 0 solid transparent;
+  border-image: url("img/stone/button.webp") 24 28 fill / 8px 9px stretch;
+  line-height: 0;
 }
-.release td {
-  vertical-align: top;
-  overflow-wrap: anywhere;
+.release .links a:hover {
+  border-image-source: url("img/stone/button-active.webp");
+}
+.release .links img {
+  width: 1.25rem;
+  height: 1.25rem;
 }
 .release .files {
-  list-style-type: none;
-  margin: 0;
+  margin-top: 0.3rem;
+}
+.release .files summary {
+  width: max-content;
+  cursor: pointer;
+  color: var(--link-text-color);
+}
+.release .files summary:hover {
+  color: var(--hovered-link-text-color);
+}
+.release .files ul {
+  margin: 0.4rem 0 0;
   padding: 0;
+  list-style: none;
 }
 .release .files li {
-  margin: 0 0 0.25rem;
-  padding: 0;
+  padding: 0.1rem 0.45rem;
+  border-radius: 3px;
   font-size: 0.85rem;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.release .links {
-  list-style-type: none;
-  margin: 0;
-  padding: 0;
+.release .files li:nth-child(odd) {
+  background: rgba(22, 32, 90, 0.045);
 }
-.release .links li {
-  display: inline;
+.release .btih {
+  margin: 0.4rem 0 0 0.45rem;
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
 }
-.release .links a span {
-  display: none;
-}
-.release .links a img {
-  width: 1.25rem;
-  height: 1.25rem;
-  vertical-align: middle;
-  margin-right: 0.5rem;
+.release .takedown {
+  margin: 0.3rem 0 0;
 }
 
 #requests #content hr + ul {
