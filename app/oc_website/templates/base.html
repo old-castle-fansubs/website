@@ -23,14 +23,14 @@
   <div id='page'>
     <header id='top-header'>
       <div id='sky'>
-        <div class='clouds'></div>
         <h1>
           <a href='{% url 'home' %}'>Old Castle <small>fansub group</small></a>
         </h1>
-        <img class='castle' src='{% static 'img/stone/castle.webp' %}' width='542' height='280' alt=''/>
+        <img class='cloudscape' src='{% static 'img/stone/header-engraved.webp' %}' width='2172' height='724' alt=''/>
         <img class='mascot mascot-{{ mascot.name }}' src='{% static mascot.src %}' width='{{ mascot.width }}' height='{{ mascot.height }}' alt=''/>
       </div>
-      <nav id='top-nav'>
+      <nav id='top-nav' aria-label='Main navigation'>
+        <img class='nav-art' src='{% static 'img/stone/nav-engraved.webp' %}' width='2172' height='724' alt=''/>
         <div class='ledge bar' aria-hidden='true'><i class='cap-left'></i><i class='span'></i><i class='cap-right'></i></div>
         <ul>
           <li><a href='{% url 'home' %}'{% if here == 'home' or here == 'news' %} aria-current='page'{% endif %}>Home</a></li>
@@ -110,7 +110,7 @@
     </div>
 
     <footer id='bottom'>
-      <img src='{% static 'img/stone/footer.webp' %}' width='1760' height='426' alt=''/>
+      <div class='footer-rule' aria-hidden='true'></div>
       <p class='plaque'>Old Castle fansub group</p>
       <p class='contact'><a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
     </footer>

@@ -79,8 +79,8 @@ a:hover {
   color: var(--hovered-link-text-color);
 }
 
-/* Header: the blackletter wordmark on the left, the castle on its cloud in
-   the middle and Lily on the right, leaning on the stone nav bar. */
+/* Engraved cloud ribbons wrap the castle; their complete silhouettes
+   extend beyond the ledge without masks or clipping. */
 #top-header {
   position: relative;
   z-index: 1;
@@ -91,26 +91,16 @@ a:hover {
   height: 17cqw;
   max-height: 13rem;
 }
-#sky img,
-#sky .clouds {
+#sky img {
   position: absolute;
   height: auto;
   pointer-events: none;
 }
-#sky .clouds {
-  left: -2%;
-  right: -2%;
-  bottom: -3.4cqw;
-  height: 9cqw;
-  background: url("img/stone/clouds.webp") repeat-x left bottom / auto 100%;
-  /* The strip is cut flat along the bottom: fade it out where it shows
-     past the ends of the bar. */
-  mask-image: linear-gradient(to bottom, #000 55%, transparent 92%);
-}
-#sky .castle {
-  left: 1%;
-  bottom: -0.5cqw;
-  width: 30%;
+#sky .cloudscape {
+  left: 50%;
+  translate: -50% 0;
+  bottom: -3cqw;
+  width: min(112%, calc(100vw - 1rem));
 }
 #sky .mascot {
   right: 5%;
@@ -124,7 +114,7 @@ a:hover {
 #sky h1 {
   position: absolute;
   z-index: 1;
-  left: 50%;
+  left: 52%;
   top: 50%;
   translate: -50% -46%;
   margin: 0;
@@ -192,19 +182,19 @@ a:hover {
 #top-nav::after {
   content: "";
   position: absolute;
-  z-index: 1;
-  bottom: calc(var(--bar) * -1.1);
-  width: 7.5rem;
+  z-index: -1;
+  top: calc(100% - var(--bar) * 0.9);
+  width: clamp(3rem, 7cqw, 5rem);
   aspect-ratio: 1;
   background: no-repeat top center / contain;
   pointer-events: none;
 }
 #top-nav::before {
-  left: -2.4rem;
+  left: 0.2rem;
   background-image: url("img/stone/ivy-left.webp");
 }
 #top-nav::after {
-  right: -2.4rem;
+  right: 0.2rem;
   background-image: url("img/stone/ivy-right.webp");
 }
 #top-nav ul {
@@ -243,6 +233,53 @@ a:hover {
 }
 #top-nav a[aria-current] {
   text-shadow: 0 0 0.3em rgba(255, 235, 190, 0.9);
+}
+
+/* At desktop sizes the engraved ledge provides the three stone tabs.
+   Narrow screens use the existing sliced stone pieces to keep links tall. */
+#top-nav .nav-art {
+  display: none;
+}
+@media (min-width: 761px) {
+  #top-nav {
+    height: 8cqw;
+    padding-bottom: 0;
+  }
+  #top-nav .nav-art {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    translate: -50% 0;
+    bottom: -5.5cqw;
+    width: min(122%, calc(100vw - 1rem));
+    height: auto;
+    pointer-events: none;
+  }
+  #top-nav .bar,
+  #top-nav::before,
+  #top-nav::after {
+    display: none;
+  }
+  #top-nav ul {
+    width: min(100%, calc((100vw - 1rem) * 0.817));
+    margin: 0 auto;
+    padding: 0;
+  }
+  #top-nav a {
+    padding: 0.35cqw 1rem;
+    border: 0;
+    line-height: 1.6;
+    font-size: clamp(1.1rem, 2.4cqw, 1.45rem);
+  }
+  #top-nav a:hover,
+  #top-nav a[aria-current] {
+    background: rgb(255 247 216 / 25%);
+  }
+}
+#top-nav a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -5px;
 }
 
 /* Below the bar: the news in its framed paper panel and the sidebar's
@@ -431,36 +468,31 @@ a:hover {
   margin-bottom: 0;
 }
 
-/* Footer: one painting of a stone ledge on clouds, ivy and lilies at its
-   ends, with the wordmark lettered on its blank plaque and the contact
-   address in the clouds. Its white background is the page's own. */
+/* The colophon repeats the content's divider and the header's lettering. */
 #bottom {
-  position: relative;
-  overflow: hidden;
-  margin-top: 2rem;
+  margin: 2.5rem 3.1% 0;
+  padding-bottom: 2rem;
+  text-align: center;
 }
-#bottom img {
-  display: block;
-  width: 100%;
-  height: auto;
+#bottom .footer-rule {
+  height: 11px;
+  margin-bottom: 1rem;
+  background:
+    url("img/stone/divider-diamond.webp") center / auto 100% no-repeat,
+    url("img/stone/divider-line.webp") center / 100% 70% no-repeat;
 }
 #bottom p {
-  position: absolute;
-  left: 50%;
-  translate: -50% -50%;
   margin: 0;
-  white-space: nowrap;
 }
 #bottom .plaque {
-  top: 32.5%;
   font-family: var(--blackletter);
-  font-size: clamp(0.9rem, 2.2cqw, 1.75rem);
+  font-size: 1.35rem;
   font-weight: 700;
   color: var(--ink);
 }
 #bottom .contact {
-  top: 86%;
-  font-size: 0.95rem;
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
 }
 
 /* Section headings below the title carry the same rule, lighter. */
@@ -490,47 +522,22 @@ a:hover {
     margin-top: 1rem;
     height: 30cqw;
   }
-  #sky .castle {
-    display: none;
+  #sky .cloudscape {
+    bottom: -2cqw;
+    width: calc(100vw - 0.5rem);
   }
   #sky h1 {
-    left: 3%;
-    translate: 0 -46%;
-    font-size: 11cqw;
-    text-align: left;
-  }
-  #sky h1 small {
-    padding-left: 0.6em;
+    left: 52%;
+    font-size: 7.4cqw;
   }
   #sky .mascot {
     right: 1%;
     height: 100%;
   }
-  #top-nav::before,
-  #top-nav::after {
-    width: 4rem;
-    bottom: calc(var(--bar) * -1);
-  }
-  #top-nav::before {
-    left: -1.4rem;
-  }
-  #top-nav::after {
-    right: -1.4rem;
-  }
   #top-nav a {
     padding: 0 0.4rem 0.1rem;
     border-image-width: 11px 12px;
     font-size: 1.1rem;
-  }
-  #top-nav::before,
-  #top-nav::after {
-    width: 2.6rem;
-  }
-  #top-nav::before {
-    left: -0.6rem;
-  }
-  #top-nav::after {
-    right: -0.6rem;
   }
   #columns {
     grid-template-columns: minmax(0, 1fr);
@@ -552,13 +559,6 @@ a:hover {
   }
   #content {
     padding: 1.25rem 1.25rem 1.5rem;
-  }
-  #bottom img {
-    width: 170%;
-    margin-left: -35%;
-  }
-  #bottom .plaque {
-    font-size: 1rem;
   }
   #project #project-aside {
     float: none;
