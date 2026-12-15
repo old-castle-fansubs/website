@@ -1,7 +1,17 @@
 {% extends "base.html" %}
 {% block title %}Projects{% endblock %}
 {% block id %}projects{% endblock %}
+{% block panel_heading %}
+  <header class='panel-heading'>
+    <h1>Releases</h1>
+    <p>{{ project_count }} project{{ project_count|pluralize }}</p>
+  </header>
+{% endblock %}
 {% block content %}
-{% include 'snippets/projects.html' with projects=ongoing_projects title='Ongoing projects' %}
-{% include 'snippets/projects.html' with projects=finished_projects title='Finished projects' %}
+  {% if ongoing_projects %}
+    {% include 'snippets/projects.html' with projects=ongoing_projects title='In progress' %}
+    {% if finished_projects %}{% include 'snippets/projects.html' with projects=finished_projects title='Completed' %}{% endif %}
+  {% else %}
+    {% include 'snippets/projects.html' with projects=finished_projects title='' %}
+  {% endif %}
 {% endblock %}

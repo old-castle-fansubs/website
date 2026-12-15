@@ -1,0 +1,204 @@
+/* Preview: all sandstone artwork comes from img/stone/unified/sheet.png.
+   Buttons use full-height endcaps. Never slice across a leaf or stem. */
+#top-nav {
+  --button-height: clamp(50px, 5.9cqw, 72px);
+  --button-cap: calc(var(--button-height) * 96 / 162);
+  --bar: clamp(24px, 3.2cqw, 40px);
+  padding-bottom: calc(var(--bar) * 0.9);
+}
+#top-nav ul {
+  gap: 0;
+  padding: 0 0.3rem;
+}
+#top-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--button-height);
+  min-height: 0;
+  padding: 0;
+  border: 0 solid transparent;
+  border-image: url("../img/stone/unified/button.webp") 0 96 fill / 0
+    var(--button-cap) round stretch;
+  font-size: clamp(0.9rem, 2.2cqw, 1.35rem);
+}
+#top-nav a[aria-current] {
+  /* The same silhouette remains fixed across states; generated variants
+     are retained in the sheet for review, rather than making ivy jump. */
+  filter: sepia(0.16) saturate(1.15) brightness(1.07);
+  border-image-source: url("../img/stone/unified/button.webp");
+  text-decoration-thickness: 2px;
+}
+#top-nav a:hover {
+  filter: brightness(1.08);
+}
+#top-nav a:active {
+  transform: translateY(3px);
+  filter: brightness(0.91);
+}
+#top-nav .button-vine {
+  display: none;
+}
+#top-nav .ledge .cap-left,
+#top-nav .ledge .cap-right {
+  display: none;
+}
+#top-nav .ledge .span {
+  background-image: url("../img/stone/unified/ledge-span.webp");
+  background-repeat: round no-repeat;
+}
+
+/* A single carved frame encloses the paper and both columns. The inset
+   paper follows the stepped outer silhouette instead of leaving white corners. */
+#columns {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  border: 0 solid transparent;
+  border-image: none;
+  background: none;
+  padding: 2.1rem;
+  margin: 1.8rem 2% 0;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0 2.5rem;
+}
+#columns::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 12px;
+  border-radius: 22px;
+  background:
+    linear-gradient(#fff9edd9, #fff9edd9),
+    #fff5e4 url("../img/ui/paper-texture.webp") repeat;
+  background-size: auto, 512px;
+}
+#columns::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: 0 solid transparent;
+  border-image: url("../img/stone/unified/frame.webp") 200 / 72px stretch;
+  pointer-events: none;
+}
+body:not(.without-sidebar) #content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1.25rem;
+  width: 1px;
+  background: linear-gradient(
+    transparent,
+    #8b806b55 8%,
+    #8b806b55 92%,
+    transparent
+  );
+}
+#content,
+.sidebar section {
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background: none;
+}
+#content {
+  --panel-padding: 0rem;
+  padding: 0;
+}
+.sidebar {
+  padding: 0;
+}
+.sidebar section {
+  padding: 0;
+}
+.sidebar section + section {
+  margin-top: 1.4rem;
+}
+.sidebar h2 {
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0 0.45rem;
+  border-bottom: 1px solid #9a8b7155;
+  text-align: left;
+}
+#sidebar-right {
+  padding-top: 1.4rem;
+}
+.panel-heading {
+  margin: 0 0 1.25rem;
+  padding: 0.25rem 0 0.5rem;
+  border-bottom: 1px solid #9a8b7155;
+}
+.without-sidebar #columns {
+  margin-inline: 2%;
+}
+.without-sidebar .panel-heading {
+  padding-left: 1.2rem;
+}
+.pose-recline #sky h1 {
+  left: 46%;
+  font-size: 5.1cqw;
+}
+
+@media (min-width: 761px) and (max-width: 1000px) {
+  #columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "content content" "left right";
+    gap: 1.5rem 2rem;
+  }
+  body:not(.without-sidebar) #content::before {
+    display: none;
+  }
+  .sidebar {
+    border-top: 1px solid #9a8b7155;
+    padding-top: 1rem;
+  }
+  #sidebar-right {
+    padding-top: 1rem;
+  }
+}
+@media (max-width: 760px) {
+  #top-nav ul {
+    width: auto;
+    padding: 0;
+  }
+  #top-nav a {
+    font-size: 0.9rem;
+  }
+  #columns,
+  .without-sidebar #columns {
+    display: block;
+    margin: 1.25rem 0 0;
+    padding: 1.5rem 1.7rem;
+  }
+  #columns::after {
+    border-image-width: 44px;
+  }
+  #columns::before {
+    inset: 8px;
+    border-radius: 14px;
+  }
+  body:not(.without-sidebar) #content::before {
+    display: none;
+  }
+  #content {
+    --panel-padding: 0rem;
+  }
+  .panel-heading,
+  .without-sidebar .panel-heading {
+    padding-left: 0.75rem;
+  }
+  .sidebar {
+    border-top: 1px solid #9a8b7155;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+  #sidebar-right {
+    padding-top: 1rem;
+  }
+  .pose-recline #sky h1 {
+    left: 35%;
+    font-size: clamp(1.4rem, 6.5cqw, 1.8rem);
+  }
+}

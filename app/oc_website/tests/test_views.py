@@ -1,5 +1,7 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any
+from unittest.mock import patch
 
 import pytest
 from django.contrib.auth.models import User
@@ -211,12 +213,41 @@ def test_archive_pick_shows_the_tagline_whole(
 
 
 @pytest.mark.django_db
-def test_archive_pick_prefers_a_project_with_a_still(
-    content: dict[str, int], client: Client
+def test_archive_uses_only_curated_clean_stills(
+    content: dict[str, int], client: Client, tmp_path: Path
 ) -> None:
-    Project.objects.update(status="finished", slug="cuore")
-    response = client.get("/")
-    assert b"img/stills/cuore/" in response.content
+    project = Project.objects.get()
+    project.status = "finished"
+    project.save()
+    folder = tmp_path / project.slug
+    folder.mkdir()
+    (folder / "clean.webp").write_bytes(b"curated clean frame")
+    ProjectScreenshot.objects.create(
+        project=project, image="projects/screenshots/subtitled-release.webp"
+    )
+    with patch("oc_website.context_processors.ARCHIVE_CLEAN_DIR", tmp_path):
+        response = client.get("/")
+    assert b"img/archive-clean/glass-mask/clean.webp" in response.content
+    assert b"subtitled-release.webp" not in response.content
+
+
+@pytest.mark.django_db
+def test_archive_falls_back_to_cover_while_project_keeps_subtitled_frames(
+    content: dict[str, int], client: Client, tmp_path: Path
+) -> None:
+    project = Project.objects.get()
+    project.status = "finished"
+    project.save()
+    ProjectScreenshot.objects.create(
+        project=project, image="projects/screenshots/subtitled-release.webp"
+    )
+    with patch("oc_website.context_processors.ARCHIVE_CLEAN_DIR", tmp_path):
+        response = client.get("/")
+    assert b"/uploads/projects/big/glass-mask.jpg" in response.content
+    assert b"subtitled-release.webp" not in response.content
+    assert (
+        b"subtitled-release.webp" in client.get("/project/glass-mask/").content
+    )
 
 
 @pytest.mark.django_db
@@ -266,3 +297,99 @@ def test_project_shows_its_screenshots(
     assert (
         b"/uploads/projects/screenshots/glass-mask-0.webp" in response.content
     )
+
+
+@pytest.mark.django_db
+def test_finished_project_prefers_complete_batch_over_newer_partial_release(
+    content: dict[str, int], client: Client
+) -> None:
+    project = Project.objects.get()
+    project.status = "finished"
+    project.save()
+    batch = ProjectRelease.objects.create(
+        project=project, release_date=PAST + timedelta(days=1)
+    )
+    partial = ProjectRelease.objects.create(
+        project=project, release_date=PAST + timedelta(days=2)
+    )
+    hidden = ProjectRelease.objects.create(
+        project=project,
+        release_date=PAST + timedelta(days=3),
+        is_visible=False,
+    )
+    for release, numbers in (
+        (batch, (1, 2, 3)),
+        (partial, (1, 2)),
+        (hidden, (4,)),
+    ):
+        for number in numbers:
+            ProjectReleaseFile.objects.create(
+                release=release,
+                file_name=f"{release.pk}-{number}.mkv",
+                file_version=1,
+                episode_number=number,
+            )
+    response = client.get("/project/glass-mask/")
+    assert [release.pk for release in response.context["releases"]] == [
+        batch.pk
+    ]
+    assert b"glass-mask-01.mkv" not in response.content
+    assert b"id='sidebar-left'" not in response.content
+
+
+@pytest.mark.django_db
+def test_finished_project_without_batch_keeps_individual_downloads(
+    content: dict[str, int], client: Client
+) -> None:
+    project = Project.objects.get()
+    project.status = "finished"
+    project.save()
+    release = ProjectRelease.objects.create(
+        project=project, release_date=PAST + timedelta(days=1)
+    )
+    ProjectReleaseFile.objects.create(
+        release=release,
+        file_name="episode-2.mkv",
+        file_version=1,
+        episode_number=2,
+    )
+    response = client.get("/project/glass-mask/")
+    assert response.context["batch_release"] is None
+    assert len(response.context["releases"]) == 2
+    assert b"glass-mask-01.mkv" in response.content
+    assert b"episode-2.mkv" in response.content
+
+
+@pytest.mark.django_db
+def test_takedown_hides_downloads_and_info_hash(
+    content: dict[str, int], client: Client
+) -> None:
+    Project.objects.update(takedown_request="Rights holder")
+    response = client.get("/project/glass-mask/")
+    assert b"Rights holder" in response.content
+    assert b"magnet:?" not in response.content
+    assert ("ab" * 20).encode() not in response.content
+
+
+@pytest.mark.django_db
+def test_catalogue_has_no_sidebar(
+    content: dict[str, int], client: Client
+) -> None:
+    response = client.get("/projects/")
+    assert b"id='sidebar-left'" not in response.content
+    assert b"id='sidebar-right'" not in response.content
+    assert b"Glass Mask" in response.content
+
+
+@pytest.mark.parametrize(
+    ("url", "label"),
+    [
+        ("magnet:?xt=urn:btih:" + "ab" * 20, "Magnet"),
+        ("https://nyaa.si/view/123", "Nyaa.si"),
+        ("https://nyaa.net/view/123", "Nyaa.net"),
+        ("https://anidex.info/torrent/123", "AniDex"),
+        ("https://example.com/nyaa.si", "example.com"),
+    ],
+)
+def test_release_links_have_readable_labels(url: str, label: str) -> None:
+    assert ProjectReleaseLink(url=url).label == label

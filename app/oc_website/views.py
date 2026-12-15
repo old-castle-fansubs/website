@@ -16,6 +16,7 @@ from oc_website.models import (
     FeaturedImage,
     News,
     Project,
+    ProjectRelease,
 )
 from oc_website.taxonomies import ProjectStatus
 
@@ -64,6 +65,8 @@ def view_projects(request: HttpRequest) -> HttpResponse:
         request,
         "projects.html",
         context=dict(
+            hide_sidebar=True,
+            project_count=projects.count(),
             ongoing_projects=projects.filter(
                 status=ProjectStatus.ACTIVE.value
             ),
@@ -80,13 +83,50 @@ def view_project(request: HttpRequest, slug: str) -> HttpResponse:
     except Project.DoesNotExist as exc:
         raise Http404("Project does not exist") from exc
 
+    releases = list(
+        project.releases.filter(is_visible=True).prefetch_related(
+            "files", "links"
+        )
+    )
+    batch = _complete_batch(project, releases)
     return render(
         request,
         "project.html",
         context=dict(
             project=project,
-            known_providers=["magnet", "nyaa.si", "nyaa.net", "anidex.info"],
+            hide_sidebar=True,
+            releases=[batch] if batch else releases,
+            batch_release=batch,
         ),
+    )
+
+
+def _complete_batch(
+    project: Project, releases: list[ProjectRelease]
+) -> ProjectRelease | None:
+    """Use a complete visible release; never mistake a partial batch for it."""
+    if project.status != ProjectStatus.FINISHED.value or not releases:
+        return None
+    if len(releases) == 1:
+        return releases[0]
+    episodes_by_release = [
+        {
+            file.episode_number
+            for file in release.files.all()
+            if file.episode_number is not None
+        }
+        for release in releases
+    ]
+    all_episodes = set().union(*episodes_by_release)
+    if not all_episodes:
+        return None
+    return next(
+        (
+            release
+            for release, episodes in zip(releases, episodes_by_release)
+            if episodes == all_episodes
+        ),
+        None,
     )
 
 

@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}{% if single %}{{ news_entries.0.title }}{% else %}News{% endif %}{% endblock %}
 {% block id %}news{% endblock %}
+{% block panel_heading %}<header class='panel-heading'><h1>News</h1></header>{% endblock %}
 {% block content %}
-<h1 class='fancy-title'><span>News</span></h1>
 
 {% for news_entry in news_entries %}
   <article class='news'>

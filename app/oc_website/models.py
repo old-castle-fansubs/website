@@ -2,6 +2,7 @@ import hashlib
 import re
 from collections import OrderedDict
 from typing import Optional
+from urllib.parse import urlsplit
 
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -163,6 +164,17 @@ class ProjectReleaseLink(models.Model):
         ProjectRelease, related_name="links", on_delete=models.CASCADE
     )
     url = MagnetURLField(max_length=1024)
+
+    @property
+    def label(self) -> str:
+        if self.url.startswith("magnet:"):
+            return "Magnet"
+        host = (urlsplit(self.url).hostname or "").removeprefix("www.")
+        return {
+            "nyaa.si": "Nyaa.si",
+            "nyaa.net": "Nyaa.net",
+            "anidex.info": "AniDex",
+        }.get(host, host or "Download")
 
     def __str__(self) -> str:
         return f"{self.url} ({self.release})"

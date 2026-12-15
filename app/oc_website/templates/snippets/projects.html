@@ -1,22 +1,21 @@
-<h1 class='fancy-title'><span>{{ title }}</span></h1>
-{% if not projects|length %}
-  <p class='empty'>Nothing… yet!</p>
-{% endif %}
-<ul class='projects'>
-  {% for project in projects %}
-    {% if project.is_visible %}
+<section class='catalogue-section'>
+  {% if title %}<h2>{{ title }} <small>{{ projects|length }}</small></h2>{% endif %}
+  <ul class='projects'>
+    {% for project in projects %}
       <li class='project'>
         <a href='{% url 'project' project.slug %}'>
-          <div class='cover' style='background-image: url("{{ project.small_image.url }}")'><!--
-            --><ul class='languages'
-              >{% for language in project.languages %}<!--
-                --><li class='language'>{% include 'snippets/flag.html' with country_code=language %}</li><!--
-              -->{% endfor %}
-            </ul><!--
-          --></div><!--
-          -->{{ project.title }}
+          <div class='cover'><img src='{{ project.big_image.url }}' loading='lazy' alt=''/></div>
+          <div class='project-card-copy'>
+            <h3>{{ project.title|striptags }}</h3>
+            {% if project.tagline %}<p>{{ project.tagline }}</p>{% endif %}
+            <span class='project-card-meta'>
+              {% for language in project.languages %}{% include 'snippets/flag.html' with country_code=language %}{% endfor %}
+            </span>
+          </div>
         </a>
       </li>
-    {% endif %}
-  {% endfor %}
-</ul>
+    {% empty %}
+      <li class='empty'>No projects yet.</li>
+    {% endfor %}
+  </ul>
+</section>

@@ -16,6 +16,12 @@ MASCOTS = {
     "chin": dict(
         name="chin", src="img/stone/mascot-chin.webp", width=528, height=460
     ),
+    "recline": dict(
+        name="recline",
+        src="img/stone/mascot-recline.webp",
+        width=2172,
+        height=724,
+    ),
     "sniff": dict(
         name="sniff", src="img/stone/mascot-sniff.webp", width=477, height=460
     ),
@@ -53,29 +59,41 @@ def _status() -> dict[str, int]:
     )
 
 
-# 4:3 stills from each show, in a folder named after its slug, for the
-# sidebar.
-STILLS_DIR = Path(__file__).parent / "static/img/stills"
+# Only explicitly curated, subtitle-free frames belong in the archive CTA.
+# ProjectScreenshot remains the gallery of subtitle-bearing release frames.
+ARCHIVE_CLEAN_DIR = Path(__file__).parent / "static/img/archive-clean"
 
 
 def _archive_pick() -> dict[str, Any] | None:
-    """A finished show and one of its stills, picked at random on every
-    page view; a show with stills when there is any."""
+    """Use a curated clean still, falling back to the project's cover art."""
     finished = Project.objects.filter(
         is_visible=True, status=ProjectStatus.FINISHED.value
     )
-    stills = {path.name for path in STILLS_DIR.iterdir() if path.is_dir()}
-    project = finished.filter(slug__in=stills).order_by("?").first()
+    clean_by_slug: dict[str, list[Path]] = {}
+    if ARCHIVE_CLEAN_DIR.is_dir():
+        for folder in ARCHIVE_CLEAN_DIR.iterdir():
+            if folder.is_dir():
+                images = sorted(
+                    path
+                    for path in folder.iterdir()
+                    if path.suffix.lower()
+                    in {".webp", ".png", ".jpg", ".jpeg"}
+                )
+                if images:
+                    clean_by_slug[folder.name] = images
+    project = finished.filter(slug__in=clean_by_slug).order_by("?").first()
     if project:
-        still = random.choice(
-            sorted((STILLS_DIR / project.slug).glob("*.webp"))
-        )
+        image = random.choice(clean_by_slug[project.slug])
         return dict(
             project=project,
-            still=f"img/stills/{project.slug}/{still.name}",
+            still=f"img/archive-clean/{project.slug}/{image.name}",
         )
     project = finished.order_by("?").first()
-    return dict(project=project, still=None) if project else None
+    return (
+        dict(project=project, still_url=project.big_image.url)
+        if project
+        else None
+    )
 
 
 def sidebar(request: HttpRequest) -> dict[str, Callable[[], Any]]:
@@ -90,6 +108,8 @@ def sidebar(request: HttpRequest) -> dict[str, Callable[[], Any]]:
 
 def mascot(request: HttpRequest) -> dict[str, dict[str, Any]]:
     choice = settings.MASCOT
+    if settings.DEBUG and request.GET.get("mascot") in MASCOTS:
+        choice = request.GET["mascot"]
     if choice == "random":
-        choice = random.choice(list(MASCOTS))
+        choice = random.choice(("chin", "sniff"))
     return dict(mascot=MASCOTS.get(choice, MASCOTS["chin"]))

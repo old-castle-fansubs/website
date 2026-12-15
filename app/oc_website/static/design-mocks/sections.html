@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<base href="http://localhost:8123/">
+  
+  <meta charset='utf-8'/>
+  <meta name='description' content='Old Castle – fan-made subtitles for old and abandoned anime series.'/>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <title>Old Castle — section and content studies</title>
+  <link rel='icon' href='/static/favicon.ico' type='image/x-icon'/>
+  <link rel='preload' href='/static/style.css?47713' as='style'/>
+  <link rel='preload' href='/static/comments.css?95960' as='style'/>
+  <link rel='preload' href='/static/fonts/unifrakturcook-700-latin.woff2' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='/static/fonts/eb-garamond-latin.woff2' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='/static/fonts/eb-garamond-italic-latin.woff2' as='font' type='font/woff2' crossorigin/>
+  <link rel='stylesheet' href='/static/fonts/fonts.css?82022'/>
+  <link rel='stylesheet' href='/static/style.css?80791'/>
+  <link rel='stylesheet' href='/static/comments.css?61946'/>
+  
+<style>
+.mock-controls { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; gap: 8px; padding: 10px 20px; background: #f7f7f5; border-bottom: 1px solid #ccc; color: #242424; font: 14px/1.3 system-ui, sans-serif; }
+.mock-controls strong { margin-right: 10px; }
+.mock-controls button { border: 1px solid #bbb; border-image: none; padding: 7px 12px; background: white; color: #333; font: inherit; border-radius: 3px; }
+.mock-controls button[aria-pressed="true"] { background: #182752; color: white; border-color: #182752; }
+.mock-controls span { margin-left: auto; font-size: 12px; color: #555; }
+.mock-note { max-width: 1150px; margin: 15px auto 0; padding: 0 25px; color: #545d72; font: 13px/1.4 system-ui, sans-serif; }
+body::before { top: 58px; }
+.sidebar h2 { border-image: none; border: 0; background: none; font-size: 1rem; line-height: 1.25; }
+#content h1 { margin-bottom: 1.4rem; font-size: 1.35rem; text-align: left; color: var(--muted); }
+#content h1::after { display: none; }
+.news h2 { font-size: 1.8rem; }
+.news .date { font-size: .9rem; }
+#columns { margin-top: 2rem; }
+#content { padding-top: 1.5rem; }
+/* A: the title interrupts the existing frame's top rule, like a legend. */
+body[data-mock="a"] #top-header { transform: scale(.88); transform-origin: top center; margin-bottom: -2rem; }
+body[data-mock="a"] .sidebar section { padding-top: 0; }
+body[data-mock="a"] .sidebar h2 { position: relative; width: fit-content; max-width: calc(100% - 1rem); margin: -.85rem auto .75rem; padding: .12rem .5rem; background: #fff9ed; }
+body[data-mock="a"] #columns { grid-template-columns: 12rem minmax(0, 1fr); margin-top: 2.8rem; }
+/* B: the heading is the box's top band, sharing its border. */
+body[data-mock="b"] #top-header { transform: scale(.72); transform-origin: top center; margin-bottom: -4rem; }
+body[data-mock="b"]::before { opacity: .65; }
+body[data-mock="b"] .sidebar section { border-image: none; border: 1px solid #9295a6; padding: 0 .8rem .85rem; }
+body[data-mock="b"] .sidebar h2 { margin: -1px calc(-.8rem - 1px) .75rem; padding: .45rem .8rem; border: 1px solid #9295a6; border-bottom-color: #aaa9ad; background: #f0e9dd; text-align: left; }
+body[data-mock="b"] #columns { grid-template-columns: 11.5rem minmax(0, 1fr); gap: 0 2.2rem; }
+body[data-mock="b"] #content { box-shadow: 0 3px 20px rgb(22 32 90 / 5%); }
+/* C: headings attach to a quiet top rail; most secondary framing goes away. */
+body[data-mock="c"] #top-header { transform: scale(.58); transform-origin: top center; margin-bottom: -6rem; }
+body[data-mock="c"]::before { opacity: .35; }
+body[data-mock="c"] .sidebar section { border-image: none; border: 0; padding: 0 .4rem .7rem; background: none; }
+body[data-mock="c"] .sidebar h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .8rem; padding: 0; background: none; font-size: .8rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-align: left; }
+body[data-mock="c"] .sidebar h2::after { content: ""; flex: 1; height: 1px; background: #9295a6; }
+body[data-mock="c"] .sidebar { font-size: .9rem; }
+body[data-mock="c"] #columns { grid-template-columns: 11rem minmax(0, 1fr); gap: 0 2.5rem; }
+body[data-mock="c"] #content { border-image: none; border: 1px solid #c9c5bc; background: #fffcf5; padding: 1.75rem 2.25rem; }
+body[data-mock="c"] #content h1 { font-size: 1rem; letter-spacing: .03em; }
+body[data-mock="c"] .news h2 { font-size: 2rem; }
+body[data-mock="c"] .news p, body[data-mock="c"] .news li { font-size: 1.08rem; }
+@media (max-width: 760px) {
+  .mock-controls { flex-wrap: wrap; padding: 8px; gap: 5px; }
+  .mock-controls strong { width: 100%; }
+  .mock-controls span { display: none; }
+  .mock-controls button { flex: 1; padding: 7px 3px; font-size: 12px; }
+  .mock-note { padding: 0 12px; }
+  body[data-mock] #columns { grid-template-columns: minmax(0,1fr); }
+  body[data-mock] #top-header { transform: scale(.9); margin-bottom: -1rem; }
+  body[data-mock="c"] #content { padding: 1.25rem; }
+}
+</style></head>
+<body id='news'><div class="mock-controls" aria-label="Design mock selector">
+<strong>Section / content studies</strong>
+<button type="button" data-pick="a">A · Frame legends</button>
+<button type="button" data-pick="b">B · Shared borders</button>
+<button type="button" data-pick="c">C · Quiet rails</button>
+<span>Quick CSS studies · same page content</span>
+</div><p class="mock-note" id="mock-note"></p>
+  
+  <div id='page'>
+    <header id='top-header'>
+      <div id='sky'>
+        <h1>
+          <a href='/'>Old Castle <small>fansub group</small></a>
+        </h1>
+        <img class='cloudscape' src='/static/img/stone/header-engraved.webp' width='2172' height='724' alt=''/>
+        <img class='mascot mascot-sniff' src='/static/img/stone/mascot-sniff.webp' width='477' height='460' alt=''/>
+      </div>
+      <nav id='top-nav' aria-label='Main navigation'>
+        <img class='nav-art' src='/static/img/stone/nav-engraved.webp' width='2172' height='724' alt=''/>
+        <div class='ledge bar' aria-hidden='true'><i class='cap-left'></i><i class='span'></i><i class='cap-right'></i></div>
+        <ul>
+          <li><a href='/' aria-current='page'>Home</a></li>
+          <li><a href='/projects/'>Releases</a></li>
+          <li><a href='/about/'>About</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div id='columns'>
+      <main id='content'>
+        
+<h1 class='fancy-title'><span>News</span></h1>
+
+
+  <article class='news'>
+    <h2 class='fancy-title'>
+      <a href='/news/39/'>Going on indefinite hiatus</a>
+    </h2>
+    <div class='date'>
+      July 11, 2022, 5:05 p.m. by The team
+    </div>
+
+    Hello everyone! Thank you so much for enjoying all of the anime thus far! Unfortunately, the team does have to take a bit of a break for a while. Our lives are getting busy and we need to prioritize other things. We're not sure when we can resume translations but hopefully we won't be gone for too long. Until we return, thank you again for all the support!
+
+    <div class='clear'></div>
+    <hr/>
+  </article>
+
+  <article class='news'>
+    <h2 class='fancy-title'>
+      <a href='/news/38/'>A new project</a>
+    </h2>
+    <div class='date'>
+      Jan. 17, 2022, 5 p.m. by BlackRose108
+    </div>
+
+    <p>So, have you ever heard of the 1981 anime "Ai no Gakkou Cuore Monogatari"? You probably haven't. This is a long-forgotten anime that just started having clear images and information dropped online about it fairly recently.</p>
+
+<p>Based off the the 1886 novel by Edmondo de Amicis, "Cuore, Libro per i Ragazzi" (Heart: an Italian Schoolboy's Journal), the story follows Enrico Bottini, a young schoolboy living in Turin, Italy and his daily life going to school, enduring hardships alongside his friends, and learning important life lessons from his new teacher, Mr. Perboni.</p>
+
+<p>If you're a fan of the lesser known "World Masterpiece Theater's" stories such as "Girl of the Alps: My Annette" and "Romeo's Blue Skies" then you'll enjoy the look and feel of this story with its limited animation but charming character designs and atmosphere. Probably because the series' director, Eji Okabe, was a prominent episode director on "Attack No. 1".</p>
+
+<p>You're really not going to find too many anime exactly like this out there. Nowadays it seems like there are plenty of slice-of-life shows with all-female casts but not too many just showing the everyday struggles of boyhood. It's definitely the main appeal of this anime! So please check out the almost forgotten "Ai no Gakkou Cuore Monogatari"!</p>
+
+    <div class='clear'></div>
+    <hr/>
+  </article>
+
+  <article class='news'>
+    <h2 class='fancy-title'>
+      <a href='/news/37/'>Merry Christmas!</a>
+    </h2>
+    <div class='date'>
+      Dec. 24, 2021, 5 p.m. by dash
+    </div>
+
+    <p>Another long year behind us! In 2021 we worked on the following titles:</p>
+
+<ul>
+  <li>Fables of the Green Forest with South with Subs</li>
+  <li>Jeanie with the Light Brown Hair</li>
+  <li>Wandering Girl Nell with South with Subs</li>
+  <li>Corrector Yui 1</li>
+  <li>Corrector Yui 2</li>
+</ul>
+
+<p>Sadly we didn't have the time to prepare anything for Halloween, but we got a small surprise for you today. It's a surreal love story in form of a short music OVA. Normally I'm not into romance, but there is something about this movie that I really like. Is it because of its resemblance of Interstella 5555? Is it something in Virgin VS's lyrics? I don't know, but I hope you'll enjoy it :)</p>
+
+<figure>
+<img src="https://oldcastle.moe/uploads/news/shot-ova.mkv-000451.838.jpg"/>
+</figure>
+
+<p>We'll announce our next project in 2-3 weeks. Stay tuned :)</p>
+
+<p>Merry Christmas and a happy New Year, everyone!</p>
+
+    <div class='clear'></div>
+    <hr/>
+  </article>
+
+
+
+  
+
+<div class='pagination'>
+  <span class='step-links'>
+    
+      <a>&laquo; first</a>
+      <a>previous</a>
+    
+
+    <span class='current'>
+      Page 1 of 13
+    </span>
+
+    
+      <a href='?page=2'>next</a>
+      <a href='?page=13'>last &raquo;</a>
+    
+  </span>
+</div>
+
+
+
+      </main>
+
+      <aside class='sidebar' id='sidebar-left'>
+        
+        
+        <section class='archive'>
+          <h2>From the archive</h2>
+          <a href='/project/paris_no_isabelle/'>
+            <img src='/static/img/stills/paris_no_isabelle/2.webp' width='480' height='360' alt=''/>
+            <strong>Paris no Isabelle</strong>
+          </a>
+          <p>When Paris falls, fifteen-year-old Isabelle becomes a secret agent.</p>
+        </section>
+        
+        
+
+        
+        
+        <section class='latest'>
+          <h2>Latest releases</h2>
+          <ul>
+            
+            <li>
+              <a href='/project/cuore/'>Ai no Gakkou Cuore Monogatari</a>
+              <small>ep. 1–26 · Dec 7, 2026</small>
+            </li>
+            
+            <li>
+              <a href='/project/corrector_yui_2/'>Corrector Yui 2</a>
+              <small>ep. 1–26 · Dec 27, 2021</small>
+            </li>
+            
+            <li>
+              <a href='/project/radio_city_fantasy/'>Radio City Fantasy</a>
+              <small>Dec 24, 2021</small>
+            </li>
+            
+            <li>
+              <a href='/project/corrector_yui_2/'>Corrector Yui 2</a>
+              <small>ep. 26 · Dec 20, 2021</small>
+            </li>
+            
+          </ul>
+        </section>
+        
+        
+
+        
+        <section class='status'>
+          <h2>Status</h2>
+          
+          <p class='hiatus'>The group is on indefinite hiatus. Everything we finished stays up.</p>
+          
+          <dl>
+            <dt>Ongoing</dt><dd>0</dd>
+            <dt>Finished</dt><dd>22</dd>
+            <dt>Releases</dt><dd>51</dd>
+          </dl>
+        </section>
+        
+      </aside>
+
+      <aside class='sidebar' id='sidebar-right'>
+        <section class='friends'>
+          <h2>Friends</h2>
+          <a href='https://southwindsubs.wordpress.com/'><img src='/static/img/banners/south-wind-subs.png' width='150' height='50' alt='South Wind Subs'/></a>
+          <a href='https://johnnyenglishsubs.wordpress.com/'><img src='/static/img/banners/johnny.png' width='150' height='50' alt='Johnny English Subs'/></a>
+        </section>
+        
+      </aside>
+    </div>
+
+    <footer id='bottom'>
+      <div class='footer-rule' aria-hidden='true'></div>
+      <p class='plaque'>Old Castle fansub group</p>
+      <p class='contact'><a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
+    </footer>
+  </div>
+  
+<script>
+const notes = {
+  a: 'A — Keep the illustrated frames. Put each heading into its top border. Banner at 88%; stronger article headlines.',
+  b: 'B — Make each heading the top edge of its box. Banner at 72%; a wider main column leads the page.',
+  c: 'C — Reduce sidebars to titled rules. Banner at 58%; most contrast and space belong to the reading panel.'
+};
+function selectMock(key) {
+  if (!notes[key]) key = 'a';
+  document.body.dataset.mock = key;
+  document.getElementById('mock-note').textContent = notes[key];
+  document.querySelectorAll('[data-pick]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pick === key)));
+  const nextUrl = new URL(location.href);
+  nextUrl.hash = key;
+  history.replaceState(null, '', nextUrl);
+}
+document.querySelectorAll('[data-pick]').forEach(button => button.addEventListener('click', () => selectMock(button.dataset.pick)));
+selectMock(location.hash.slice(1));
+</script></body>
+</html>
