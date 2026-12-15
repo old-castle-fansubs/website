@@ -161,9 +161,9 @@ a:hover {
 }
 #top-nav .bar {
   position: absolute;
-  z-index: 1;
   inset: auto 0 0;
 }
+/* The ledge under the nav, built from its pieces. */
 .ledge {
   display: flex;
   height: var(--bar);
@@ -191,70 +191,108 @@ a:hover {
   background-image: url("img/stone/ledge-span.webp");
   background-repeat: round no-repeat;
 }
-#top-nav .nav-ivy {
+#top-nav::before,
+#top-nav::after {
+  content: "";
   position: absolute;
-  z-index: 0;
+  z-index: -1;
   top: calc(100% - var(--bar) * 0.9);
-  width: clamp(2.6rem, 6cqw, 4.25rem);
-  height: auto;
+  width: clamp(3rem, 7cqw, 5rem);
+  aspect-ratio: 1;
+  background: no-repeat top center / contain;
   pointer-events: none;
 }
-#top-nav .nav-ivy-left {
-  left: 0;
+#top-nav::before {
+  left: 0.2rem;
+  background-image: url("img/stone/ivy-left.webp");
 }
-#top-nav .nav-ivy-right {
-  right: 0;
+#top-nav::after {
+  right: 0.2rem;
+  background-image: url("img/stone/ivy-right.webp");
 }
 #top-nav ul {
   position: relative;
-  z-index: 2;
-  display: flex;
-  gap: 0.1rem;
-  list-style: none;
   margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 0;
   padding: 0 calc(var(--bar) * 0.3);
 }
 #top-nav li {
   flex: 1 1 0;
 }
 #top-nav a {
-  position: relative;
   display: block;
-  box-sizing: border-box;
-  min-height: 2.6rem;
-  padding: 0.2rem 0.6rem;
-  border: 6px solid transparent;
+  padding: 0.1rem 1rem 0.2rem;
+  border-style: solid;
+  border-color: transparent;
   border-width: 6px 0;
   border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px stretch;
-  color: var(--ink);
   font-family: var(--serif);
-  font-size: clamp(1.05rem, 2.2cqw, 1.35rem);
+  font-size: 1.45rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   line-height: 1.3;
   text-align: center;
-  text-decoration: none;
   white-space: nowrap;
-  transition:
-    transform 100ms ease,
-    filter 100ms ease;
+  color: var(--ink);
+  text-decoration: none;
 }
+#top-nav a:hover,
 #top-nav a[aria-current] {
   border-image-source: url("img/stone/button-active.webp");
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.2em;
+  color: #0c1446;
 }
-#top-nav a:hover {
-  filter: brightness(1.06);
+#top-nav a[aria-current] {
+  text-shadow: 0 0 0.3em rgba(255, 235, 190, 0.9);
 }
-#top-nav a:active {
-  transform: translateY(3px);
-  filter: brightness(0.9);
+
+/* At desktop sizes the engraved ledge provides the three stone tabs.
+   Narrow screens use the existing sliced stone pieces to keep links tall. */
+#top-nav .nav-art {
+  display: none;
+}
+@media (min-width: 761px) {
+  #top-nav {
+    height: 8cqw;
+    padding-bottom: 0;
+  }
+  #top-nav .nav-art {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    translate: -50% 0;
+    bottom: -5.5cqw;
+    width: min(122%, calc(100vw - 1rem));
+    height: auto;
+    pointer-events: none;
+  }
+  #top-nav .bar,
+  #top-nav::before,
+  #top-nav::after {
+    display: none;
+  }
+  #top-nav ul {
+    width: min(100%, calc((100vw - 1rem) * 0.817));
+    margin: 0 auto;
+    padding: 0;
+  }
+  #top-nav a {
+    padding: 0.35cqw 1rem;
+    border: 0;
+    line-height: 1.6;
+    font-size: clamp(1.1rem, 2.4cqw, 1.45rem);
+  }
+  #top-nav a:hover,
+  #top-nav a[aria-current] {
+    background: rgb(255 247 216 / 25%);
+  }
 }
 #top-nav a:focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: -6px;
+  outline-offset: -5px;
 }
 
 /* Below the bar: the news in its framed paper panel and the sidebar's
@@ -1425,5 +1463,111 @@ img[loading="lazy"] {
   #content,
   .sidebar section {
     border-image-width: 34px;
+  }
+}
+
+/* Compact castle masthead and open, single-column reading layout. */
+body {
+  font-family: "Roboto", sans-serif;
+  color: #101820;
+  background: #c9e2fa url("img/ui/sky-texture.webp") repeat;
+  background-size: 640px;
+  background-blend-mode: multiply;
+}
+body::before { display: none; }
+#top-header {
+  max-width: 960px;
+  margin-inline: auto;
+}
+#sky {
+  height: clamp(90px, 12cqw, 150px);
+  max-height: none;
+  margin-top: 0.5rem;
+}
+#sky .cloudscape {
+  width: 100%;
+  bottom: -2cqw;
+}
+#sky h1 {
+  left: 60%;
+  top: 46%;
+  font-size: clamp(1.7rem, 4.4cqw, 2.8rem);
+}
+#sky h1 small { font-size: 0.62em; }
+#columns,
+.without-sidebar #columns {
+  display: block;
+  max-width: 830px;
+  margin: 0.7rem auto 3rem;
+}
+#content {
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+}
+.panel-heading {
+  display: block;
+  margin: 0 0 0.7rem;
+  padding: 0;
+  border: 0;
+  text-align: center;
+}
+#content .panel-heading h1 {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.6rem;
+  text-align: center;
+  font-weight: 700;
+}
+#content .news h2 {
+  font-family: "Roboto", sans-serif;
+  font-size: 1.15rem;
+  text-align: center;
+  font-weight: 700;
+}
+.news { margin-bottom: 0.8rem; line-height: 1.3; }
+.news .date { text-align: center; font-size: 0.8rem; color: #42526b; }
+.news p { margin: 0.5rem 0; }
+.news hr { margin-top: 1rem; }
+@media (max-width: 760px) {
+  #page { padding-inline: 1rem; }
+  #columns { margin-top: 0.6rem; }
+  #sky .cloudscape { width: 110%; bottom: -0.5rem; }
+  #sky h1 { left: 61%; font-size: clamp(1.35rem, 5cqw, 2rem); }
+  .news { font-size: 0.9rem; }
+}
+
+/* The engraved navbar supplies its own ivy. */
+#top-nav .button-vine { display: none; }
+
+/* Align labels to the painted tab faces, using the artwork's proportions. */
+@media (min-width: 761px) {
+  #top-nav {
+    height: auto;
+    aspect-ratio: 2172 / 298;
+  }
+  #top-nav .nav-art {
+    width: 122%;
+    max-width: none;
+    bottom: 0;
+  }
+  #top-nav ul {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 100%;
+    height: 36%;
+    margin: 0;
+    padding: 0;
+  }
+  #top-nav li { display: flex; }
+  #top-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 0;
+    line-height: 1;
+    font-size: clamp(1.1rem, 2.4cqw, 1.45rem);
   }
 }
