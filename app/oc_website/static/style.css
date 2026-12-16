@@ -1956,6 +1956,10 @@ body::before {
   background-blend-mode: multiply;
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
   pointer-events: none;
+  /* The header is shorter on phones, so the sky fades out sooner. */
+  @media (width <= 760px) {
+    height: 14rem;
+  }
 }
 @media (prefers-color-scheme: dark) {
   body {
