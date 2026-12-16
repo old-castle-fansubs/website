@@ -57,7 +57,7 @@
 
     <footer id='bottom'>
       <p class='footer-name'>Old Castle fansub group</p>
-      <p><a href='{% url 'news' %}'>News</a> · <a href='{% url 'about' %}'>About</a> · <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
+      <p><a href='{% url 'news' %}'>News</a> · <a href='{% url 'about' %}'>About</a> · <a href='{% url 'takedowns' %}'>Takedowns</a> · <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
       {% if user.is_staff %}
         <p class='staff'>
           <a href='{% url 'guest_book' %}'>Guest book</a> ·

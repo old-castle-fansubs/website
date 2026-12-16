@@ -24,6 +24,7 @@ urlpatterns += [
 # about
 urlpatterns += [
     path("about/", views.view_about, name="about"),
+    path("takedowns/", views.view_takedowns, name="takedowns"),
 ]
 
 # projects / releases

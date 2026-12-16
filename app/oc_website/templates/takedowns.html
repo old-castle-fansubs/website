@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Takedowns{% endblock %}
+{% block id %}takedowns{% endblock %}
+{% block panel_heading %}<header class='panel-heading'><h1>Takedowns</h1></header>{% endblock %}
+{% block content %}
+
+<p>These shows were taken down at the request of the people who hold their
+rights. Their pages stay up, so you can still read about them, but the
+download links are gone.</p>
+
+{% if takedowns %}
+<ul class='takedowns'>
+  {% for project in takedowns %}
+  <li><a href='{% url 'project' project.slug %}'>{{ project.title }}</a>, at the request of {{ project.takedown_request }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>Nothing has been taken down so far.</p>
+{% endif %}
+
+<h2>Holding the rights to a show here?</h2>
+
+<p>Write to me at <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a>
+with the name of the show and who you are, and I'll take its downloads down.</p>
+
+{% endblock %}

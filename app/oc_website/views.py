@@ -206,6 +206,16 @@ def view_about(request: HttpRequest) -> HttpResponse:
     return render(request, "about.html")
 
 
+def view_takedowns(request: HttpRequest) -> HttpResponse:
+    # Shows whose downloads came down at a rights holder's request.
+    takedowns = (
+        Project.objects.filter(is_visible=True, takedown_request__gt="")
+        .only("title", "slug", "takedown_request")
+        .order_by("title")
+    )
+    return render(request, "takedowns.html", context={"takedowns": takedowns})
+
+
 def view_news(request: HttpRequest, news_id: int | None = None) -> HttpResponse:
     news = News.objects.filter(publication_date__lte=timezone.now())
     if news_id:

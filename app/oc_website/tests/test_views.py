@@ -73,6 +73,7 @@ def fixture_content() -> dict[str, int]:
         "/?page=2",
         "/news/{news}/",
         "/about/",
+        "/takedowns/",
         "/news/",
         "/news/?page=2",
         "/projects/",
@@ -307,3 +308,29 @@ def test_spread_picks_evenly_up_to_the_limit() -> None:
     assert _spread(list(range(24)), 20)[-1] == 23
     assert len(set(_spread(list(range(24)), 20))) == 20
     assert _spread([1, 2, 3], 20) == [1, 2, 3]
+
+
+@pytest.mark.django_db
+def test_takedowns_lists_each_show(client: Client) -> None:
+    for slug, title, holder in (
+        ("an1", "Attack No. 1", "TMS"),
+        ("an1m1", "Attack No. 1: Movie 1", "TMS"),
+        ("x", "X", ""),
+    ):
+        Project.objects.create(
+            title=title,
+            slug=slug,
+            status="finished",
+            takedown_request=holder or None,
+            big_image="b.jpg",
+            small_image="s.jpg",
+        )
+    html = client.get("/takedowns/").content.decode()
+    assert "<li><a href='/project/an1/'>Attack No. 1</a>, at the request of TMS</li>" in html
+    assert "<li><a href='/project/an1m1/'>Attack No. 1: Movie 1</a>, at the request of TMS</li>" in html
+    assert "/project/x/" not in html
+
+
+@pytest.mark.django_db
+def test_takedowns_without_any(client: Client) -> None:
+    assert "Nothing has been taken down so far." in client.get("/takedowns/").content.decode()
