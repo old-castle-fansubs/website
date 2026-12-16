@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static illuminated %}
+{% load static %}
 {% block title %}{{ project.title|striptags }}{% endblock %}
 {% block description %}{% if project.tagline %}{{ project.tagline }}{% else %}{{ project.synopsis|striptags|truncatewords:30 }}{% endif %}{% endblock %}
 {% block og_title %}{{ project.title|striptags }}{% endblock %}
@@ -14,7 +14,7 @@
       {% if elsewhere %}<ul class='elsewhere'>{% for label, urls in elsewhere %}<li>{% if urls|length == 1 %}<a href='{{ urls.0 }}'>{{ label }}</a>{% else %}{{ label }} {% for url in urls %}<a href='{{ url }}'>{{ forloop.counter }}</a>{% if not forloop.last %} {% endif %}{% endfor %}{% endif %}</li>{% endfor %}</ul>{% endif %}
     </div>
     <div class='show-main'>
-      <h1>{% illuminated project.title|striptags %}{% if project.years %} <span class='years'>({{ project.years }})</span>{% endif %}</h1>
+      <h1>{{ project.title|striptags }}{% if project.years %} <span class='years'>({{ project.years }})</span>{% endif %}</h1>
       <section id='project-synopsis'>{{ project.synopsis|safe }}</section>
       {% if project.notes %}
         <section id='project-notes'>{{ project.notes|safe }}</section>
