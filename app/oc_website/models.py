@@ -2,7 +2,7 @@ import hashlib
 import re
 from collections import OrderedDict
 from typing import Optional
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 from django.contrib.contenttypes.fields import GenericForeignKey
 from django.contrib.contenttypes.models import ContentType
@@ -61,7 +61,13 @@ class Project(models.Model):
     synopsis = models.TextField()
     # One line for places too small for the synopsis, like the sidebar.
     tagline = models.CharField(max_length=120, blank=True)
+    # When it aired, for the heading: "1981" or "1969–1971".
+    years = models.CharField(max_length=20, blank=True)
     notes = models.TextField(null=True, blank=True)
+    # Where the video came from, e.g. "R-Raws DVD encodes".
+    source = models.CharField(max_length=120, blank=True)
+    # Who else had a hand in it; may hold a link.
+    credits = models.CharField(max_length=300, blank=True)
     takedown_request = models.CharField(blank=True, null=True, max_length=100)
     is_visible = models.BooleanField(default=True)
     big_image = models.FileField(upload_to="projects/big/")
@@ -113,12 +119,22 @@ class ProjectExternalLink(models.Model):
         return f"{self.url} ({self.project})"
 
 
+# Trackers that are gone; their links stay in the database but are not shown.
+# Trackers that shut down, and nyaa.net, which only mirrors nyaa.si.
+DEAD_HOSTS = {"anidex.info", "nyaa.net"}
+
+
 class ProjectRelease(models.Model):
     project = models.ForeignKey(
         Project, on_delete=models.CASCADE, related_name="releases"
     )
     release_date = models.DateTimeField()
     is_visible = models.BooleanField(default=True)
+    # Total size of the torrent's payload, in bytes.
+    size = models.BigIntegerField(null=True, blank=True)
+    # Technical details archivists look for, as read from the files by the
+    # scan_releases command: container, video, audio and subtitle tracks.
+    media_info = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["-release_date"]
@@ -145,6 +161,51 @@ class ProjectRelease(models.Model):
         if len(numbers) == 1:
             return f"ep. {numbers[0]}"
         return f"ep. {numbers[0]}–{numbers[-1]}"
+
+    @property
+    def length(self) -> str:
+        """The total running time of the release, as m:ss or h:mm:ss."""
+        seconds = round((self.media_info or {}).get("duration") or 0)
+        if not seconds:
+            return ""
+        minutes, seconds = divmod(seconds, 60)
+        hours, minutes = divmod(minutes, 60)
+        if hours:
+            return f"{hours}:{minutes:02d}:{seconds:02d}"
+        return f"{minutes}:{seconds:02d}"
+
+    @property
+    def main_link(self) -> Optional["ProjectReleaseLink"]:
+        """The one link a plain list needs: the magnet, else the first."""
+        links = self.live_links
+        magnets = [link for link in links if link.url.startswith("magnet:")]
+        return (magnets or links or [None])[0]
+
+    @property
+    def name(self) -> str:
+        """The torrent's name, as the magnet gives it or the files suggest."""
+        for link in self.links.all():
+            if link.url.startswith("magnet:"):
+                names = parse_qs(urlsplit(link.url).query).get("dn")
+                if names:
+                    return names[0]
+        files = list(self.files.all())
+        if len(files) == 1:
+            return files[0].base_name
+        if files and files[0].folder:
+            return files[0].folder
+        return f"{self.project.title} {self.episodes}".strip()
+
+    @property
+    def live_links(self) -> list["ProjectReleaseLink"]:
+        """Download links, magnet first, minus trackers that have shut down."""
+        links = [
+            link
+            for link in self.links.all()
+            if (urlsplit(link.url).hostname or "").removeprefix("www.")
+            not in DEAD_HOSTS
+        ]
+        return sorted(links, key=lambda link: link.label != "Magnet")
 
     @property
     def btih(self) -> Optional[str]:
@@ -189,9 +250,31 @@ class ProjectReleaseFile(models.Model):
     episode_number = models.IntegerField(null=True, blank=True)
     episode_title = models.CharField(null=True, blank=True, max_length=200)
     languages = models.ManyToManyField(Language)
+    size = models.BigIntegerField(null=True, blank=True)
+    duration = models.FloatField(null=True, blank=True)  # seconds
 
     class Meta:
         ordering = ["file_name"]
+
+    @property
+    def base_name(self) -> str:
+        """The file's name without the torrent folder it sits in."""
+        return self.file_name.rsplit("/", 1)[-1]
+
+    @property
+    def length(self) -> str:
+        """The running time as m:ss, or h:mm:ss for a feature."""
+        if not self.duration:
+            return ""
+        minutes, seconds = divmod(round(self.duration), 60)
+        hours, minutes = divmod(minutes, 60)
+        if hours:
+            return f"{hours}:{minutes:02d}:{seconds:02d}"
+        return f"{minutes}:{seconds:02d}"
+
+    @property
+    def folder(self) -> str:
+        return self.file_name.rpartition("/")[0]
 
 
 class News(models.Model):

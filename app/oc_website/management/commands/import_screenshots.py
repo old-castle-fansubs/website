@@ -1,3 +1,4 @@
+import hashlib
 from pathlib import Path
 
 from django.core.files import File
@@ -36,12 +37,14 @@ class Command(BaseCommand):
                 old.image.delete(save=False)
                 old.delete()
             for order, path in enumerate(images):
+                # A short content hash in the name gives a new image a new
+                # URL, so browsers never keep showing a replaced one.
+                digest = hashlib.sha1(path.read_bytes()).hexdigest()[:8]
+                name = f"{project.slug}-{order}-{digest}{path.suffix}"
                 with path.open("rb") as handle:
                     ProjectScreenshot.objects.create(
                         project=project,
                         order=order,
-                        image=File(
-                            handle, name=f"{project.slug}-{order}{path.suffix}"
-                        ),
+                        image=File(handle, name=name),
                     )
             self.stdout.write(f"{project.slug}: {len(images)} screenshots")

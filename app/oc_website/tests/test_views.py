@@ -1,7 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from pathlib import Path
 from typing import Any
-from unittest.mock import patch
 
 import pytest
 from django.contrib.auth.models import User
@@ -22,6 +20,7 @@ from oc_website.models import (
     ProjectReleaseLink,
     ProjectScreenshot,
 )
+from oc_website.views import _spread
 
 PAST = datetime(2021, 12, 1, tzinfo=timezone.utc)
 
@@ -87,6 +86,8 @@ def fixture_content() -> dict[str, int]:
         "/?page=2",
         "/news/{news}/",
         "/about/",
+        "/news/",
+        "/news/?page=2",
         "/projects/",
         "/project/glass-mask/",
         "/featured_images/",
@@ -164,123 +165,32 @@ def test_admin_list_renders(
 
 
 @pytest.mark.django_db
-def test_news_list_redirects_home(client: Client) -> None:
-    response = client.get("/news/?page=2")
-    assert response.status_code == 302
-    assert response["Location"] == "/?page=2"
+def test_home_welcomes_back(client: Client) -> None:
+    response = client.get("/")
+    assert b"We're back!" in response.content
+    assert b"Latest releases" not in response.content
 
 
 @pytest.mark.django_db
-def test_home_lists_news_and_sidebar(
+def test_releases_list_the_projects(
     content: dict[str, int], client: Client
 ) -> None:
-    response = client.get("/")
+    response = client.get("/projects/")
+    assert b"/project/glass-mask/" in response.content
+
+
+@pytest.mark.django_db
+def test_news_has_its_own_page(
+    content: dict[str, int], client: Client
+) -> None:
+    response = client.get("/news/")
     assert b"Hello" in response.content
-    assert b"Latest releases" in response.content
-    assert b"ep. 1" in response.content
+    assert b"First" in response.content
 
 
 @pytest.mark.django_db
 def test_missing_news_is_404(client: Client) -> None:
     assert client.get("/news/999/").status_code == 404
-
-
-@pytest.mark.django_db
-def test_empty_site_has_no_archive_pick(client: Client) -> None:
-    response = client.get("/")
-    assert response.status_code == 200
-    assert b"From the archive" not in response.content
-
-
-@pytest.mark.django_db
-def test_archive_pick_shows_a_finished_project(
-    content: dict[str, int], client: Client
-) -> None:
-    Project.objects.update(status="finished")
-    response = client.get("/")
-    assert b"From the archive" in response.content
-    assert b"/project/glass-mask/" in response.content
-
-
-@pytest.mark.django_db
-def test_archive_pick_shows_the_tagline_whole(
-    content: dict[str, int], client: Client
-) -> None:
-    Project.objects.update(status="finished", tagline="Maya wants to act.")
-    response = client.get("/")
-    assert b"Maya wants to act." in response.content
-    assert b"An actress" not in response.content
-
-
-@pytest.mark.django_db
-def test_archive_uses_only_curated_clean_stills(
-    content: dict[str, int], client: Client, tmp_path: Path
-) -> None:
-    project = Project.objects.get()
-    project.status = "finished"
-    project.save()
-    folder = tmp_path / project.slug
-    folder.mkdir()
-    (folder / "clean.webp").write_bytes(b"curated clean frame")
-    ProjectScreenshot.objects.create(
-        project=project, image="projects/screenshots/subtitled-release.webp"
-    )
-    with patch("oc_website.context_processors.ARCHIVE_CLEAN_DIR", tmp_path):
-        response = client.get("/")
-    assert b"img/archive-clean/glass-mask/clean.webp" in response.content
-    assert b"subtitled-release.webp" not in response.content
-
-
-@pytest.mark.django_db
-def test_archive_falls_back_to_cover_while_project_keeps_subtitled_frames(
-    content: dict[str, int], client: Client, tmp_path: Path
-) -> None:
-    project = Project.objects.get()
-    project.status = "finished"
-    project.save()
-    ProjectScreenshot.objects.create(
-        project=project, image="projects/screenshots/subtitled-release.webp"
-    )
-    with patch("oc_website.context_processors.ARCHIVE_CLEAN_DIR", tmp_path):
-        response = client.get("/")
-    assert b"/uploads/projects/big/glass-mask.jpg" in response.content
-    assert b"subtitled-release.webp" not in response.content
-    assert (
-        b"subtitled-release.webp" in client.get("/project/glass-mask/").content
-    )
-
-
-@pytest.mark.django_db
-def test_status_mentions_hiatus_only_without_ongoing_projects(
-    content: dict[str, int], client: Client
-) -> None:
-    assert b"indefinite hiatus" not in client.get("/").content
-    Project.objects.update(status="finished")
-    assert b"indefinite hiatus" in client.get("/").content
-
-
-@pytest.mark.django_db
-@pytest.mark.parametrize(
-    ("choice", "picture"),
-    [
-        ("chin", b"img/stone/mascot-chin.webp"),
-        ("sniff", b"img/stone/mascot-sniff.webp"),
-        ("nonsense", b"img/stone/mascot-chin.webp"),
-    ],
-)
-def test_header_mascot_follows_setting(
-    client: Client, settings: Any, choice: str, picture: bytes
-) -> None:
-    settings.MASCOT = choice
-    response = client.get("/")
-    assert picture in response.content
-
-
-@pytest.mark.django_db
-def test_random_mascot_is_one_of_them(client: Client, settings: Any) -> None:
-    settings.MASCOT = "random"
-    content = client.get("/").content
-    assert b"mascot-chin" in content or b"mascot-sniff" in content
 
 
 @pytest.mark.django_db
@@ -333,7 +243,9 @@ def test_finished_project_prefers_complete_batch_over_newer_partial_release(
     assert [release.pk for release in response.context["releases"]] == [
         batch.pk
     ]
-    assert b"glass-mask-01.mkv" not in response.content
+    # Every torrent of the show is listed, the batch first and in bold.
+    assert response.context["torrents"][0].pk == batch.pk
+    assert b"<tr class='batch'>" in response.content
     assert b"id='sidebar-left'" not in response.content
 
 
@@ -371,16 +283,6 @@ def test_takedown_hides_downloads_and_info_hash(
     assert ("ab" * 20).encode() not in response.content
 
 
-@pytest.mark.django_db
-def test_catalogue_has_no_sidebar(
-    content: dict[str, int], client: Client
-) -> None:
-    response = client.get("/projects/")
-    assert b"id='sidebar-left'" not in response.content
-    assert b"id='sidebar-right'" not in response.content
-    assert b"Glass Mask" in response.content
-
-
 @pytest.mark.parametrize(
     ("url", "label"),
     [
@@ -393,3 +295,68 @@ def test_catalogue_has_no_sidebar(
 )
 def test_release_links_have_readable_labels(url: str, label: str) -> None:
     assert ProjectReleaseLink(url=url).label == label
+
+
+@pytest.mark.django_db
+def test_missing_page_shows_lost_lily(client: Client) -> None:
+    response = client.get("/no-such-page/")
+    assert response.status_code == 404
+    assert b"img/lily/lost-404-v7.webp" in response.content
+
+
+@pytest.mark.django_db
+def test_project_page_hides_dead_tracker_links(client: Client) -> None:
+    project = Project.objects.create(
+        title="Show",
+        slug="show",
+        status="finished",
+        synopsis="<p>x</p>",
+        big_image="projects/big/show.jpg",
+        small_image="projects/small/show.jpg",
+    )
+    release = ProjectRelease.objects.create(
+        project=project, release_date=datetime(2020, 1, 1, tzinfo=timezone.utc)
+    )
+    ProjectReleaseLink.objects.create(
+        release=release, url="https://anidex.info/torrent/1"
+    )
+    ProjectReleaseLink.objects.create(
+        release=release, url="https://nyaa.si/view/1"
+    )
+    response = client.get("/project/show/")
+    assert b"nyaa.si/view/1" in response.content
+    assert b"anidex" not in response.content.lower()
+
+
+@pytest.mark.django_db
+def test_releases_page_lists_hidden_singles(client: Client) -> None:
+    project = Project.objects.create(
+        title="Show",
+        slug="show",
+        status="finished",
+        synopsis="<p>x</p>",
+        big_image="projects/big/show.jpg",
+        small_image="projects/small/show.jpg",
+    )
+    single = ProjectRelease.objects.create(
+        project=project,
+        is_visible=False,
+        release_date=datetime(2020, 1, 1, tzinfo=timezone.utc),
+    )
+    ProjectReleaseLink.objects.create(
+        release=single, url="https://nyaa.si/view/7"
+    )
+    ProjectReleaseLink.objects.create(
+        release=single, url="https://anidex.info/torrent/7"
+    )
+    response = client.get("/releases/")
+    assert response.status_code == 200
+    assert b"nyaa.si/view/7" in response.content
+    assert b"anidex" not in response.content.lower()
+
+
+def test_spread_picks_evenly_up_to_the_limit() -> None:
+    assert _spread(list(range(24)), 20)[0] == 0
+    assert _spread(list(range(24)), 20)[-1] == 23
+    assert len(set(_spread(list(range(24)), 20))) == 20
+    assert _spread([1, 2, 3], 20) == [1, 2, 3]

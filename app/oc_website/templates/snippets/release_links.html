@@ -1,0 +1,13 @@
+{% load static %}<header class='release-head'>
+  <div class='release-what'>
+    <span class='episodes'>{{ release.episodes|default:'Release' }}{% if release.size %} · <span class='release-size'>{{ release.size|filesizeformat }}</span>{% endif %}</span>
+    <span class='date'>{{ release.release_date|date:'M j, Y' }}</span>
+  </div>
+  {% if project.takedown_request %}
+    <p class='takedown'>Links removed due to takedown request sent by {{ project.takedown_request }}.</p>
+  {% else %}
+    <ul class='download-links'>
+      {% for link in release.live_links %}<li><a class='dl-link' href='{{ link.url }}'>{% include 'snippets/link_icon.html' with size=24 labelled=True %}{{ link.label }}</a></li>{% endfor %}
+    </ul>
+  {% endif %}
+</header>

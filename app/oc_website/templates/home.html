@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}We're back!{% endblock %}
+{% block id %}home{% endblock %}
+{% block content %}
+  <section class='welcome'>
+    <div class='welcome-art'>
+      <img class='welcome-lily' src='{% static 'img/lily/home-gate-v16.webp' %}' width='762' height='1100' alt='Lily opening a castle door and waving hello'/>
+      <p class='bubble'>We're back!</p>
+    </div>
+    <div class='welcome-copy'>
+      <p>Old Castle is a one-girl doujin circle subtitling old and forgotten anime that nobody else picked up: 70s and 80s classics, odd OVAs, shows that never got an English release.</p>
+      <p>After a long break the gate is open again. Every finished show is still here, and there's more on the way.</p>
+      <p class='welcome-links'>
+        <a class='stone-button' href='{% url 'projects' %}'>Browse the shows</a>
+        <a href='{% url 'about' %}'>About Old Castle</a>
+      </p>
+    </div>
+  </section>
+
+{% endblock %}

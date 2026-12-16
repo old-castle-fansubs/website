@@ -1,0 +1,13 @@
+{% load static %}{% with files=release.files.all %}<table class='files'>
+  <caption>Files{% with folder=files.0.folder %}{% if folder %} in <code>{{ folder }}/</code>{% endif %}{% endwith %}</caption>
+  <thead><tr><th scope='col' class='ep'>#</th><th scope='col'>File</th><th scope='col' class='length'>Length</th><th scope='col' class='size'>Size</th></tr></thead>
+  <tbody>
+    {% for file in files %}<tr>
+      <td class='ep'>{{ file.episode_number|default_if_none:'' }}</td>
+      <td class='episode'><span class='name'>{{ file.base_name }}{% if file.file_version > 1 %} <span class='version'>v{{ file.file_version }}</span>{% endif %}</span></td>
+      <td class='length'>{{ file.length }}</td>
+      <td class='size'>{% if file.size %}{{ file.size|filesizeformat }}{% endif %}</td>
+    </tr>{% endfor %}
+  </tbody>
+  {% if release.size %}<tfoot><tr><th scope='row' colspan='2'>Torrent total</th><td class='length'>{{ release.length }}</td><td class='size'>{{ release.size|filesizeformat }}</td></tr></tfoot>{% endif %}
+</table>{% endwith %}

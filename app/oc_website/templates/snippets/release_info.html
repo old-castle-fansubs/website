@@ -1,0 +1,17 @@
+{% comment %}What the release is on the left, how it is encoded on the right,
+then the long values across both.{% endcomment %}<div class='release-meta'>
+  <dl class='release-info'>
+    <dt>Status</dt><dd>{{ project.status_repr|capfirst }}</dd>
+    {% if project.source %}<dt>Source</dt><dd>{{ project.source }}</dd>{% endif %}
+    {% if not release.info_rows %}<dt>Subtitles</dt><dd>{% include 'snippets/languages.html' %}</dd>{% endif %}
+    {% for label, value in release.info_rows %}{% if label == 'Subtitles' %}<dt>{{ label }}</dt><dd>{% include 'snippets/languages.html' %} · {{ value }}</dd>{% endif %}{% endfor %}
+    {% for label, value in release.info_rows %}{% if label == 'Runtime' %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endif %}{% endfor %}
+  </dl>
+  {% if release.info_rows %}<dl class='release-info'>
+    {% for label, value in release.info_rows %}{% if label != 'Subtitles' and label != 'Runtime' %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% endif %}{% endfor %}
+  </dl>{% endif %}
+  {% if project.credits or release.btih and not project.takedown_request %}<dl class='release-info wide'>
+    {% if project.credits %}<dt>Credits</dt><dd>{{ project.credits|safe }}</dd>{% endif %}
+    {% if release.btih and not project.takedown_request %}<dt>Info hash</dt><dd class='btih'><code>{{ release.btih }}</code></dd>{% endif %}
+  </dl>{% endif %}
+</div>

@@ -30,6 +30,7 @@ urlpatterns += [
 urlpatterns += [
     path("projects/", views.view_projects, name="projects"),
     path("project/<str:slug>/", views.view_project, name="project"),
+    path("releases/", views.view_releases, name="releases"),
 ]
 
 # anime requests and the guest book, read-only and for staff only

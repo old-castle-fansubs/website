@@ -1,75 +1,66 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static illuminated %}
 {% block title %}{{ project.title|striptags }}{% endblock %}
+{% block description %}{% if project.tagline %}{{ project.tagline }}{% else %}{{ project.synopsis|striptags|truncatewords:30 }}{% endif %}{% endblock %}
+{% block og_title %}{{ project.title|striptags }}{% endblock %}
+{% block og_description %}{% if project.tagline %}{{ project.tagline }}{% else %}{{ project.synopsis|striptags|truncatewords:30 }}{% endif %}{% endblock %}
+{% block og_extra %}<meta property='og:type' content='video.tv_show'/>
+  <meta property='og:image' content='{{ request.scheme }}://{{ request.get_host }}{{ project.big_image.url }}'/>{% endblock %}
 {% block id %}project{% endblock %}
-{% block panel_heading %}
-  <header class='panel-heading'>
-    <h1>{{ project.title|striptags }}</h1>
-    <p>{{ project.status_repr|capfirst }}{% for language in project.languages %} {% include 'snippets/flag.html' with country_code=language %}{% endfor %}</p>
-  </header>
-{% endblock %}
 {% block content %}
-  <div id='project-wrapper'>
-    <div class='project-overview'>
-      <aside id='project-aside'>
-        <a href='{{ project.big_image.url }}'><img src='{{ project.big_image.url }}' alt='{{ project.title|striptags }}'/></a>
-      </aside>
-      <div class='project-summary'>
-        {% if project.tagline %}<p class='tagline'>{{ project.tagline }}</p>{% endif %}
-        <p class='overview-status'>{{ project.status_repr|capfirst }}{% for language in project.languages %} {% include 'snippets/flag.html' with country_code=language %}{% endfor %}</p>
-        <ul class='elsewhere'>
-          {% for link in project.links.all %}
-            <li><a href='{{ link.url }}'>{% if 'anidb' in link.url %}AniDB{% elif 'myanimelist' in link.url %}MyAnimeList{% elif 'animenewsnetwork' in link.url %}Anime News Network{% elif 'wikipedia' in link.url %}Wikipedia{% else %}{{ link.url|cut:'https://'|cut:'http://'|cut:'www.' }}{% endif %}</a></li>
-          {% endfor %}
-          <li><a class='download-jump' href='#downloads-heading'>Jump to downloads ↓</a></li>
-        </ul>
-      </div>
+  <div class='show'>
+    <div class='show-side'>
+      <a class='cover' href='{{ project.big_image.url }}'><img src='{{ project.big_image.url }}' alt='{{ project.title|striptags }}'/></a>
+      {% if elsewhere %}<ul class='elsewhere'>{% for label, urls in elsewhere %}<li>{% if urls|length == 1 %}<a href='{{ urls.0 }}'>{{ label }}</a>{% else %}{{ label }} {% for url in urls %}<a href='{{ url }}'>{{ forloop.counter }}</a>{% if not forloop.last %} {% endif %}{% endfor %}{% endif %}</li>{% endfor %}</ul>{% endif %}
     </div>
-    <article id='project-details'>
+    <div class='show-main'>
+      <h1>{% illuminated project.title|striptags %}{% if project.years %} <span class='years'>({{ project.years }})</span>{% endif %}</h1>
       <section id='project-synopsis'>{{ project.synopsis|safe }}</section>
       {% if project.notes %}
-        <details id='project-notes'><summary>Release notes</summary>{{ project.notes|safe }}</details>
+        <section id='project-notes'>{{ project.notes|safe }}</section>
       {% endif %}
-    </article>
+      {% if top %}<img class='handover' src='{% static 'img/lily/s-project-handover-v6.webp' %}' width='420' height='453' alt='Lily holding out a VHS tape'/>{% endif %}
+    </div>
   </div>
 
-  <section class='downloads' aria-labelledby='downloads-heading'>
-    <h2 id='downloads-heading'>{% if batch_release %}Complete release{% else %}Downloads{% endif %}</h2>
+  <section class='downloads' id='downloads' aria-labelledby='downloads-heading'>
     {% block project_releases %}
-      <ul class='release'>
-        {% for release in releases %}
-          <li>
-            <header>
-              <span class='episodes'>{% if batch_release and release.files.count > 1 %}Batch · {% endif %}{{ release.episodes|default:'Release' }}</span>
-              <span class='date'>{{ release.release_date|date:'M j, Y' }}</span>
-              {% if not project.takedown_request %}
-                <ul class='download-links'>
-                  {% for link in release.links.all %}<li><a href='{{ link.url }}'>{{ link.label }}</a></li>{% endfor %}
-                </ul>
-              {% endif %}
-            </header>
-            {% if project.takedown_request %}<p class='takedown'>Links removed due to takedown request sent by {{ project.takedown_request }}.</p>{% endif %}
-            {% with files=release.files.all %}
-              <details class='files'>
-                <summary>{{ files|length }} file{{ files|length|pluralize }} · details</summary>
-                <ul>{% for file in files %}<li>{{ file.file_name }}{% if file.file_version > 1 %} (v{{ file.file_version }}){% endif %}</li>{% endfor %}</ul>
-                {% if release.btih and not project.takedown_request %}<p class='btih'>Info hash <code>{{ release.btih }}</code></p>{% endif %}
-              </details>
-            {% endwith %}
-          </li>
-        {% empty %}<li class='empty'>No releases yet.</li>{% endfor %}
-      </ul>
+      {% if top %}
+        <h2 id='downloads-heading' class='visually-hidden'>Files</h2>
+        <hr class='plain lily-floor'/>
+        {% include 'snippets/release_info.html' with release=top %}
+        <hr class='plain'/>
+        {% if project.takedown_request %}<p class='takedown'>Links removed due to takedown request sent by {{ project.takedown_request }}.</p>{% endif %}
+        {% if batch_release %}{% include 'snippets/show_files.html' with batch=batch_release others=torrents|slice:'1:' %}{% else %}{% include 'snippets/torrent_table.html' with releases=torrents %}{% endif %}
+        {% if not batch_release %}{% include 'snippets/file_table.html' with release=top %}{% endif %}
+      {% else %}
+        {% include 'snippets/lily_divider.html' %}
+        <h2 id='downloads-heading'>Downloads</h2>
+        <ul class='release'>
+          {% for release in releases %}
+            <li>
+              <div class='release-top'>
+                {% include 'snippets/release_links.html' %}
+                {% include 'snippets/release_info.html' %}
+              </div>
+              {% include 'snippets/file_table.html' %}
+            </li>
+          {% empty %}<li class='empty'>No releases yet.</li>{% endfor %}
+        </ul>
+      {% endif %}
     {% endblock %}
   </section>
 
-  {% with shots=project.screenshots.all %}
+  {% with shots=screenshots %}
     {% if shots %}
+      {% include 'snippets/lily_divider.html' %}
       <section class='project-gallery' aria-labelledby='screenshots-heading'>
         <h2 id='screenshots-heading'>Screenshots</h2>
         <ul class='screenshots'>
           {% for shot in shots %}<li><a href='{{ shot.image.url }}'><img src='{{ shot.image.url }}' loading='lazy' alt='Screenshot {{ forloop.counter }}'/></a></li>{% endfor %}
         </ul>
       </section>
+      <script src='{% static 'lightbox.js' %}' defer></script>
     {% endif %}
   {% endwith %}
 {% endblock %}

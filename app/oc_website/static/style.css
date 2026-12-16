@@ -253,7 +253,7 @@ a:hover {
 #top-nav .nav-art {
   display: none;
 }
-@media (min-width: 761px) {
+@media all {
   #top-nav {
     height: 8cqw;
     padding-bottom: 0;
@@ -1542,7 +1542,7 @@ body::before { display: none; }
 #top-nav .button-vine { display: none; }
 
 /* Align labels to the painted tab faces, using the artwork's proportions. */
-@media (min-width: 761px) {
+@media all {
   #top-nav {
     height: auto;
     aspect-ratio: 2172 / 298;
@@ -1570,4 +1570,2007 @@ body::before { display: none; }
     line-height: 1;
     font-size: clamp(1.1rem, 2.4cqw, 1.45rem);
   }
+}
+
+/* Lily shares the compact masthead without covering the title. */
+#sky .mascot {
+  right: 0;
+  height: 100%;
+  bottom: -0.5rem;
+}
+#sky .mascot-recline {
+  width: 35%;
+  height: auto;
+}
+#sky h1,
+.pose-recline #sky h1 {
+  left: 52%;
+  font-size: clamp(1.7rem, 4.4cqw, 2.8rem);
+}
+.pose-recline #sky {
+  height: clamp(90px, 12cqw, 150px);
+}
+@media (max-width: 760px) {
+  #sky .mascot { height: 85%; }
+  #sky .mascot-recline { width: 35%; height: auto; }
+  #sky h1,
+  .pose-recline #sky h1 {
+    left: 50%;
+    top: 46%;
+    font-size: clamp(1.1rem, 4.5cqw, 2rem);
+  }
+}
+
+/* Simplified layout: one column on the sky, the shows as the home page,
+   one quiet line of footer. */
+#columns,
+.without-sidebar #columns {
+  max-width: 880px;
+  padding-inline: 1rem;
+}
+.news .date,
+.project-card-copy p,
+.project-card-meta,
+.catalogue-section > h2 small {
+  color: #33425a;
+}
+#home .intro p {
+  max-width: 34rem;
+  margin: 0.4rem auto 0.6rem;
+  font-size: 1.1rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+#projects .cover img {
+  object-fit: cover;
+}
+#bottom {
+  margin: 3rem auto 0;
+  padding: 1rem 1rem 2rem;
+  max-width: 880px;
+  border-top: 1px solid #8fa6c8;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #33425a;
+}
+
+/* Home: Lily welcomes people back. */
+.welcome {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.welcome-lily {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.welcome-copy p {
+  margin: 0 0 0.9rem;
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+.welcome .bubble {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 1.2rem;
+  padding: 0.5rem 1.2rem 0.6rem;
+  border: 3px solid var(--ink);
+  border-radius: 1.6rem;
+  background: #fffdf8;
+  font-family: var(--blackletter);
+  font-size: clamp(2rem, 5cqw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+  box-shadow: 0 3px 0 rgba(22, 32, 90, 0.25);
+}
+.welcome .bubble::before,
+.welcome .bubble::after {
+  content: "";
+  position: absolute;
+  top: 55%;
+  border-style: solid;
+}
+.welcome .bubble::before {
+  left: -1.3rem;
+  border-width: 0.7rem 1.3rem 0.7rem 0;
+  border-color: transparent var(--ink) transparent transparent;
+}
+.welcome .bubble::after {
+  left: -0.85rem;
+  margin-top: 0.22rem;
+  border-width: 0.48rem 0.9rem 0.48rem 0;
+  border-color: transparent #fffdf8 transparent transparent;
+}
+.welcome-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.4rem;
+  margin-top: 1.4rem;
+}
+a.stone-button {
+  display: inline-block;
+  padding: 0.55rem 1.6rem 0.6rem;
+  border: 12px solid transparent;
+  border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px;
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.stone-button:hover {
+  border-image-source: url("img/stone/button-active.webp");
+}
+
+/* Footer: Lily rests her chin on the line. */
+#bottom {
+  position: relative;
+  padding-top: 1.2rem;
+}
+#bottom .footer-lily {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 100%;
+  width: 4.6rem;
+  height: auto;
+  margin-bottom: -1px;
+}
+#bottom p {
+  margin: 0 0 0.3rem;
+}
+#bottom .footer-name {
+  font-family: var(--blackletter);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .welcome {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .welcome-lily {
+    width: min(70%, 18rem);
+  }
+  .welcome .bubble::before,
+  .welcome .bubble::after {
+    display: none;
+  }
+  .welcome-links {
+    justify-content: center;
+  }
+}
+/* The render stops at her standing boot; let it fade into the sky. */
+.welcome-lily {
+  mask-image: linear-gradient(to bottom, #000 86%, transparent 99%);
+}
+
+/* Phones get the same engraved ledge as desktop, scaled to the width,
+   instead of separate stone buttons. Nothing may widen the page. */
+html,
+body {
+  overflow-x: clip;
+}
+@media (max-width: 760px) {
+  #top-nav {
+    height: auto;
+    min-height: 0;
+    padding-bottom: 0;
+    aspect-ratio: 2172 / 298;
+  }
+  #top-nav .bar,
+  #top-nav::before,
+  #top-nav::after {
+    display: none;
+  }
+  #top-nav ul {
+    gap: 0;
+  }
+  #top-nav a {
+    min-height: 0;
+    border: 0;
+    font-size: clamp(0.95rem, 4.3vw, 1.15rem);
+  }
+}
+
+/* Round 1 of the critique. */
+:root {
+  --link-text-color: #17298a;
+  --visited-link-text-color: #3b2d85;
+}
+.news .date,
+.project-card-copy p,
+.project-card-meta,
+.catalogue-section > h2 small,
+#bottom {
+  color: #26324d;
+}
+/* Home: art and copy on two equal columns. */
+.welcome {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem 2.5rem;
+}
+.welcome-lily {
+  width: 92%;
+  justify-self: center;
+}
+/* Page titles start where the text starts. */
+.panel-heading,
+#content .panel-heading h1,
+#content .news h2,
+.news .date {
+  text-align: left;
+}
+#content .panel-heading h1 {
+  font-size: 2rem;
+}
+#content .news h2 {
+  font-size: 1.35rem;
+  margin: 1.4rem 0 0.15rem;
+}
+.news {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.news img {
+  max-width: 100%;
+  height: auto;
+}
+.news hr {
+  border: 0;
+  height: 1px;
+  background: rgba(22, 32, 90, 0.25);
+  margin-top: 1.6rem;
+}
+/* Release notes: a plain fold, like the file lists. */
+#project #project-notes {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin: 1rem 0;
+}
+#project #project-notes summary {
+  color: var(--ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+/* Releases grid: the flags line up at the bottom of each card. */
+#projects li.project > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.project-card-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.project-card-copy p {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+.project-card-meta {
+  margin-top: auto;
+}
+/* About: one width for the name column in every table. */
+#about td.flag {
+  width: 1.6rem;
+  padding-left: 0;
+}
+#about td.name {
+  width: 9rem;
+}
+#about .our-banner {
+  display: block;
+}
+/* Footer: leave Lily room above the line. */
+#bottom {
+  margin-top: 6rem;
+}
+/* 404: Lily searching beside the message. */
+.lost {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 1rem 0 2rem;
+}
+.lost img {
+  width: 11rem;
+  height: auto;
+  flex: none;
+}
+.lost h1 {
+  margin-top: 0;
+  font-size: 2rem;
+}
+@media (max-width: 760px) {
+  .welcome {
+    grid-template-columns: 1fr;
+  }
+  .welcome {
+    text-align: left;
+    justify-items: start;
+  }
+  .welcome-lily {
+    width: 11.5rem;
+    justify-self: center;
+  }
+  .welcome .bubble {
+    justify-self: center;
+  }
+  .welcome-links {
+    justify-content: flex-start;
+  }
+  .lost {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  .lost img {
+    width: 7rem;
+  }
+}
+
+/* Round 2 of the critique. */
+/* Meta text: a touch larger, navy. */
+.news .date,
+.project-card-copy p,
+.catalogue-section > h2 small,
+.panel-heading p {
+  font-size: 0.95rem;
+  color: #2b3558;
+}
+.panel-heading p {
+  margin-top: 0.35rem;
+}
+#project .tagline {
+  margin-top: 0.4rem;
+}
+/* Releases: every cover in the same 3:4 box, so titles line up; the
+   flags follow the text. */
+#projects .cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+#projects .cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.project-card-copy p {
+  -webkit-line-clamp: 2;
+}
+.project-card-meta {
+  margin-top: 0.2rem;
+}
+/* Project: the cover sits in the synopsis and the text flows under it,
+   so no empty band opens beside a long synopsis. */
+@media (min-width: 761px) {
+  #project #project-wrapper {
+    display: flow-root;
+  }
+  #project .project-overview {
+    display: block;
+  }
+  #project #project-aside {
+    float: right;
+    width: 13rem;
+    margin: 0.3rem 0 1rem 2rem;
+  }
+}
+/* One kind of section rule: a faint line, no diamond. */
+#project #content > h2::after,
+#about #content > h2::after {
+  height: 1px;
+  margin-top: 0.35rem;
+  background: rgba(22, 32, 90, 0.25);
+}
+/* News images sit with the text. */
+.news img {
+  display: block;
+  margin: 1rem 0;
+}
+.pagination .step-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.2rem;
+}
+/* Folds are big enough to tap. */
+details > summary {
+  padding: 0.55rem 0;
+}
+/* Footer: the line and Lily on the content's edges. */
+#bottom {
+  box-sizing: border-box;
+  max-width: 880px;
+  padding-inline: 0;
+}
+#bottom .footer-lily {
+  right: 0;
+}
+@media (max-width: 760px) {
+  #page {
+    padding-inline: 0.4rem;
+  }
+  #columns,
+  #bottom {
+    margin-inline: 0.6rem;
+  }
+  #columns {
+    padding-inline: 0;
+  }
+  /* The nav labels sit on the slabs; the whole ledge is the tap target. */
+  #top-nav ul {
+    height: 100%;
+  }
+  #top-nav li {
+    align-items: stretch;
+  }
+  #top-nav a {
+    align-items: flex-start;
+    padding-top: 0.15em;
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+  }
+  .welcome .bubble {
+    justify-self: center;
+  }
+  .welcome-links {
+    justify-content: center;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  #top-nav a {
+    padding-top: 0.12em;
+    line-height: 1.15;
+    font-size: 4.1vw;
+  }
+  #top-nav a:hover,
+  #top-nav a[aria-current] {
+    background: none;
+  }
+  .welcome .bubble {
+    display: table;
+    margin-inline: auto;
+  }
+}
+
+/* Round 3 of the critique. */
+#project .elsewhere {
+  margin-bottom: 1rem;
+}
+#project .elsewhere a {
+  display: inline-block;
+  padding: 0.3rem 0;
+}
+#project #project-aside {
+  width: 12rem;
+}
+.project-card-copy p {
+  -webkit-line-clamp: 3;
+}
+#projects .cover img {
+  object-position: top;
+}
+#about .our-banner,
+#about #friends img {
+  border: 1px solid rgba(22, 32, 90, 0.45);
+}
+/* Home already has Lily twice. */
+#home #bottom .footer-lily {
+  display: none;
+}
+#home #bottom {
+  margin-top: 3rem;
+}
+@media (max-width: 760px) {
+  .welcome-links {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}
+
+/* Type pass: a normal 16px base and one serif everywhere (the nav's
+   Garamond); blackletter only in the wordmark. */
+html {
+  font-size: 100%;
+  line-height: 1.55;
+}
+body,
+#content .panel-heading h1,
+#content .news h2,
+#content h2,
+#content h3,
+.project-card-copy,
+#bottom {
+  font-family: var(--serif);
+}
+body {
+  font-size: 1.125rem;
+}
+#content .panel-heading h1,
+.lost h1 {
+  font-size: 2.1rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+#content h2,
+#content .news h2,
+.catalogue-section > h2 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+#content .project-card-copy h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.news {
+  font-size: 1.125rem;
+}
+#project .tagline {
+  font-size: 1.3rem;
+  line-height: 1.35;
+}
+.news .date,
+.project-card-copy p,
+.catalogue-section > h2 small,
+.panel-heading p,
+#bottom {
+  font-size: 1rem;
+}
+.welcome-copy p {
+  font-size: 1.2rem;
+}
+#bottom .footer-name {
+  font-size: 1.2rem;
+}
+/* The bubble talks like the rest of the page. */
+.welcome .bubble {
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 600;
+  padding: 0.35rem 1.1rem 0.45rem;
+  border-width: 2px;
+  border-radius: 1.3rem;
+}
+a.stone-button {
+  padding: 0.25rem 1.1rem 0.3rem;
+  border-width: 9px;
+  border-image-width: 9px 11px;
+  font-size: 1.1rem;
+}
+@media (max-width: 760px) {
+  html {
+    font-size: 100%;
+  }
+  body,
+  .news {
+    font-size: 1.0625rem;
+  }
+  #content .panel-heading h1 {
+    font-size: 1.75rem;
+  }
+}
+
+/* Themes. The painted sky stays behind the header only and fades into a
+   plain page under the nav, so text never sits on the texture. Dark
+   follows the system setting: a night sky behind the same art. */
+:root {
+  color-scheme: light dark;
+  --page: #fffcf6;
+  --sky: #c9e2fa;
+  --text-color: #1d2033;
+  --heading: #16205a;
+  --meta: #4a4f68;
+  --rule: rgba(22, 32, 90, 0.2);
+  --link-text-color: #1f3a9e;
+  --visited-link-text-color: #4a3590;
+  --hovered-link-text-color: #3d6ad6;
+  --bubble: #fffdf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #151827;
+    --sky: #2b3a66;
+    --text-color: #e4e0d6;
+    --heading: #f0e3c4;
+    --meta: #a9adc4;
+    --rule: rgba(240, 227, 196, 0.2);
+    --link-text-color: #9fb6ff;
+    --visited-link-text-color: #c3a8ff;
+    --hovered-link-text-color: #c8d6ff;
+    --bubble: #222740;
+  }
+}
+body {
+  color: var(--text-color);
+  background:
+    linear-gradient(to bottom, transparent 9rem, var(--page) 24rem),
+    var(--sky) url("img/ui/sky-texture.webp") repeat top / 640px;
+  background-blend-mode: normal, multiply;
+}
+#content,
+#content p,
+#content li,
+#content td {
+  color: var(--text-color);
+}
+#content h1,
+#content h2,
+#content h3,
+#content .panel-heading h1,
+#content .news h2,
+#bottom .footer-name {
+  color: var(--heading);
+}
+.news .date,
+.project-card-copy p,
+.project-card-meta,
+.catalogue-section > h2 small,
+.panel-heading p,
+.date,
+#bottom {
+  color: var(--meta);
+}
+#content a,
+#bottom a {
+  color: var(--link-text-color);
+}
+#content a:visited {
+  color: var(--visited-link-text-color);
+}
+#content a:hover,
+#bottom a:hover {
+  color: var(--hovered-link-text-color);
+}
+#content .project-card-copy h3,
+#projects li.project > a {
+  color: var(--heading);
+}
+#project #content > h2::after,
+#about #content > h2::after,
+.news hr {
+  background: var(--rule);
+}
+#bottom {
+  border-top-color: var(--rule);
+}
+.welcome .bubble {
+  background: var(--bubble);
+  color: var(--heading);
+  border-color: var(--heading);
+}
+.welcome .bubble::before {
+  border-right-color: var(--heading);
+}
+.welcome .bubble::after {
+  border-right-color: var(--bubble);
+}
+/* The stone keeps its navy lettering in both themes. */
+#top-nav a,
+#top-nav a:visited,
+a.stone-button,
+a.stone-button:visited {
+  color: #16205a;
+}
+@media (prefers-color-scheme: dark) {
+  /* Night: dim the texture, keep the clouds' own light. */
+  body {
+    background-blend-mode: normal, multiply;
+  }
+  #sky h1 a,
+  #sky h1 {
+    color: #16205a;
+  }
+  #project #project-aside img,
+  .screenshots img {
+    border-color: #3a4166;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f0e3c4;
+    --muted: #a9adc4;
+    --accent: #9fb6ff;
+  }
+}
+#content a.stone-button,
+#content a.stone-button:visited,
+#content a.stone-button:hover {
+  color: #16205a;
+}
+
+/* Page: soft paper under everything; the sky is a band at the top that
+   fades into it. */
+body {
+  position: relative;
+  background: var(--page) url("img/ui/paper-texture.webp") repeat;
+  background-size: 512px;
+  background-blend-mode: multiply;
+}
+body::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: 25rem;
+  background: var(--sky) url("img/ui/sky-texture.webp") repeat top / 640px;
+  background-blend-mode: multiply;
+  mask-image: linear-gradient(to bottom, #000 40%, transparent);
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #1d2136;
+  }
+}
+/* The header is castles and clouds only; the wordmark sits in the middle
+   of the clear sky to the right of the castle. */
+#sky h1 {
+  left: 58%;
+}
+/* The castle stands on the right; the wordmark opens on the left. */
+#sky .cloudscape {
+  scale: -1 1;
+}
+#sky h1 {
+  left: 36%;
+}
+@media (max-width: 760px) {
+  #sky h1 {
+    left: 36%;
+  }
+}
+
+/* Lily in the body: beside a page's title, or floated into its text. */
+.panel-heading.with-lily {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lily-recline {
+  width: min(22rem, 48%);
+  height: auto;
+  margin-bottom: -0.4rem;
+}
+.lily-float {
+  float: right;
+  width: 11rem;
+  height: auto;
+  margin: 0 0 1rem 1.5rem;
+}
+.lily-float.left {
+  float: left;
+  margin: 0 1.5rem 1rem 0;
+}
+@media (max-width: 760px) {
+  .lily-recline {
+    width: 45%;
+  }
+  .lily-float {
+    width: 7.5rem;
+  }
+}
+#about .lily-float {
+  width: 13rem;
+  margin-top: -0.5rem;
+}
+#about #content h2 {
+  clear: both;
+}
+@media (max-width: 760px) {
+  #about .lily-float {
+    width: 8rem;
+  }
+}
+
+/* Header: a bigger, heavier wordmark; the end labels clear the ivy. */
+#sky h1 {
+  font-size: clamp(2.1rem, 6cqw, 3.9rem);
+  -webkit-text-stroke: 0.025em currentColor;
+  paint-order: stroke fill;
+  line-height: 0.95;
+}
+#sky h1 small {
+  font-size: 0.55em;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+/* The nav is one plain slab (ledge/base.webp) with ivy at both ends.
+   Labels share the clear stone between the ivy evenly; a seam overlay
+   (ledge/divider.webp) sits between them, and cracks and sprigs from
+   ledge/ are pasted on top where we like. Art coordinates map to the
+   nav box as x_nav = x_art / 2172 * 122% - 11%. */
+#top-nav ul {
+  left: 11.5%;
+  width: 76.4%;
+}
+#top-nav li {
+  position: relative;
+}
+#top-nav li + li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -15%;
+  left: 0;
+  height: 125%;
+  aspect-ratio: 48 / 110;
+  translate: -50% 0;
+  background: url("img/stone/ledge/divider.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+#top-nav .ledge-deco {
+  position: absolute;
+  z-index: 0;
+  height: auto;
+  pointer-events: none;
+}
+#top-nav .deco-crack {
+  left: 66%;
+  top: 4%;
+  width: 3.6%;
+}
+#top-nav .deco-vine {
+  left: 39%;
+  top: -18%;
+  width: 6.6%;
+  scale: -1 1;
+}
+@media (max-width: 760px) {
+  #top-nav a {
+    font-size: 3.6vw;
+  }
+}
+/* The list box is exactly the slab band (art rows 466-576) at every
+   width, so a divider is simply the box's full height. */
+#top-nav ul,
+#top-nav ul[class] {
+  top: -5.5%;
+  height: 45%;
+}
+@media all {
+  #top-nav ul {
+    top: -5.5%;
+    height: 45%;
+  }
+}
+#top-nav li + li::before {
+  top: 0;
+  height: 100%;
+}
+#top-nav .deco-vine {
+  left: 46.4%;
+  top: -20%;
+}
+#top-nav .deco-crack {
+  left: 32%;
+  top: 2%;
+}
+/* The sprig grows out of the middle seam: its cut stem end (left edge
+   once mirrored, 36% down) sits under the divider at the slab's middle. */
+#top-nav .deco-vine {
+  left: 49.7%;
+  top: 8.5%;
+  width: 5%;
+}
+@media (max-width: 760px) {
+  #top-nav .deco-vine {
+    width: 3.6%;
+    top: 11%;
+  }
+}
+
+/* Seams. Each divider is the original seam between two touching slabs
+   (ledge/divider.webp, 31 x 110 art px, with its own transparent notch);
+   the base slab is masked away under every divider so the notch shows
+   the sky. Dividers sit before, between and after the items: in nav %
+   at 11.5 + 76.4 * k / 4, which is (p + 11) / 1.22 in art %: 18.44,
+   34.10, 49.75, 65.41, 81.07. The mask holes are +-0.69% wide (15 art
+   px) over the slab rows 466-576 (64.36% - 79.56%). The ivy is its own
+   layer above the dividers. */
+#top-nav .nav-art:not(.nav-ivy) {
+  mask-image:
+    linear-gradient(to bottom, #000 64.36%, transparent 64.36% 79.56%, #000 79.56%),
+    linear-gradient(to right,
+      #000 17.75%, transparent 17.75% 19.13%,
+      #000 19.13% 33.41%, transparent 33.41% 34.79%,
+      #000 34.79% 49.06%, transparent 49.06% 50.44%,
+      #000 50.44% 64.72%, transparent 64.72% 66.1%,
+      #000 66.1% 80.38%, transparent 80.38% 81.76%,
+      #000 81.76%);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  mask-composite: add;
+}
+#top-nav .nav-ivy {
+  z-index: 2;
+}
+#top-nav li::before,
+#top-nav li:last-child::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 31 / 110;
+  background: url("img/stone/ledge/divider.webp") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+#top-nav li::before {
+  left: 0;
+  translate: -50% 0;
+}
+#top-nav li:last-child::after {
+  right: 0;
+  translate: 50% 0;
+}
+#top-nav .deco-vine {
+  z-index: 3;
+  left: 49.95%;
+}
+#top-nav a:hover,
+#top-nav a[aria-current] {
+  background: none;
+}
+
+/* Phones: no side ivy. The ledge is scaled so the end dividers (art x
+   400.5 and 1760.8) sit on the screen edges and the stones run off
+   both sides; the ivy lies beyond them, outside the frame. Art width
+   2172 / 1360.3 = 159.67% of the nav; it starts at -400.5 / 2172 of
+   that. The slab band (art rows 466-576) lands at the top 42.6% of a
+   nav box 0.19 times its width tall. */
+@media (max-width: 760px) {
+  #top-nav {
+    aspect-ratio: 1 / 0.19;
+  }
+  #top-nav .nav-art,
+  #top-nav .nav-art:not(.nav-ivy) {
+    width: 159.67%;
+    max-width: none;
+    left: -29.44%;
+    translate: none;
+    bottom: 0;
+  }
+  #top-nav .nav-ivy {
+    display: none;
+  }
+  #top-nav ul {
+    left: 0;
+    width: 100%;
+    top: 0.2%;
+    height: 42.6%;
+  }
+  #top-nav .deco-vine {
+    left: 50.3%;
+    top: 13%;
+    width: 6.5%;
+  }
+  #top-nav .deco-crack {
+    left: 26.8%;
+    top: 7%;
+    width: 4.7%;
+  }
+}
+
+/* koko's Lily renders. */
+.welcome-lily {
+  mask-image: none;
+}
+#about .lily-float {
+  width: 24rem;
+  margin: 0 0 1rem 1.5rem;
+}
+#bottom .footer-lily {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 17rem;
+  height: auto;
+  margin-bottom: -0.7rem;
+}
+@media (max-width: 760px) {
+  #about .lily-float {
+    float: none;
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto 1rem;
+  }
+  #bottom .footer-lily {
+    width: 12rem;
+  }
+  /* Labels sit on the stone face (art rows 483-567 of the 466-576
+     band), not on its top edge. */
+  #top-nav li,
+  #top-nav a {
+    height: 100%;
+  }
+  #top-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6% 0 0;
+  }
+}
+@media (max-width: 760px) {
+  #top-nav a {
+    padding-top: 2%;
+  }
+}
+
+/* Small-spot Lily stickers (koko's close framings, made to read small). */
+.lily-sticker {
+  float: right;
+  width: 9rem;
+  height: auto;
+  margin: -0.4rem 0 0.6rem 1.2rem;
+}
+#about .lily-float {
+  width: 13rem;
+}
+#news .panel-heading .lily-heading {
+  width: 8.5rem;
+  height: auto;
+  margin-bottom: -0.6rem;
+}
+.lily-pager {
+  display: block;
+  width: 7.5rem;
+  height: auto;
+  margin: 1.5rem 0 -0.4rem auto;
+}
+#bottom .footer-lily {
+  width: 11rem;
+  margin-bottom: -0.2rem;
+}
+#project .downloads {
+  display: flow-root;
+}
+@media (max-width: 760px) {
+  .lily-sticker {
+    width: 6.5rem;
+  }
+  #about .lily-float {
+    float: right;
+    width: 8rem;
+    margin: 0 0 0.6rem 1rem;
+  }
+  #bottom .footer-lily {
+    width: 8.5rem;
+  }
+}
+#news .panel-heading .lily-heading {
+  width: 6.5rem;
+}
+.panel-heading.with-lily .lily-recline {
+  width: min(16rem, 45%);
+  margin-bottom: -0.3rem;
+}
+
+/* Sticker sheet (one coherent set). */
+.news-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.news-emblem {
+  width: 3.4rem;
+  height: auto;
+}
+.news-sprig {
+  display: block;
+  width: 9rem;
+  height: auto;
+  margin: 2rem auto 1.5rem;
+}
+#news article.news hr {
+  display: none;
+}
+#news article.news img.news-sprig {
+  display: block;
+  margin: 2rem auto 1.5rem;
+  float: none;
+}
+
+/* Illuminated initials: the first letter of a page heading is carved stone. */
+h1 .illuminated {
+  display: inline-flex;
+  align-items: flex-end;
+}
+h1 .illuminated .initial {
+  width: auto;
+  height: 2.2em;
+  margin: 0 0.04em -0.12em -0.1em;
+}
+#news article.news img.news-sprig {
+  width: min(20rem, 80%);
+  margin: 2.5rem auto 2rem;
+}
+h1 .illuminated .initial {
+  height: 1.9em;
+  margin: 0 0.02em -0.18em 0;
+}
+
+/* Project page: release info and file list. */
+.release-info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1.2rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.95rem;
+}
+.release-info dt {
+  color: var(--meta, #555);
+  font-variant: small-caps;
+  letter-spacing: 0.03em;
+}
+.release-info dd {
+  margin: 0;
+}
+.release-info .language + .language::before {
+  content: ", ";
+}
+.release-info .flag {
+  height: 0.8em;
+  vertical-align: baseline;
+}
+#project table.files {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+#project table.files caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.4rem;
+  color: var(--heading);
+}
+#project table.files caption code {
+  font-weight: 400;
+}
+#project table.files th,
+#project table.files td {
+  padding: 0.18rem 0.5rem;
+  text-align: left;
+  border: none;
+}
+#project table.files thead th {
+  font-variant: small-caps;
+  font-weight: 400;
+  color: var(--meta, #555);
+}
+#project table.files td:last-child,
+#project table.files th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+#project table.files tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--heading) 5%, transparent);
+}
+#project table.files tfoot th,
+#project table.files tfoot td {
+  font-weight: 600;
+  padding-top: 0.5rem;
+}
+#project table.files .version {
+  font-size: 0.8em;
+  color: var(--meta, #555);
+}
+
+/* A notch bigger: the owner's screens found 18px small. */
+body {
+  font-size: 1.25rem;
+}
+.release-info {
+  font-size: 1.05rem;
+}
+#project table.files {
+  font-size: 0.98rem;
+}
+@media (max-width: 760px) {
+  body {
+    font-size: 1.125rem;
+  }
+}
+
+/* Release head: what it is, how big, where to get it. Details follow. */
+#project .release-head {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "what"
+    "links";
+  align-items: end;
+  gap: 0.6rem 1.5rem;
+  margin-bottom: 1.6rem;
+}
+#project .release-what {
+  grid-area: what;
+}
+#project .release-what .episodes {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--heading);
+}
+#project .release-what .date {
+  color: var(--meta, #555);
+}
+#project .release-size {
+  white-space: nowrap;
+}
+#project .release-head .download-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#project .release-head .download-links {
+  gap: 0.4rem 1.4rem;
+}
+#project .release-head .download-links a {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+#project .release-info {
+  font-size: 0.95rem;
+  color: var(--meta, #555);
+}
+#project table.files tbody td:first-child,
+#project table.files caption code {
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+}
+#project .release-head .download-links {
+  gap: 0.4rem 1.4rem;
+}
+#project .release-info .btih code {
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+#project .release-info dd.btih {
+  margin: 0;
+  font-size: inherit;
+}
+
+/* Lily peeks over the rule above the downloads, like the footer one. */
+#project section.downloads {
+  position: relative;
+}
+#project .files-wrap {
+  position: relative;
+}
+
+
+/* File table: number, title over file name, length, size. */
+#project table.files td,
+#project table.files th {
+  vertical-align: baseline;
+}
+#project table.files .ep {
+  width: 2.5rem;
+  text-align: right;
+  padding-right: 0.9rem;
+  color: var(--meta, #555);
+  font-variant-numeric: tabular-nums;
+}
+#project table.files td.episode .title {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+}
+#project table.files td.episode .name {
+  display: block;
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: var(--meta, #555);
+  overflow-wrap: anywhere;
+}
+#project table.files tbody td:first-child {
+  font-family: inherit;
+  font-size: inherit;
+}
+#project table.files .length,
+#project table.files .size {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding-left: 1.2rem;
+}
+#project table.files tbody td {
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+/* Synopses, release notes and news read at the same size as About. */
+#project-synopsis,
+#project-synopsis p,
+#project-notes,
+#project-notes p,
+#news article.news,
+#news article.news p,
+#news article.news li {
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+@media (max-width: 760px) {
+  #project-synopsis,
+  #project-synopsis p,
+  #project-notes,
+  #project-notes p,
+  #news article.news,
+  #news article.news p,
+  #news article.news li {
+    font-size: 1.125rem;
+  }
+}
+#news article.news img.news-sprig {
+  width: 3.6rem;
+  margin: 2rem auto 1.6rem;
+}
+
+/* Release: what and where on the left, the archivist's details on the right. */
+#project .release-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 2.5rem;
+  align-items: start;
+}
+#project .release-top .release-head {
+  margin-bottom: 0;
+}
+#project .release-top .release-info {
+  margin: 0.2rem 0 0;
+}
+#project .release-head .download-links {
+  flex-direction: column;
+  gap: 0.7rem;
+  margin-top: 0.4rem;
+}
+#project .release-head .download-links a.dl-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+#project .release-head .download-links a.dl-link img {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+@media (max-width: 760px) {
+  #project .release-top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Lily hangs on the rule above the file list. */
+#project .lily-rule {
+  position: relative;
+  margin: 3.5rem 0 1.2rem;
+  text-align: center;
+}
+#project .lily-rule img {
+  display: block;
+  width: 8rem;
+  height: auto;
+  margin: 0 auto -6px;
+  position: relative;
+  z-index: 1;
+}
+#project .lily-rule hr {
+  height: 8px;
+  margin: 0;
+  background: url("img/stone/divider-line.webp") center / 100% 100% no-repeat;
+}
+
+/* The small lily with the rule running out on both sides. */
+.lily-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 2.2rem 0 1.6rem;
+}
+.lily-divider span {
+  flex: 1;
+  height: 8px;
+  background: url("img/stone/divider-line.webp") center / 100% 100% no-repeat;
+}
+.lily-divider img {
+  width: 3.4rem;
+  height: auto;
+}
+#project .downloads {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* The gallery sits under the synopsis: compact thumbnails, our subs and all. */
+#project .project-gallery {
+  margin: 2rem 0 0.5rem;
+}
+#project .project-gallery ul.screenshots {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+}
+#project .project-gallery ul.screenshots img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: none;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  #project .project-gallery ul.screenshots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Covers framed like the screenshots: no border, softly rounded. */
+#project #project-aside img,
+#projects .cover,
+#projects .cover img {
+  border: none;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+/* The footer has its own rule; the downloads need no second one above it. */
+#project .downloads {
+  border-bottom: none;
+}
+
+/* Show page: cover and download links on the left, words and facts on the right. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#project .show-main h1 .years {
+  margin-left: 0.4em;
+  font-weight: 400;
+  color: var(--muted);
+}
+#project .show-side ul.elsewhere {
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+}
+#project .show {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.5rem 2.75rem;
+  align-items: start;
+}
+#project .show-side .cover {
+  display: block;
+  line-height: 0;
+}
+#project .show-side .cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+#project .show-side .release-head {
+  margin-top: 1.4rem;
+}
+#project .show-main #project-synopsis > :first-child {
+  margin-top: 0;
+}
+#project .show-main .release-info {
+  margin-top: 1.8rem;
+}
+#project .project-gallery ul.screenshots {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+@media (max-width: 760px) {
+  #project .show {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #project .show-side .cover {
+    max-width: 14rem;
+  }
+  #project .project-gallery ul.screenshots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+#project .show-main h1 {
+  margin: 0 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: last baseline;
+}
+#project .show-main h1 .years {
+  font-size: 0.8em;
+}
+#content .show-main h1 {
+  margin: 0 0 1.4rem;
+  font-size: 2rem;
+  line-height: 1.25;
+  text-align: left;
+}
+#content .show-main h1::after {
+  display: none;
+}
+/* Under Lily's line the links and facts keep the columns of the cover and synopsis. */
+#project .downloads > .release-top {
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: 1.5rem 2.75rem;
+  margin: 1.4rem 0 2.2rem;
+}
+#project .downloads > .release-top .release-info {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  #project .downloads > .release-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pilot: each episode's own torrent, beside its file in the batch list. */
+#project table.files td.single {
+  width: 1%;
+  padding-left: 1.2rem;
+  white-space: nowrap;
+}
+#project table.files td.single a {
+  display: inline-block;
+  margin-left: 0.35rem;
+  line-height: 0;
+  opacity: 0.7;
+}
+#project table.files td.single a:hover {
+  opacity: 1;
+}
+
+/* The raw list of every torrent. */
+table.torrents {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+table.torrents th {
+  font-variant: small-caps;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: left;
+}
+table.torrents th,
+table.torrents td {
+  padding: 0.35rem 0.6rem;
+  vertical-align: baseline;
+}
+table.torrents tbody tr:nth-child(odd) {
+  background: color-mix(in srgb, var(--heading) 5%, transparent);
+}
+table.torrents .date,
+table.torrents .size {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.torrents .size {
+  text-align: right;
+}
+table.torrents .what {
+  white-space: nowrap;
+}
+table.torrents td.get {
+  white-space: nowrap;
+}
+table.torrents td.get a {
+  display: inline-block;
+  margin-left: 0.35rem;
+  line-height: 0;
+  opacity: 0.75;
+}
+table.torrents td.get a:hover {
+  opacity: 1;
+}
+@media (max-width: 760px) {
+  table.torrents .what {
+    display: none;
+  }
+}
+
+/* Five slabs: dividers at 11.5 + 76.4 * k / 5 in nav %, which is
+   18.44, 30.97, 43.49, 56.02, 68.54, 81.07 in art %; the mask holes
+   stay +-0.69% wide around each. */
+#top-nav .nav-art:not(.nav-ivy) {
+  mask-image:
+    linear-gradient(to bottom, #000 64.36%, transparent 64.36% 79.56%, #000 79.56%),
+    linear-gradient(to right,
+      #000 17.75%, transparent 17.75% 19.13%,
+      #000 19.13% 30.28%, transparent 30.28% 31.66%,
+      #000 31.66% 42.8%, transparent 42.8% 44.18%,
+      #000 44.18% 55.33%, transparent 55.33% 56.71%,
+      #000 56.71% 67.85%, transparent 67.85% 69.23%,
+      #000 69.23% 80.38%, transparent 80.38% 81.76%,
+      #000 81.76%);
+}
+/* The sprig moves to the seam between Shows and Releases. */
+#top-nav .deco-vine {
+  left: 42.2%;
+}
+@media (max-width: 760px) {
+  #top-nav .deco-vine {
+    left: 40.3%;
+  }
+}
+/* With five labels no seam has room for the sprig. */
+#top-nav .deco-vine {
+  display: none;
+}
+table.torrents td.name {
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: 0.82rem;
+  overflow-wrap: anywhere;
+}
+table.torrents td.get {
+  width: 1%;
+  padding-left: 1rem;
+}
+table.torrents td.get a {
+  vertical-align: middle;
+}
+#project .show-side ul.elsewhere li a + a {
+  margin-left: 0.3em;
+}
+/* Thumbnails keep each show's own frame shape: 4:3, or the films' scope. */
+#project .project-gallery ul.screenshots img {
+  aspect-ratio: auto;
+  object-fit: initial;
+}
+#project .project-gallery ul.screenshots {
+  align-items: start;
+}
+
+/* On a show page the batch row is the one to grab. */
+#project table.torrents {
+  margin: 1.4rem 0 1.8rem;
+}
+#project table.torrents tr.batch td {
+  font-weight: 600;
+}
+#project table.torrents tr.batch td.name a {
+  font-weight: 700;
+}
+
+
+/* One table for the show's downloads: the batch on top, then each episode
+   with its own single torrent. */
+#project table.show-files td.get {
+  width: 1%;
+  padding-left: 1rem;
+  white-space: nowrap;
+}
+#project table.show-files td.get a {
+  display: inline-block;
+  margin-left: 0.35rem;
+  line-height: 0;
+  vertical-align: middle;
+}
+#project table.show-files tr.batch td {
+  font-weight: 600;
+  border-bottom: 0;
+}
+#project table.show-files tr.batch .title a {
+  font-weight: 700;
+}
+#project table.show-files .title .date {
+  margin-left: 0.4rem;
+  font-weight: 400;
+  font-size: 0.85em;
+  color: var(--muted);
+}
+#project table.show-files tbody tr.batch {
+  background: color-mix(in srgb, var(--heading) 12%, transparent);
+}
+/* A plain line, without the sheet divider's diamond. */
+hr.plain {
+  height: 8px;
+  margin: 0 0 1.6rem;
+  background: url("img/stone/divider-line.webp") center / 100% 100% no-repeat;
+}
+
+/* Lily stands at the foot of the synopsis column: beside a tall cover
+   she fills the blank space, after a long synopsis she follows it. She
+   lives in her own column, so she never covers text, cover or links. */
+#project .show {
+  align-items: stretch;
+  margin-bottom: 0;
+}
+#project .show-side {
+  align-self: start;
+}
+#project .show-main {
+  display: flex;
+  flex-direction: column;
+}
+#project .show-main img.handover {
+  display: block;
+  width: 8rem;
+  height: auto;
+  margin: auto auto -6px;
+  padding-top: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+#project hr.lily-floor {
+  margin: 0 0 1.4rem;
+}
+/* Centred on the page, not the column: the page centre lies half of the
+   cover column and the gap (16rem + 2.75rem) left of the column's centre,
+   still inside the column at every width where the columns sit side by
+   side. */
+#project .show-main img.handover {
+  translate: -9.375rem 0;
+}
+@media (max-width: 760px) {
+  #project .show-main img.handover {
+    translate: none;
+  }
+}
+img.removed-icon {
+  opacity: 0.55;
+  cursor: help;
+}
+/* Download icons sit in the middle of their row. */
+table.torrents td.get,
+#project table.show-files td.get {
+  vertical-align: middle;
+}
+table.torrents td.get,
+#project table.show-files td.get {
+  font-size: 0;
+  line-height: 0;
+}
+table.torrents td.get img,
+#project table.show-files td.get img {
+  vertical-align: middle;
+}
+table.torrents td.get,
+#project table.show-files td.get {
+  text-align: right;
+}
+table.torrents td.size,
+#project table.show-files td.size,
+#project table.show-files td.length {
+  vertical-align: middle;
+  text-align: right;
+}
+
+/* Screenshot lightbox. */
+dialog.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+dialog.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.97);
+}
+dialog.lightbox img {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: calc(100vw - 9rem);
+  max-height: calc(100vh - 5rem);
+  border-radius: 3px;
+}
+dialog.lightbox button {
+  position: absolute;
+  padding: 0.6rem 1rem;
+  border: 0;
+  background: none;
+  color: #f4eee2;
+  font: 2.4rem/1 var(--serif, serif);
+  cursor: pointer;
+  opacity: 0.75;
+}
+dialog.lightbox button:hover,
+dialog.lightbox button:focus-visible {
+  opacity: 1;
+}
+dialog.lightbox .prev {
+  left: 0.5rem;
+  top: 50%;
+  translate: 0 -50%;
+}
+dialog.lightbox .next {
+  right: 0.5rem;
+  top: 50%;
+  translate: 0 -50%;
+}
+dialog.lightbox .close {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+dialog.lightbox .count {
+  position: absolute;
+  bottom: 0.6rem;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  color: #f4eee2;
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  dialog.lightbox img {
+    max-width: 100vw;
+  }
+  dialog.lightbox .prev,
+  dialog.lightbox .next {
+    top: auto;
+    bottom: 0;
+    translate: none;
+  }
+}
+dialog.lightbox:focus {
+  outline: none;
+}
+
+/* Media info: what the release is beside how it is encoded, then the
+   long values across both columns. */
+.release-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+  margin: 1.4rem 0 1.6rem;
+}
+.release-meta .release-info {
+  /* One label width for every list, so the values line up. */
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  margin: 0;
+  align-content: start;
+}
+.release-meta .release-info.wide {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+}
+@media (max-width: 760px) {
+  .release-meta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-meta .release-info + .release-info {
+    margin-top: 0.25rem;
+  }
+}
+
+/* Each friend's banner with a line on what we did together. */
+#about #friends {
+  font-size: inherit;
+}
+#about #friends li {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  align-items: center;
+  gap: 1.2rem;
+  margin: 0 0 0.8rem;
+}
+#about #friends li p {
+  margin: 0;
+}
+#about pre.banner-html {
+  margin: 0 0 1.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  user-select: all;
+}
+
+/* The home page's main button is cut from the same sandstone as the nav
+   slabs (ledge/divider.webp ends around the base slab's face). */
+a.stone-button,
+a.stone-button:hover {
+  padding: 0.3rem 1.3rem 0.35rem;
+  border: 14px solid transparent;
+  border-image: url("img/stone/slab.webp") 16 18 fill / 10px 12px stretch;
+}
+a.stone-button:hover {
+  filter: brightness(1.06);
+}
+
+/* Lily says it herself: an inked bubble beside her head, its tail at her
+   mouth. Positions are in % of her picture. */
+.welcome-art {
+  position: relative;
+}
+.welcome .bubble,
+.welcome .bubble::before,
+.welcome .bubble::after {
+  all: unset;
+}
+.welcome .bubble {
+  position: absolute;
+  left: 68%;
+  top: -3%;
+  z-index: 1;
+  display: block;
+  width: max-content;
+  padding: 0.55em 1.1em 1.25em 1.25em;
+  background: url("img/ui/bubble.svg") center / 100% 100% no-repeat;
+  font-family: var(--serif);
+  font-size: clamp(1.3rem, 2.8cqw, 1.9rem);
+  font-weight: 600;
+  line-height: 1;
+  color: #16205a;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .welcome .bubble {
+    left: 66%;
+    top: -5%;
+  }
+}
+
+/* The wordmark stands out from the clouds behind it. */
+#sky h1 a {
+  text-shadow:
+    0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff,
+    0 0 6px #fff, 0 0 6px #fff, 0 0 6px #fff,
+    0 0 10px #fff, 0 0 10px #fff;
+}
+a.stone-button,
+a.stone-button:hover {
+  text-shadow:
+    0 0 1px #fff,
+    0 0 2px #fff,
+    0 0 3px #fff,
+    0 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* The footer stays quiet: one small line of plain text, kept at the bottom
+   of the window on short pages instead of floating under the content. */
+#page {
+  min-height: 100vh;
+  padding-bottom: 9rem;
+}
+#page > #bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+#bottom .footer-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+#bottom {
+  color: var(--muted);
 }

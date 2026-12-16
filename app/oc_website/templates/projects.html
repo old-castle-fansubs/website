@@ -1,10 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Projects{% endblock %}
+{% load static illuminated %}
+{% block title %}Shows{% endblock %}
 {% block id %}projects{% endblock %}
 {% block panel_heading %}
-  <header class='panel-heading'>
-    <h1>Releases</h1>
-    <p>{{ project_count }} project{{ project_count|pluralize }}</p>
+  <header class='panel-heading with-lily'>
+    <div>
+      <h1>{% illuminated 'Shows' %}</h1>
+      <p>{{ project_count }} show{{ project_count|pluralize }}, every one of them finished or on its way.</p>
+    </div>
+    <img class='lily-recline' src='{% static 'img/lily/s-releases-peek-v6.webp' %}' width='700' height='261' alt='Lily lying on her tummy, fanning through VHS tapes'/>
   </header>
 {% endblock %}
 {% block content %}

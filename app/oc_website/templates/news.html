@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load static illuminated %}
 {% block title %}{% if single %}{{ news_entries.0.title }}{% else %}News{% endif %}{% endblock %}
 {% block id %}news{% endblock %}
-{% block panel_heading %}<header class='panel-heading'><h1>News</h1></header>{% endblock %}
+{% block panel_heading %}<header class='panel-heading'><h1>{% illuminated 'News' %}</h1></header>{% endblock %}
 {% block content %}
 
 {% for news_entry in news_entries %}
@@ -16,7 +17,7 @@
     {{ news_entry.content|safe }}
 
     <div class='clear'></div>
-    <hr/>
+    {% if not forloop.last %}{% include 'snippets/lily_divider.html' %}{% endif %}
   </article>
 {% endfor %}
 

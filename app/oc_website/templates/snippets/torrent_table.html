@@ -1,0 +1,11 @@
+<table class='torrents'>
+  <thead><tr><th scope='col' class='date'>Date</th><th scope='col'>Release</th><th scope='col' class='size'>Size</th><th scope='col' class='get'><span class='visually-hidden'>Download</span></th></tr></thead>
+  <tbody>
+    {% for release in releases %}<tr{% if release == bold %} class='batch'{% endif %}>
+      <td class='date'>{{ release.release_date|date:'Y-m-d' }}</td>
+      <td class='name'>{% with link=release.main_link %}{% if link and not release.project.takedown_request %}<a href='{{ link.url }}'>{{ release.name }}</a>{% else %}{{ release.name }}{% endif %}{% endwith %}</td>
+      <td class='size'>{% if release.size %}{{ release.size|filesizeformat }}{% endif %}</td>
+      <td class='get'>{% if release.project.takedown_request %}{% include 'snippets/takedown_icon.html' with project=release.project %}{% else %}{% for link in release.live_links %}<a href='{{ link.url }}' title='{{ link.label }}'>{% include 'snippets/link_icon.html' with size=18 %}</a>{% endfor %}{% endif %}</td>
+    </tr>{% endfor %}
+  </tbody>
+</table>

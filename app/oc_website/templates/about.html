@@ -1,101 +1,75 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static illuminated %}
 {% block title %}About{% endblock %}
 {% block id %}about{% endblock %}
-{% block panel_heading %}<header class='panel-heading'><h1>About</h1></header>{% endblock %}
+{% block panel_heading %}<header class='panel-heading'><h1>{% illuminated 'About' %}</h1></header>{% endblock %}
 {% block content %}
 
-<p>Old Castle is a group of individuals who dedicate their free time to making
-anime subtitles (also known as "fansubs"). Our group was founded in 2017 for
-the purpose of translating "Attack no. 1", a 104-episode-long series that
-turned out to be only the first title of many. We translate from
-Japanese to English, and more recently also to Polish, shows that don't have
-English subtitles yet in an effort to allow Western audience to discover new
-hidden gems. We sometimes also do remaster projects. We focus mostly on older
-animation that has little chance of being picked up by other groups, and try to
-favor quality over speed.</p>
+<p>I'm Dash, the resident sorceress of Old Castle. It is a one-girl
+fansub circle run like a doujin circle, where one person handles
+everything out of pure love for the craft. I raised this banner in 2017
+to translate <i>Attack No. 1</i>, a 104-episode beast of a classic,
+unaware it would only be the starting point. Since then, my quest has
+grown to include older and underappreciated anime with little chance of
+official subtitles or another group brave enough to pick them up.</p>
 
-<h2>Active members</h2>
+<p>I translate directly from Japanese. Polish comes first because it is
+my native language, giving me a sharper blade for capturing tone and
+character voice before adapting the lines into English. That extra step
+is part of the ritual, helping the English feel natural to Western
+audiences and worthy of the anime, instead of reading like a stiff
+translation.</p>
 
-<table>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='pl' %}</td>
-    <td class='name'>dash</td>
-    <td class='desc'>Founder, translator, publisher</td>
-  </tr>
-</table>
+<p>There is a mountain of anime in the world, and not all of it gets the
+attention it deserves. Old Castle exists to seek out the forgotten titles
+hiding in the ruins, translate them properly, and drag them back into the
+light. The castle is old. The subtitles are not.</p>
 
-<h2>Retired members</h2>
+<p>And that cat-eared girl in armor you keep running into around the
+site? That is Lily, the castle's resident knight. She guards the
+downloads and carries the mail while I am buried in scripts :)</p>
 
-<table>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='us' %}</td>
-    <td class='name'>BlackRose108</td>
-    <td class='desc'>Editor{# for Attack No. 1, Monster Hunter Stories: Ride On, Lassie and Paris no Isabelle #}</td>
-  </tr>
-</table>
+<h2>How releases are made</h2>
 
-<h2>Contributors <small>(in alphabetical order)</small></h2>
+<p>I use the best video I can get: Blu-ray rips where they exist,
+otherwise DVD rips or web encodes. Each show's page names its source.
+Subtitles are soft, with the fonts embedded. Episodes are released one at
+a time while a show is in progress, and as one batch once it's
+finished.</p>
 
-<table>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='us' %}</td>
-    <td class='name'>DranzerX13</td>
-    <td class='desc'>RAW provider for Monster Hunter Stories: Ride On</td>
-  </tr>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='ca' %}</td>
-    <td class='name'>Greg</td>
-    <td class='desc'>Editor for Glass Mask</td>
-  </tr>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='fr' %}</td>
-    <td class='name'>Johnny</td>
-    <td class='desc'>RAW provider for Attack No. 1 movies and Saint Tail</td>
-  </tr>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='pirate' %}</td>
-    <td class='name'>R-Raws</td>
-    <td class='desc'>RAW provider for many of our projects</td>
-  </tr>
-  <tr>
-    <td class='flag'>{% include 'snippets/flag.html' with country_code='pirate' %}</td>
-    <td class='name'>Tougewolf_</td>
-    <td class='desc'>Initial translation for Noroi no One Piece</td>
-  </tr>
-</table>
+<p>People who helped with raws, translations or joint releases are
+credited on the page of the show.</p>
 
-<h2>Our friends</h2>
+<p>Attack No. 1 and its films were taken down at the request of TMS, who
+hold the rights. Their pages stay up, without download links.</p>
+
+<h2>Friends</h2>
 
 <ul id='friends'>
   <li>
     <a href='https://southwindsubs.wordpress.com/'>
       <img src='{% static 'img/banners/south-wind-subs.png' %}' alt='South Wind Subs'/>
     </a>
+    <p>Joint releases of Wandering Girl Nell and Lassie.</p>
   </li>
-
   <li>
     <a href='https://johnnyenglishsubs.wordpress.com/'>
       <img src='{% static 'img/banners/johnny.png' %}' alt='Johnny English Subs'/>
     </a>
+    <p>The Blu-ray rips of the Attack No. 1 films and Saint Tail.</p>
   </li>
 </ul>
 
 <h2>Contact</h2>
 
-<img src='{% static 'img/banners/old-castle.png' %}' alt='Old Castle'/>
+<img class='lily-sticker' src='{% static 'img/lily/s-about-mail-v6.webp' %}' width='400' height='426' alt='Lily holding up a sealed letter, a pigeon on her shoulder'/>
 
-<p>
-  E-mail - contact@oldcastle.moe
-</p>
+<p>Write to <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a>.</p>
 
+<p>Linking to Old Castle? Here's the banner, and the HTML for it:</p>
 
-<p>The checksum in the name of our releases is the file's CRC32, so you
-can check your download against it. A fixed release says so next to the
-episode number, as in <code>[OldCastle] Title - 05v2 [CRC32].mkv</code>.
-Our older releases carry the version in the checksum instead, which
-reads <code>XXXXYZZZ</code>: <code>Y</code> is the version and
-<code>ZZZ</code> the episode number.</p>
+<p><img class='our-banner' src='{% static 'img/banners/old-castle.png' %}' width='150' height='50' alt='Old Castle'/></p>
 
-<p><a href='{% url 'featured_images' %}'>Here</a> you can see previous featured images.</p>
+<pre class='banner-html'><code>&lt;a href="https://oldcastle.moe/"&gt;&lt;img src="https://oldcastle.moe{% static 'img/banners/old-castle.png' %}" width="150" height="50" alt="Old Castle"&gt;&lt;/a&gt;</code></pre>
+
 {% endblock %}

@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 from typing import Any
 
@@ -35,7 +36,11 @@ def test_import_replaces_screenshots_in_name_order(
 
     images = [shot.image for shot in project.screenshots.all()]
     assert [image.read() for image in images] == [b"1.webp", b"2.webp"]
-    assert [image.name for image in images] == [
+    # Names carry the order and a hash of the content, e.g. glass_mask-0-<8 hex>.
+    assert [
+        re.sub(r"-[0-9a-f]{8}\.webp$", ".webp", image.name) for image in images
+    ] == [
         "projects/screenshots/glass_mask-0.webp",
         "projects/screenshots/glass_mask-1.webp",
     ]
+    assert all(re.search(r"-[0-9a-f]{8}\.webp$", image.name) for image in images)

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" preserveAspectRatio="none">
+  <!-- A hand-inked speech bubble; the tail points down-left at the speaker. -->
+  <path d="M40 12C110 4 200 6 262 14C290 18 296 40 294 62C292 88 280 104 250 108C190 116 130 116 96 110L30 144L60 104C30 100 10 88 8 62C6 34 14 16 40 12Z"
+        fill="#fffdf8" stroke="#16205a" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</svg>

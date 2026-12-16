@@ -1,0 +1,27 @@
+{% load static %}{% with files=batch.files.all %}<table class='files show-files'>
+  <caption class='visually-hidden'>The complete release and its episodes</caption>
+  <thead><tr><th scope='col' class='ep'>#</th><th scope='col'>File</th><th scope='col' class='length'>Length</th><th scope='col' class='size'>Size</th><th scope='col' class='get'><span class='visually-hidden'>Download</span></th></tr></thead>
+  <tbody>
+    <tr class='batch'>
+      <td class='ep'></td>
+      <td class='episode'><span class='title'>{% with link=batch.main_link %}{% if link and not project.takedown_request %}<a href='{{ link.url }}'>Complete release</a>{% else %}Complete release{% endif %}{% endwith %} <span class='date'>{{ batch.release_date|date:'M j, Y' }}</span></span><span class='name'>{{ batch.name }}</span></td>
+      <td class='length'>{{ batch.length }}</td>
+      <td class='size'>{% if batch.size %}{{ batch.size|filesizeformat }}{% endif %}</td>
+      <td class='get'>{% if project.takedown_request %}{% include 'snippets/takedown_icon.html' %}{% else %}{% for link in batch.live_links %}<a href='{{ link.url }}' title='{{ link.label }}'>{% include 'snippets/link_icon.html' with size=18 %}</a>{% endfor %}{% endif %}</td>
+    </tr>
+    {% if files|length > 1 %}{% for file in files %}<tr>
+      <td class='ep'>{{ file.episode_number|default_if_none:'' }}</td>
+      <td class='episode'><span class='name'>{{ file.base_name }}{% if file.file_version > 1 %} <span class='version'>v{{ file.file_version }}</span>{% endif %}</span></td>
+      <td class='length'>{{ file.length }}</td>
+      <td class='size'>{% if file.size %}{{ file.size|filesizeformat }}{% endif %}</td>
+      <td class='get'>{% if file.single and project.takedown_request %}{% include 'snippets/takedown_icon.html' %}{% elif file.single %}{% for link in file.single.live_links %}<a href='{{ link.url }}' title='Episode {{ file.episode_number }} alone, {{ file.single.release_date|date:'M j, Y' }}: {{ link.label }}'>{% include 'snippets/link_icon.html' with size=18 %}</a>{% endfor %}{% endif %}</td>
+    </tr>{% endfor %}{% endif %}
+    {% for release in others %}<tr class='other'>
+      <td class='ep'></td>
+      <td class='episode'><span class='title'>{{ release.episodes|default:'Release' }} <span class='date'>{{ release.release_date|date:'M j, Y' }}</span></span><span class='name'>{{ release.name }}</span></td>
+      <td class='length'>{{ release.length }}</td>
+      <td class='size'>{% if release.size %}{{ release.size|filesizeformat }}{% endif %}</td>
+      <td class='get'>{% if project.takedown_request %}{% include 'snippets/takedown_icon.html' %}{% else %}{% for link in release.live_links %}<a href='{{ link.url }}' title='{{ link.label }}'>{% include 'snippets/link_icon.html' with size=18 %}</a>{% endfor %}{% endif %}</td>
+    </tr>{% endfor %}
+  </tbody>
+</table>{% endwith %}
