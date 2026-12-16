@@ -1,5 +1,4 @@
-from datetime import datetime, timedelta, timezone
-from typing import Any
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from django.contrib.auth.models import User
@@ -22,7 +21,7 @@ from oc_website.models import (
 )
 from oc_website.views import _spread
 
-PAST = datetime(2021, 12, 1, tzinfo=timezone.utc)
+PAST = datetime(2021, 12, 1, tzinfo=UTC)
 
 
 @pytest.fixture(name="content")
@@ -35,13 +34,9 @@ def fixture_content() -> dict[str, int]:
         big_image="projects/big/glass-mask.jpg",
         small_image="projects/small/glass-mask.jpg",
     )
-    ProjectExternalLink.objects.create(
-        project=project, url="https://anidb.net/anime/1"
-    )
+    ProjectExternalLink.objects.create(project=project, url="https://anidb.net/anime/1")
     release = ProjectRelease.objects.create(project=project, release_date=PAST)
-    ProjectReleaseLink.objects.create(
-        release=release, url="magnet:?xt=urn:btih:" + "ab" * 20
-    )
+    ProjectReleaseLink.objects.create(release=release, url="magnet:?xt=urn:btih:" + "ab" * 20)
     release_file = ProjectReleaseFile.objects.create(
         release=release,
         file_name="glass-mask-01.mkv",
@@ -56,18 +51,10 @@ def fixture_content() -> dict[str, int]:
         author="dash",
         content="First **news**.",
     )
-    FeaturedImage.objects.create(
-        feature_date=PAST, image="featured_images/shot.jpg"
-    )
-    anidb_entry = AniDBEntry.objects.create(
-        anidb_id=1, title="Glass Mask", episodes=23, start_date=PAST
-    )
-    anime_request = AnimeRequest.objects.create(
-        request_date=PAST, anidb_entry=anidb_entry
-    )
-    Comment.objects.create(
-        comment_date=PAST, text="Guest book *comment*", author="someone"
-    )
+    FeaturedImage.objects.create(feature_date=PAST, image="featured_images/shot.jpg")
+    anidb_entry = AniDBEntry.objects.create(anidb_id=1, title="Glass Mask", episodes=23, start_date=PAST)
+    anime_request = AnimeRequest.objects.create(request_date=PAST, anidb_entry=anidb_entry)
+    Comment.objects.create(comment_date=PAST, text="Guest book *comment*", author="someone")
     Comment.objects.create(
         content_type=ContentType.objects.get_for_model(AnimeRequest),
         object_id=anime_request.pk,
@@ -94,9 +81,7 @@ def fixture_content() -> dict[str, int]:
         "/admin/login/",
     ],
 )
-def test_page_renders(
-    content: dict[str, int], client: Client, url: str
-) -> None:
+def test_page_renders(content: dict[str, int], client: Client, url: str) -> None:
     response = client.get(url.format(**content))
     assert response.status_code == 200
 
@@ -111,26 +96,20 @@ STAFF_URLS = [
 
 @pytest.fixture(name="staff_client")
 def fixture_staff_client(client: Client) -> Client:
-    client.force_login(
-        User.objects.create(username="admin", is_staff=True, is_superuser=True)
-    )
+    client.force_login(User.objects.create(username="admin", is_staff=True, is_superuser=True))
     return client
 
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("url", STAFF_URLS)
-def test_staff_page_renders_for_staff(
-    content: dict[str, int], staff_client: Client, url: str
-) -> None:
+def test_staff_page_renders_for_staff(content: dict[str, int], staff_client: Client, url: str) -> None:
     response = staff_client.get(url.format(**content))
     assert response.status_code == 200
 
 
 @pytest.mark.django_db
 @pytest.mark.parametrize("url", STAFF_URLS)
-def test_staff_page_is_hidden_from_others(
-    content: dict[str, int], client: Client, url: str
-) -> None:
+def test_staff_page_is_hidden_from_others(content: dict[str, int], client: Client, url: str) -> None:
     response = client.get(url.format(**content))
     assert response.status_code == 404
 
@@ -172,17 +151,13 @@ def test_home_welcomes_back(client: Client) -> None:
 
 
 @pytest.mark.django_db
-def test_releases_list_the_projects(
-    content: dict[str, int], client: Client
-) -> None:
+def test_releases_list_the_projects(content: dict[str, int], client: Client) -> None:
     response = client.get("/projects/")
     assert b"/project/glass-mask/" in response.content
 
 
 @pytest.mark.django_db
-def test_news_has_its_own_page(
-    content: dict[str, int], client: Client
-) -> None:
+def test_news_has_its_own_page(content: dict[str, int], client: Client) -> None:
     response = client.get("/news/")
     assert b"Hello" in response.content
     assert b"First" in response.content
@@ -194,19 +169,13 @@ def test_missing_news_is_404(client: Client) -> None:
 
 
 @pytest.mark.django_db
-def test_project_shows_its_screenshots(
-    content: dict[str, int], client: Client
-) -> None:
+def test_project_shows_its_screenshots(content: dict[str, int], client: Client) -> None:
     project = Project.objects.get()
     assert b"Screenshots" not in client.get("/project/glass-mask/").content
-    ProjectScreenshot.objects.create(
-        project=project, image="projects/screenshots/glass-mask-0.webp"
-    )
+    ProjectScreenshot.objects.create(project=project, image="projects/screenshots/glass-mask-0.webp")
     response = client.get("/project/glass-mask/")
     assert b"Screenshots" in response.content
-    assert (
-        b"/uploads/projects/screenshots/glass-mask-0.webp" in response.content
-    )
+    assert b"/uploads/projects/screenshots/glass-mask-0.webp" in response.content
 
 
 @pytest.mark.django_db
@@ -216,12 +185,8 @@ def test_finished_project_prefers_complete_batch_over_newer_partial_release(
     project = Project.objects.get()
     project.status = "finished"
     project.save()
-    batch = ProjectRelease.objects.create(
-        project=project, release_date=PAST + timedelta(days=1)
-    )
-    partial = ProjectRelease.objects.create(
-        project=project, release_date=PAST + timedelta(days=2)
-    )
+    batch = ProjectRelease.objects.create(project=project, release_date=PAST + timedelta(days=1))
+    partial = ProjectRelease.objects.create(project=project, release_date=PAST + timedelta(days=2))
     hidden = ProjectRelease.objects.create(
         project=project,
         release_date=PAST + timedelta(days=3),
@@ -240,9 +205,7 @@ def test_finished_project_prefers_complete_batch_over_newer_partial_release(
                 episode_number=number,
             )
     response = client.get("/project/glass-mask/")
-    assert [release.pk for release in response.context["releases"]] == [
-        batch.pk
-    ]
+    assert [release.pk for release in response.context["releases"]] == [batch.pk]
     # Every torrent of the show is listed, the batch first and in bold.
     assert response.context["torrents"][0].pk == batch.pk
     assert b"<tr class='batch'>" in response.content
@@ -250,15 +213,11 @@ def test_finished_project_prefers_complete_batch_over_newer_partial_release(
 
 
 @pytest.mark.django_db
-def test_finished_project_without_batch_keeps_individual_downloads(
-    content: dict[str, int], client: Client
-) -> None:
+def test_finished_project_without_batch_keeps_individual_downloads(content: dict[str, int], client: Client) -> None:
     project = Project.objects.get()
     project.status = "finished"
     project.save()
-    release = ProjectRelease.objects.create(
-        project=project, release_date=PAST + timedelta(days=1)
-    )
+    release = ProjectRelease.objects.create(project=project, release_date=PAST + timedelta(days=1))
     ProjectReleaseFile.objects.create(
         release=release,
         file_name="episode-2.mkv",
@@ -273,9 +232,7 @@ def test_finished_project_without_batch_keeps_individual_downloads(
 
 
 @pytest.mark.django_db
-def test_takedown_hides_downloads_and_info_hash(
-    content: dict[str, int], client: Client
-) -> None:
+def test_takedown_hides_downloads_and_info_hash(content: dict[str, int], client: Client) -> None:
     Project.objects.update(takedown_request="Rights holder")
     response = client.get("/project/glass-mask/")
     assert b"Rights holder" in response.content
@@ -314,15 +271,9 @@ def test_project_page_hides_dead_tracker_links(client: Client) -> None:
         big_image="projects/big/show.jpg",
         small_image="projects/small/show.jpg",
     )
-    release = ProjectRelease.objects.create(
-        project=project, release_date=datetime(2020, 1, 1, tzinfo=timezone.utc)
-    )
-    ProjectReleaseLink.objects.create(
-        release=release, url="https://anidex.info/torrent/1"
-    )
-    ProjectReleaseLink.objects.create(
-        release=release, url="https://nyaa.si/view/1"
-    )
+    release = ProjectRelease.objects.create(project=project, release_date=datetime(2020, 1, 1, tzinfo=UTC))
+    ProjectReleaseLink.objects.create(release=release, url="https://anidex.info/torrent/1")
+    ProjectReleaseLink.objects.create(release=release, url="https://nyaa.si/view/1")
     response = client.get("/project/show/")
     assert b"nyaa.si/view/1" in response.content
     assert b"anidex" not in response.content.lower()
@@ -341,14 +292,10 @@ def test_releases_page_lists_hidden_singles(client: Client) -> None:
     single = ProjectRelease.objects.create(
         project=project,
         is_visible=False,
-        release_date=datetime(2020, 1, 1, tzinfo=timezone.utc),
+        release_date=datetime(2020, 1, 1, tzinfo=UTC),
     )
-    ProjectReleaseLink.objects.create(
-        release=single, url="https://nyaa.si/view/7"
-    )
-    ProjectReleaseLink.objects.create(
-        release=single, url="https://anidex.info/torrent/7"
-    )
+    ProjectReleaseLink.objects.create(release=single, url="https://nyaa.si/view/7")
+    ProjectReleaseLink.objects.create(release=single, url="https://anidex.info/torrent/7")
     response = client.get("/releases/")
     assert response.status_code == 200
     assert b"nyaa.si/view/7" in response.content

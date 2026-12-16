@@ -42,17 +42,14 @@ def forwards(apps, schema_editor):
         if project.slug in ANN:
             Link.objects.get_or_create(
                 project=project,
-                url="https://www.animenewsnetwork.com/encyclopedia/anime.php"
-                f"?id={ANN[project.slug]}",
+                url=f"https://www.animenewsnetwork.com/encyclopedia/anime.php?id={ANN[project.slug]}",
             )
 
 
 def backwards(apps, schema_editor):
     Link = apps.get_model("oc_website", "ProjectExternalLink")
     Link.objects.filter(url__contains="myanimelist.net").delete()
-    Link.objects.filter(
-        url__contains="animenewsnetwork.com", project__slug__in=ANN
-    ).delete()
+    Link.objects.filter(url__contains="animenewsnetwork.com", project__slug__in=ANN).delete()
 
 
 class Migration(migrations.Migration):

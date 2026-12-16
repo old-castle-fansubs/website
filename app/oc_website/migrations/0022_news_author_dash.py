@@ -3,9 +3,7 @@ from django.db import migrations
 
 def rename(old: str, new: str):
     def apply(apps, _schema_editor) -> None:
-        apps.get_model("oc_website", "News").objects.filter(
-            author=old
-        ).update(author=new)
+        apps.get_model("oc_website", "News").objects.filter(author=old).update(author=new)
 
     return apply
 

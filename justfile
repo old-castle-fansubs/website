@@ -12,3 +12,7 @@ dev port="8000": (manage "migrate") (manage "runserver" port)
 # Run the tests
 test *args:
     uv run pytest {{args}}
+
+# Lint and format every file, as CI does
+lint:
+    uvx prek run --all-files

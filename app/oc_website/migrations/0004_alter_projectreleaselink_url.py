@@ -6,7 +6,6 @@ import oc_website.fields
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("oc_website", "0003_auto_20210818_2152"),
     ]

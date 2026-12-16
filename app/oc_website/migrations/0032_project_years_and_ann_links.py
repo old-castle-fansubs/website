@@ -55,9 +55,7 @@ def forwards(apps, schema_editor):
         project.years = YEARS.get(project.slug, "")
         project.save(update_fields=["years"])
         if project.slug in ANN:
-            Link.objects.get_or_create(
-                project=project, url=ANN_URL.format(ANN[project.slug])
-            )
+            Link.objects.get_or_create(project=project, url=ANN_URL.format(ANN[project.slug]))
 
 
 def backwards(apps, schema_editor):

@@ -28,11 +28,7 @@ class Command(BaseCommand):
             if not project:
                 self.stderr.write(f"no project with slug {folder.name}")
                 continue
-            images = sorted(
-                p
-                for p in folder.iterdir()
-                if p.suffix.lower() in IMAGE_SUFFIXES
-            )
+            images = sorted(p for p in folder.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES)
             for old in project.screenshots.all():
                 old.image.delete(save=False)
                 old.delete()

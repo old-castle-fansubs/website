@@ -1,6 +1,6 @@
 import functools
 from collections.abc import MutableMapping
-from typing import Any, Text
+from typing import Any
 
 import bleach
 import markdown
@@ -36,14 +36,12 @@ SAFE_ATTRIBUTES = ["align", "href"]
 
 
 def sanitize(text: str) -> str:
-    clean_html = bleach.clean(
-        text, tags=SAFE_ELEMENTS, attributes=SAFE_ATTRIBUTES, strip=True
-    )
+    clean_html = bleach.clean(text, tags=SAFE_ELEMENTS, attributes=SAFE_ATTRIBUTES, strip=True)
 
     def set_links(
-        attrs: MutableMapping[Any, Text],
+        attrs: MutableMapping[Any, str],
         new: bool = False,  # pylint: disable=unused-argument
-    ) -> MutableMapping[Any, Text]:
+    ) -> MutableMapping[Any, str]:
         href_key = (None, "href")
 
         if href_key not in attrs:

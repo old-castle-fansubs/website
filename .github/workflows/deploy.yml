@@ -27,6 +27,11 @@ jobs:
       - name: Install
         run: uv sync --locked
 
+      - uses: taiki-e/install-action@6d97d0d47ea06f0bb4e81bc7911476e7cc61b312 # just
+
+      - name: Lint
+        run: just lint
+
       - name: Check the migrations
         working-directory: app
         run: uv run python manage.py makemigrations --check --dry-run

@@ -66,9 +66,7 @@ def duration_name(seconds: float) -> str:
     return f"{hours} h {minutes} min" if hours else f"{minutes} min"
 
 
-def media_rows(
-    info: dict[str, Any], episode_count: int
-) -> list[tuple[str, str]]:
+def media_rows(info: dict[str, Any], episode_count: int) -> list[tuple[str, str]]:
     """Rows of (label, value) describing a release, for archivists."""
     if not info:
         return []
@@ -88,22 +86,15 @@ def media_rows(
             )
             for v in videos
         )
-        resolutions = _unique(
-            f"{v['width']}×{v['height']}"
-            for v in videos
-            if v.get("width") and v.get("height")
-        )
+        resolutions = _unique(f"{v['width']}×{v['height']}" for v in videos if v.get("width") and v.get("height"))
         aspects = _unique(aspect_name(v) for v in videos)
-        rates = _unique(
-            f"{v['frame_rate']} fps" for v in videos if v.get("frame_rate")
-        )
+        rates = _unique(f"{v['frame_rate']} fps" for v in videos if v.get("frame_rate"))
         rows.append(("Video", ", ".join(codecs)))
         picture = " · ".join(
             filter(
                 None,
                 [
-                    ", ".join(resolutions)
-                    + (f" ({', '.join(aspects)})" if aspects else ""),
+                    ", ".join(resolutions) + (f" ({', '.join(aspects)})" if aspects else ""),
                     ", ".join(rates),
                 ],
             )
@@ -112,10 +103,7 @@ def media_rows(
             rows.append(("Picture", picture))
     audio = info.get("audio", [])
     if audio:
-        formats = _unique(
-            " ".join(filter(None, [a.get("codec"), a.get("channels")]))
-            for a in audio
-        )
+        formats = _unique(" ".join(filter(None, [a.get("codec"), a.get("channels")])) for a in audio)
         audio_languages = _unique(language_name(a.get("language")) for a in audio)
         rows.append(
             (
@@ -134,9 +122,7 @@ def media_rows(
     if info.get("chapters"):
         extras.append("chapters")
     if info.get("fonts"):
-        extras.append(
-            f"{info['fonts']} embedded font{'s' if info['fonts'] != 1 else ''}"
-        )
+        extras.append(f"{info['fonts']} embedded font{'s' if info['fonts'] != 1 else ''}")
     container = info.get("container")
     if container:
         rows.append(
@@ -149,9 +135,6 @@ def media_rows(
     if info.get("duration"):
         runtime = duration_name(info["duration"])
         if episode_count > 1:
-            runtime += (
-                f" · about {duration_name(info['duration'] / episode_count)}"
-                " per episode"
-            )
+            runtime += f" · about {duration_name(info['duration'] / episode_count)} per episode"
         rows.append(("Runtime", runtime))
     return rows

@@ -90,9 +90,7 @@ def describe_file(info: dict[str, Any]) -> dict[str, Any]:
         kind = stream.get("codec_type")
         name = stream.get("codec_name", "")
         tags = stream.get("tags", {})
-        if kind == "video" and not stream.get("disposition", {}).get(
-            "attached_pic"
-        ):
+        if kind == "video" and not stream.get("disposition", {}).get("attached_pic"):
             video.append(
                 {
                     "codec": VIDEO_CODECS.get(name, name.upper()),
@@ -104,8 +102,7 @@ def describe_file(info: dict[str, Any]) -> dict[str, Any]:
                     "frame_rate": _frame_rate(stream.get("avg_frame_rate", "")),
                     "scan": (
                         "progressive"
-                        if stream.get("field_order", "progressive")
-                        in ("progressive", "unknown")
+                        if stream.get("field_order", "progressive") in ("progressive", "unknown")
                         else "interlaced"
                     ),
                 }
@@ -177,19 +174,14 @@ def summarize(files: list[dict[str, Any]]) -> dict[str, Any]:
 
 class Command(BaseCommand):
     help = (
-        "Fill in file sizes and media info of releases from the release "
-        "files found by name under the given directory."
+        "Fill in file sizes and media info of releases from the release files found by name under the given directory."
     )
 
     def add_arguments(self, parser) -> None:
         parser.add_argument("directory", type=Path)
-        parser.add_argument(
-            "--project", help="Only releases of the project with this slug."
-        )
+        parser.add_argument("--project", help="Only releases of the project with this slug.")
 
-    def handle(
-        self, directory: Path, project: str | None = None, **options
-    ) -> None:
+    def handle(self, directory: Path, project: str | None = None, **options) -> None:
         if not directory.is_dir():
             raise CommandError(f"{directory} is not a directory")
         paths: dict[str, Path] = {}
@@ -218,9 +210,7 @@ class Command(BaseCommand):
             file.save(update_fields=["size", "duration"])
             descriptions.append(description)
         if missing:
-            self.stderr.write(
-                f"{release}: {len(missing)} of {len(files)} files not found"
-            )
+            self.stderr.write(f"{release}: {len(missing)} of {len(files)} files not found")
             return
         release.size = sum(f.size for f in files)
         release.media_info = summarize(descriptions)

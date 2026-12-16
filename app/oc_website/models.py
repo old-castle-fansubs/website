@@ -55,9 +55,7 @@ class Language(models.Model):
 class Project(models.Model):
     title = models.CharField(max_length=200)
     slug = models.CharField(max_length=30)
-    status = models.CharField(
-        max_length=30, choices=ProjectStatus.get_choices()
-    )
+    status = models.CharField(max_length=30, choices=ProjectStatus.get_choices())
     synopsis = models.TextField()
     # One line for places too small for the synopsis, like the sidebar.
     tagline = models.CharField(max_length=120, blank=True)
@@ -96,9 +94,7 @@ class ProjectScreenshot(models.Model):
     """A frame from one of the project's releases, subtitles and all, at the
     release's own resolution."""
 
-    project = models.ForeignKey(
-        Project, on_delete=models.CASCADE, related_name="screenshots"
-    )
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="screenshots")
     image = models.FileField(upload_to="projects/screenshots/")
     order = models.PositiveIntegerField(default=0)
 
@@ -110,9 +106,7 @@ class ProjectScreenshot(models.Model):
 
 
 class ProjectExternalLink(models.Model):
-    project = models.ForeignKey(
-        Project, on_delete=models.CASCADE, related_name="links"
-    )
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="links")
     url = models.URLField()
 
     def __str__(self) -> str:
@@ -125,9 +119,7 @@ DEAD_HOSTS = {"anidex.info", "nyaa.net"}
 
 
 class ProjectRelease(models.Model):
-    project = models.ForeignKey(
-        Project, on_delete=models.CASCADE, related_name="releases"
-    )
+    project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="releases")
     release_date = models.DateTimeField()
     is_visible = models.BooleanField(default=True)
     # Total size of the torrent's payload, in bytes.
@@ -142,20 +134,12 @@ class ProjectRelease(models.Model):
 
     @property
     def languages(self) -> list[str]:
-        return list(
-            OrderedDict.fromkeys(sum((f.languages for f in self.files), []))
-        )
+        return list(OrderedDict.fromkeys(sum((f.languages for f in self.files), [])))
 
     @property
     def episodes(self) -> str:
         """The episode range the release covers, like "ep. 1–26"."""
-        numbers = sorted(
-            {
-                file.episode_number
-                for file in self.files.all()
-                if file.episode_number is not None
-            }
-        )
+        numbers = sorted({file.episode_number for file in self.files.all() if file.episode_number is not None})
         if not numbers:
             return ""
         if len(numbers) == 1:
@@ -202,13 +186,12 @@ class ProjectRelease(models.Model):
         links = [
             link
             for link in self.links.all()
-            if (urlsplit(link.url).hostname or "").removeprefix("www.")
-            not in DEAD_HOSTS
+            if (urlsplit(link.url).hostname or "").removeprefix("www.") not in DEAD_HOSTS
         ]
         return sorted(links, key=lambda link: link.label != "Magnet")
 
     @property
-    def btih(self) -> Optional[str]:
+    def btih(self) -> str | None:
         link = self.links.filter(url__contains="magnet").first()
         if link:
             match = re.search("magnet.*btih:([0-9a-f]+)", link.url, flags=re.I)
@@ -221,9 +204,7 @@ class ProjectRelease(models.Model):
 
 
 class ProjectReleaseLink(models.Model):
-    release = models.ForeignKey(
-        ProjectRelease, related_name="links", on_delete=models.CASCADE
-    )
+    release = models.ForeignKey(ProjectRelease, related_name="links", on_delete=models.CASCADE)
     url = MagnetURLField(max_length=1024)
 
     @property
@@ -242,9 +223,7 @@ class ProjectReleaseLink(models.Model):
 
 
 class ProjectReleaseFile(models.Model):
-    release = models.ForeignKey(
-        ProjectRelease, on_delete=models.CASCADE, related_name="files"
-    )
+    release = models.ForeignKey(ProjectRelease, on_delete=models.CASCADE, related_name="files")
     file_name = models.CharField(max_length=256)
     file_version = models.IntegerField()
     episode_number = models.IntegerField(null=True, blank=True)
@@ -299,9 +278,7 @@ class NewsAttachment(models.Model):
 class AnimeRequestManager(models.Manager):
     def with_counts(self):
         # pylint: disable=protected-access
-        content_type = ContentType.objects.get(
-            model=AnimeRequest._meta.model_name
-        )
+        content_type = ContentType.objects.get(model=AnimeRequest._meta.model_name)
         return self.annotate(
             comment_count=Coalesce(
                 Subquery(
@@ -329,7 +306,7 @@ class AnimeRequest(models.Model):
     anidb_entry = models.ForeignKey(AniDBEntry, on_delete=models.CASCADE)
 
     @property
-    def anidb_url(self) -> Optional[str]:
+    def anidb_url(self) -> str | None:
         return f"https://anidb.net/anime/{self.anidb_entry.anidb_id}"
 
     class Meta:
@@ -340,9 +317,7 @@ class AnimeRequest(models.Model):
 
 
 class Comment(models.Model):
-    content_type = models.ForeignKey(
-        ContentType, on_delete=models.CASCADE, null=True, blank=True
-    )
+    content_type = models.ForeignKey(ContentType, on_delete=models.CASCADE, null=True, blank=True)
     object_id = models.PositiveIntegerField(null=True, blank=True)
     content_object = GenericForeignKey("content_type", "object_id")
 
@@ -367,9 +342,7 @@ class Comment(models.Model):
         ordering = ["-comment_date"]
 
     def __str__(self) -> str:
-        return (
-            f"comment on {self.content_object or 'guestbook'} by {self.author}"
-        )
+        return f"comment on {self.content_object or 'guestbook'} by {self.author}"
 
     @property
     def html(self) -> str:

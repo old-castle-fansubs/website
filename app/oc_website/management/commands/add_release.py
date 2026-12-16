@@ -18,11 +18,7 @@ from oc_website.models import (
 
 
 def get_btihs(urls: list[str]) -> list[str]:
-    return [
-        match.group(1).lower()
-        for url in urls
-        if (match := re.search(r"btih:([0-9a-f]{40})", url, flags=re.I))
-    ]
+    return [match.group(1).lower() for url in urls if (match := re.search(r"btih:([0-9a-f]{40})", url, flags=re.I))]
 
 
 def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
@@ -41,16 +37,11 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
     release_date = datetime.fromisoformat(data["release_date"])
     for btih in get_btihs(data["links"]):
         if (
-            existing := ProjectRelease.objects.filter(
-                links__url__icontains=f"btih:{btih}"
-            )
+            existing := ProjectRelease.objects.filter(links__url__icontains=f"btih:{btih}")
             .exclude(project=project, release_date=release_date)
             .first()
         ):
-            raise CommandError(
-                f"the site already has this torrent: {existing} "
-                f"(#{existing.pk})"
-            )
+            raise CommandError(f"the site already has this torrent: {existing} (#{existing.pk})")
 
     release, created = ProjectRelease.objects.get_or_create(
         project=project,
@@ -67,10 +58,7 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
                 episode_number=file.get("episode_number"),
                 episode_title=file.get("episode_title"),
             )
-            release_file.languages.set(
-                Language.objects.get_or_create(name=name)[0]
-                for name in file["languages"]
-            )
+            release_file.languages.set(Language.objects.get_or_create(name=name)[0] for name in file["languages"])
 
     known_urls = set(release.links.values_list("url", flat=True))
     for url in data["links"]:

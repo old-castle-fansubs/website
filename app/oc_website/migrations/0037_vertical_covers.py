@@ -2,7 +2,13 @@ from django.db import migrations
 
 # Square and landscape covers swapped for vertical key art, under new
 # file names so no cache keeps serving the old ones.
-SLUGS = ["fables", "ichigatsu", "kyoufu_shinbun", "sequence", "ashita_e_attack"]
+SLUGS = [
+    "fables",
+    "ichigatsu",
+    "kyoufu_shinbun",
+    "sequence",
+    "ashita_e_attack",
+]
 
 
 def forwards(apps, schema_editor):

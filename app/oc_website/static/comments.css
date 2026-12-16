@@ -39,58 +39,58 @@
 
 .comment > .text-wrapper > .comment-header {
   font-size: 0.85em;
-}
-.comment > .text-wrapper > .comment-header .author {
-  font-weight: bold;
-  opacity: 0.8;
-}
-.comment > .text-wrapper > .comment-header .spacer,
-.comment > .text-wrapper > .comment-header .permalink:not(:hover) {
-  color: var(--text-color);
-  opacity: 0.5;
+  & .author {
+    font-weight: bold;
+    opacity: 0.8;
+  }
+  & .spacer,
+  & .permalink:not(:hover) {
+    color: var(--text-color);
+    opacity: 0.5;
+  }
 }
 
 .comment > .text-wrapper > .text {
-  word-break: break-word;
-}
-.comment > .text-wrapper > .text p {
-  margin-top: 0.2em;
-}
-.comment > .text-wrapper > .text p:last-child {
-  margin-bottom: 0.2em;
-}
-.comment > .text-wrapper > .text h1,
-.comment > .text-wrapper > .text h2,
-.comment > .text-wrapper > .text h3,
-.comment > .text-wrapper > .text h4,
-.comment > .text-wrapper > .text h5,
-.comment > .text-wrapper > .text h6 {
-  font-size: 130%;
-  font-weight: bold;
-}
-.comment > .text-wrapper > .text blockquote {
-  background: var(--blockquote-background-color);
-  margin: 1em 0;
-  padding: 0.1em 0.1em 0.1em 0.5em;
-}
-.comment > .text-wrapper > .text img {
-  max-width: 100%;
-}
-
-.comment .postbox {
-  margin-top: 0.8em;
+  overflow-wrap: anywhere;
+  & p {
+    margin-top: 0.2em;
+  }
+  & p:last-child {
+    margin-bottom: 0.2em;
+  }
+  & h1,
+  & h2,
+  & h3,
+  & h4,
+  & h5,
+  & h6 {
+    font-size: 130%;
+    font-weight: bold;
+  }
+  & blockquote {
+    background: var(--blockquote-background-color);
+    margin: 1em 0;
+    padding: 0.1em 0.1em 0.1em 0.5em;
+  }
+  & img {
+    max-width: 100%;
+  }
 }
 
 .postbox {
   margin: 0 auto 2em;
-}
-.postbox label {
-  display: block;
-}
-.postbox > .form-wrapper {
-  display: block;
-  padding: 0;
-  margin: 0.25em 0 0 0;
+
+  .comment & {
+    margin-top: 0.8em;
+  }
+  & label {
+    display: block;
+  }
+  & > .form-wrapper {
+    display: block;
+    padding: 0;
+    margin: 0.25em 0 0;
+  }
 }
 
 .khatiff {

@@ -1,7 +1,7 @@
 import functools
 import re
 from collections.abc import Callable
-from typing import Any, Optional
+from typing import Any
 
 from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
@@ -37,9 +37,7 @@ def staff_only(
     view: Callable[..., HttpResponse],
 ) -> Callable[..., HttpResponse]:
     @functools.wraps(view)
-    def wrapper(
-        request: HttpRequest, *args: Any, **kwargs: Any
-    ) -> HttpResponse:
+    def wrapper(request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if not request.user.is_staff:
             raise Http404
         return view(request, *args, **kwargs)
@@ -58,12 +56,8 @@ def view_projects(request: HttpRequest) -> HttpResponse:
         "projects.html",
         context=dict(
             project_count=projects.count(),
-            ongoing_projects=projects.filter(
-                status=ProjectStatus.ACTIVE.value
-            ),
-            finished_projects=projects.filter(
-                status=ProjectStatus.FINISHED.value
-            ),
+            ongoing_projects=projects.filter(status=ProjectStatus.ACTIVE.value),
+            finished_projects=projects.filter(status=ProjectStatus.FINISHED.value),
         ),
     )
 
@@ -106,11 +100,7 @@ def view_project(request: HttpRequest, slug: str) -> HttpResponse:
     except Project.DoesNotExist as exc:
         raise Http404("Project does not exist") from exc
 
-    releases = list(
-        project.releases.filter(is_visible=True).prefetch_related(
-            "files", "links"
-        )
-    )
+    releases = list(project.releases.filter(is_visible=True).prefetch_related("files", "links"))
     batch = _complete_batch(project, releases)
     shown = [batch] if batch else releases
     languages = project.languages
@@ -134,9 +124,7 @@ def view_project(request: HttpRequest, slug: str) -> HttpResponse:
     )
 
 
-def _torrents(
-    project: Project, batch: ProjectRelease | None
-) -> list[ProjectRelease]:
+def _torrents(project: Project, batch: ProjectRelease | None) -> list[ProjectRelease]:
     """Every torrent of the show: the batch first, then the rest in order.
 
     With a batch, each of its files gets the single-episode torrent it
@@ -164,14 +152,10 @@ def _torrents(
             by_crc.setdefault(crc, []).append(release)
     matched = set()
     for file in batch.files.all():
-        singles = by_episode.get(file.episode_number) or by_crc.get(
-            _crc(file.file_name), []
-        )
+        singles = by_episode.get(file.episode_number) or by_crc.get(_crc(file.file_name), [])
         file.single = singles[-1] if singles else None
         matched.update(release.pk for release in singles)
-    return [batch] + [
-        r for r in releases if r.pk != batch.pk and r.pk not in matched
-    ]
+    return [batch] + [r for r in releases if r.pk != batch.pk and r.pk not in matched]
 
 
 def _crc(file_name: str) -> str | None:
@@ -200,31 +184,20 @@ def _elsewhere(project: Project) -> list[tuple[str, list[str]]]:
     return links
 
 
-def _complete_batch(
-    project: Project, releases: list[ProjectRelease]
-) -> ProjectRelease | None:
+def _complete_batch(project: Project, releases: list[ProjectRelease]) -> ProjectRelease | None:
     """Use a complete visible release; never mistake a partial batch for it."""
     if project.status != ProjectStatus.FINISHED.value or not releases:
         return None
     if len(releases) == 1:
         return releases[0]
     episodes_by_release = [
-        {
-            file.episode_number
-            for file in release.files.all()
-            if file.episode_number is not None
-        }
-        for release in releases
+        {file.episode_number for file in release.files.all() if file.episode_number is not None} for release in releases
     ]
     all_episodes = set().union(*episodes_by_release)
     if not all_episodes:
         return None
     return next(
-        (
-            release
-            for release, episodes in zip(releases, episodes_by_release)
-            if episodes == all_episodes
-        ),
+        (release for release, episodes in zip(releases, episodes_by_release, strict=True) if episodes == all_episodes),
         None,
     )
 
@@ -233,9 +206,7 @@ def view_about(request: HttpRequest) -> HttpResponse:
     return render(request, "about.html")
 
 
-def view_news(
-    request: HttpRequest, news_id: Optional[int] = None
-) -> HttpResponse:
+def view_news(request: HttpRequest, news_id: int | None = None) -> HttpResponse:
     news = News.objects.filter(publication_date__lte=timezone.now())
     if news_id:
         news_entries = news.filter(pk=news_id)
@@ -258,11 +229,7 @@ def view_featured_images(request: HttpRequest) -> HttpResponse:
     return render(
         request,
         "featured.html",
-        context=dict(
-            featured_images=FeaturedImage.objects.filter(
-                feature_date__lte=timezone.now()
-            )
-        ),
+        context=dict(featured_images=FeaturedImage.objects.filter(feature_date__lte=timezone.now())),
     )
 
 
@@ -291,12 +258,8 @@ def view_anime_requests(request: HttpRequest) -> HttpResponse:
             "start_date": "anidb_entry__start_date",
             "comment_count": "comment_count",
         }
-        order_mapping.update(
-            {f"-{key}": f"-{value}" for key, value in order_mapping.items()}
-        )
-        anime_requests = anime_requests.order_by(
-            order_mapping.get(sort_style, "-request_date")
-        )
+        order_mapping.update({f"-{key}": f"-{value}" for key, value in order_mapping.items()})
+        anime_requests = anime_requests.order_by(order_mapping.get(sort_style, "-request_date"))
     paginator = Paginator(anime_requests, MAX_ANIME_REQUESTS_PER_PAGE)
     return render(
         request,

@@ -25,7 +25,6 @@ def migrate_anidb_entries(apps, _schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("oc_website", "0018_anidbentry"),
     ]

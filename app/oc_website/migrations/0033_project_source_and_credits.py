@@ -38,8 +38,7 @@ FACTS = {
     "paris_no_isabelle": (
         "R-Raws DVD encodes",
         "",
-        "<p>The old version 1 of episode 1 used karasu's raws, donated by"
-        " Johnny.</p>",
+        "<p>The old version 1 of episode 1 used karasu's raws, donated by Johnny.</p>",
     ),
     "radio_city_fantasy": ("PPP-Raw", "", ""),
     "saint_tail": (

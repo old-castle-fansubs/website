@@ -2,9 +2,7 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-    dependencies = [
-        ("oc_website", "0011_projectrelease_scheduled_publication_date")
-    ]
+    dependencies = [("oc_website", "0011_projectrelease_scheduled_publication_date")]
 
     operations = [
         migrations.AddField(
@@ -25,9 +23,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="animerequest",
             name="anidb_image",
-            field=models.FileField(
-                blank=True, null=True, upload_to="requests/"
-            ),
+            field=models.FileField(blank=True, null=True, upload_to="requests/"),
         ),
         migrations.AddField(
             model_name="animerequest",

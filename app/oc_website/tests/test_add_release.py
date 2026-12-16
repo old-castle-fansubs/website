@@ -1,5 +1,5 @@
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -62,9 +62,7 @@ def test_add_release(project: Project, tmp_path: Path) -> None:
     release = ProjectRelease.objects.get()
     assert release.project == project
     assert release.is_visible
-    assert release.release_date == datetime(
-        2026, 12, 14, 17, tzinfo=timezone.utc
-    )
+    assert release.release_date == datetime(2026, 12, 14, 17, tzinfo=UTC)
     assert release.btih == "ab" * 20
     files = list(release.files.all())
     assert [file.episode_number for file in files] == [1, 2]
@@ -78,9 +76,7 @@ def test_add_release(project: Project, tmp_path: Path) -> None:
 
 
 @pytest.mark.django_db
-def test_add_release_again_adds_only_new_links(
-    project: Project, tmp_path: Path
-) -> None:
+def test_add_release_again_adds_only_new_links(project: Project, tmp_path: Path) -> None:
     call_command("add_release", str(write_release(tmp_path, [MAGNET])))
     call_command("add_release", str(write_release(tmp_path, [MAGNET, NYAA])))
 
@@ -99,12 +95,8 @@ def test_add_release_unknown_project(tmp_path: Path) -> None:
 
 
 @pytest.mark.django_db
-def test_add_release_check_saves_nothing(
-    project: Project, tmp_path: Path
-) -> None:
-    call_command(
-        "add_release", str(write_release(tmp_path, [MAGNET])), "--check"
-    )
+def test_add_release_check_saves_nothing(project: Project, tmp_path: Path) -> None:
+    call_command("add_release", str(write_release(tmp_path, [MAGNET])), "--check")
 
     assert not ProjectRelease.objects.exists()
     project.refresh_from_db()
@@ -112,13 +104,9 @@ def test_add_release_check_saves_nothing(
 
 
 @pytest.mark.django_db
-def test_add_release_refuses_a_known_torrent(
-    project: Project, tmp_path: Path
-) -> None:
+def test_add_release_refuses_a_known_torrent(project: Project, tmp_path: Path) -> None:
     call_command("add_release", str(write_release(tmp_path, [MAGNET])))
-    path = write_release(
-        tmp_path, [MAGNET.upper().replace("MAGNET", "magnet")]
-    )
+    path = write_release(tmp_path, [MAGNET.upper().replace("MAGNET", "magnet")])
     data = json.loads(path.read_text())
     data["release_date"] = "2026-12-21T18:00:00+01:00"
     path.write_text(json.dumps(data))
@@ -129,9 +117,7 @@ def test_add_release_refuses_a_known_torrent(
 
 
 @pytest.mark.django_db
-def test_add_release_new_torrent_for_the_same_project(
-    project: Project, tmp_path: Path
-) -> None:
+def test_add_release_new_torrent_for_the_same_project(project: Project, tmp_path: Path) -> None:
     call_command("add_release", str(write_release(tmp_path, [MAGNET])))
     path = write_release(tmp_path, ["magnet:?xt=urn:btih:" + "cd" * 20])
     data = json.loads(path.read_text())

@@ -12,16 +12,13 @@ def remove_non_guestbook_comments(apps, _schema_editor):
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("contenttypes", "0002_remove_content_type_name"),
         ("oc_website", "0015_remove_animerequest_title"),
     ]
 
     operations = [
-        migrations.RunPython(
-            remove_non_guestbook_comments, migrations.RunPython.noop
-        ),
+        migrations.RunPython(remove_non_guestbook_comments, migrations.RunPython.noop),
         migrations.AlterModelOptions(
             name="comment",
             options={"ordering": ["-comment_date"]},

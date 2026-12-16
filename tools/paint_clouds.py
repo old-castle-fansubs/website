@@ -68,9 +68,7 @@ def fbm(
     return (total - total.min()) / (np.ptp(total) + 1e-9)
 
 
-def bank_lobes(
-    w: int, h: int, rng: np.random.Generator, density: float = 1.0
-) -> list[Lobe]:
+def bank_lobes(w: int, h: int, rng: np.random.Generator, density: float = 1.0) -> list[Lobe]:
     """A bank of clouds: a row of lobes along the bottom, smaller ones
     heaped on top, highest in a few loose clusters."""
     lobes = []
@@ -92,9 +90,7 @@ def bank_lobes(
     return lobes
 
 
-def island_lobes(
-    w: int, h: int, rng: np.random.Generator
-) -> list[Lobe]:
+def island_lobes(w: int, h: int, rng: np.random.Generator) -> list[Lobe]:
     """A rounded cloud island, widest in the middle."""
     lobes = []
     for _ in range(26):
@@ -121,9 +117,7 @@ def paint(
     # Lobes are painted back to front: higher puffs sit behind, lower ones
     # overlap them, so every visible puff owns a whole disc and its edge
     # over the puffs behind it is a curved seam.
-    order = sorted(
-        range(len(lobes)), key=lambda i: lobes[i].y + rng.normal(0, 0.06 * h)
-    )
+    order = sorted(range(len(lobes)), key=lambda i: lobes[i].y + rng.normal(0, 0.06 * h))
     owner = np.full((H, W), -1)
     nx = np.zeros((H, W))
     ny = np.zeros((H, W))
@@ -139,9 +133,7 @@ def paint(
 
     # A wobbly outline: push the edge in and out by noise, measured as a
     # signed distance from the plain union of lobes.
-    sdf = ndimage.distance_transform_edt(inside) - ndimage.distance_transform_edt(
-        ~inside
-    )
+    sdf = ndimage.distance_transform_edt(inside) - ndimage.distance_transform_edt(~inside)
     wobble = (fbm((H, W), rng, 22 * SS) - 0.5) * 6 * SS
     wobble += (fbm((H, W), rng, 5 * SS, 2) - 0.5) * 2.2 * SS
     shape = sdf + wobble > 0
@@ -165,7 +157,13 @@ def paint(
     jitter = (fbm((H, W), rng, 4 * SS, 2) - 0.5) * 0.08
     t = tone + jitter
     colour = np.empty((H, W, 3))
-    bands = [(-9, DEEP), (-0.05, SHADOW), (0.12, MID), (0.3, LIGHT), (0.5, HIGHLIGHT)]
+    bands = [
+        (-9, DEEP),
+        (-0.05, SHADOW),
+        (0.12, MID),
+        (0.3, LIGHT),
+        (0.5, HIGHLIGHT),
+    ]
     for threshold, col in bands:
         colour[t >= threshold] = col
 
@@ -209,12 +207,22 @@ def main() -> None:
     args = parser.parse_args()
 
     w, h = 1600, 200
-    bank = paint(w, h, bank_lobes(w, h, np.random.default_rng(args.seed)), args.seed, 0.93)
+    bank = paint(
+        w,
+        h,
+        bank_lobes(w, h, np.random.default_rng(args.seed)),
+        args.seed,
+        0.93,
+    )
     bank.save(args.out / "clouds.webp", quality=90, method=6)
 
     w, h = 640, 220
     island = paint(
-        w, h, island_lobes(w, h, np.random.default_rng(args.seed + 1)), args.seed + 1, None
+        w,
+        h,
+        island_lobes(w, h, np.random.default_rng(args.seed + 1)),
+        args.seed + 1,
+        None,
     )
     island.save(args.out / "cloud-island.webp", quality=90, method=6)
     print("wrote", args.out / "clouds.webp", args.out / "cloud-island.webp")

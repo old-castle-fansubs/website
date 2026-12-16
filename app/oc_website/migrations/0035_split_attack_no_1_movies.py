@@ -56,8 +56,7 @@ FILMS = [
         "anidb": 7645,
         "tagline": "The last film: a final against Tenryū High.",
         "synopsis": (
-            "<p>The last of the four films. Kozue's high school team fights"
-            " its way to a final against Tenryū High.</p>"
+            "<p>The last of the four films. Kozue's high school team fights its way to a final against Tenryū High.</p>"
         ),
     },
 ]
@@ -91,12 +90,8 @@ def forwards(apps, schema_editor):
             project=project,
             url=f"https://myanimelist.net/anime/{film['mal']}",
         )
-        Link.objects.create(
-            project=project, url=f"https://anidb.net/anime/{film['anidb']}"
-        )
-        Release.objects.filter(
-            project=old, files__file_name__contains=f"- {film['file']} "
-        ).update(project=project)
+        Link.objects.create(project=project, url=f"https://anidb.net/anime/{film['anidb']}")
+        Release.objects.filter(project=old, files__file_name__contains=f"- {film['file']} ").update(project=project)
     old.is_visible = False
     old.save(update_fields=["is_visible"])
 

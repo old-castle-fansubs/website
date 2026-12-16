@@ -4,7 +4,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
         ("oc_website", "0017_comment_is_visible"),
     ]
@@ -25,9 +24,7 @@ class Migration(migrations.Migration):
                 ("anidb_id", models.IntegerField()),
                 (
                     "image",
-                    models.FileField(
-                        blank=True, null=True, upload_to="anidb/"
-                    ),
+                    models.FileField(blank=True, null=True, upload_to="anidb/"),
                 ),
                 (
                     "title",

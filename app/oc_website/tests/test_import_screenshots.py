@@ -21,9 +21,7 @@ def fixture_project() -> Project:
 
 
 @pytest.mark.django_db
-def test_import_replaces_screenshots_in_name_order(
-    project: Project, tmp_path: Path, settings: Any
-) -> None:
+def test_import_replaces_screenshots_in_name_order(project: Project, tmp_path: Path, settings: Any) -> None:
     settings.MEDIA_ROOT = tmp_path / "media"
     shots = tmp_path / "shots"
     (shots / "glass_mask").mkdir(parents=True)
@@ -37,9 +35,7 @@ def test_import_replaces_screenshots_in_name_order(
     images = [shot.image for shot in project.screenshots.all()]
     assert [image.read() for image in images] == [b"1.webp", b"2.webp"]
     # Names carry the order and a hash of the content, e.g. glass_mask-0-<8 hex>.
-    assert [
-        re.sub(r"-[0-9a-f]{8}\.webp$", ".webp", image.name) for image in images
-    ] == [
+    assert [re.sub(r"-[0-9a-f]{8}\.webp$", ".webp", image.name) for image in images] == [
         "projects/screenshots/glass_mask-0.webp",
         "projects/screenshots/glass_mask-1.webp",
     ]

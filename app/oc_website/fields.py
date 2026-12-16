@@ -24,6 +24,4 @@ class MagnetURLField(models.URLField):
     default_validators = [MagnetURLValidator()]
 
     def formfield(self, **kwargs):
-        return super().formfield(
-            **{**kwargs, "form_class": MagnetURLFormField}
-        )
+        return super().formfield(**{**kwargs, "form_class": MagnetURLFormField})
