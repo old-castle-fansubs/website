@@ -68,8 +68,8 @@ hold the rights. Their pages stay up, without download links.</p>
 
 <p>Linking to Old Castle? Here's the banner, and the HTML for it:</p>
 
-<p><img class='our-banner' src='{% static 'img/banners/old-castle.png' %}' width='150' height='50' alt='Old Castle'/></p>
+<p><img class='our-banner' src='{% static 'img/banners/old-castle.png' %}' srcset='{% static 'img/banners/old-castle@2x.png' %} 2x' width='150' height='50' alt='Old Castle'/></p>
 
-<pre class='banner-html'><code>&lt;a href="https://oldcastle.moe/"&gt;&lt;img src="https://oldcastle.moe{% static 'img/banners/old-castle.png' %}" width="150" height="50" alt="Old Castle"&gt;&lt;/a&gt;</code></pre>
+<pre class='banner-html'><code>&lt;a href="https://oldcastle.moe/"&gt;&lt;img src="https://oldcastle.moe{% static 'img/banners/old-castle.png' %}" srcset="https://oldcastle.moe{% static 'img/banners/old-castle@2x.png' %} 2x" width="150" height="50" alt="Old Castle"&gt;&lt;/a&gt;</code></pre>
 
 {% endblock %}
