@@ -3,11 +3,6 @@
    backgrounds: the borders they ride on are transparent, so no CSS-drawn
    line shows anywhere. The slice numbers are the size of each piece's
    corners in its image. */
-body {
-  overflow-y: scroll;
-  margin: 0;
-  padding: 0;
-}
 
 /* The painted sky behind the header, fading into the white page. */
 
@@ -22,36 +17,6 @@ a {
 
 /* Recognizable painted cloud forms surround the inked castle. A separate
    foreground wisp brings the mascot into the same scene. */
-#sky {
-  position: relative;
-  z-index: 0;
-  & img {
-    position: absolute;
-    height: auto;
-    pointer-events: none;
-  }
-  & .cloudscape {
-    left: 50%;
-    translate: -50% 0;
-  }
-  & h1 {
-    position: absolute;
-    z-index: 1;
-    translate: -50% -46%;
-    margin: 0;
-    font-family: var(--blackletter);
-    text-align: center;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-  & h1 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  & h1 small {
-    display: block;
-  }
-}
 
 /* The nav bar is a stone ledge on corbels, built from its pieces at a
    fixed height: end caps and as many corbel spans as fit between them. The
@@ -61,9 +26,20 @@ a {
   position: relative;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 0 1.5rem 9rem;
   box-sizing: border-box;
+  min-height: 100vh;
   --bar: clamp(1.9rem, 3.9cqw, 2.9rem);
+  @media (width <= 760px) {
+    padding-inline: 0.4rem;
+    --bar: 1.6rem;
+  }
+  & > #bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
 }
 #top-nav {
   position: relative;
@@ -71,6 +47,18 @@ a {
   & .bar {
     position: absolute;
     inset: auto 0 0;
+  }
+  @media all {
+    padding-bottom: 0;
+    & .nav-art {
+      display: block;
+      position: absolute;
+      z-index: -1;
+      left: 50%;
+      translate: -50% 0;
+      height: auto;
+      pointer-events: none;
+    }
   }
 }
 /* The ledge under the nav, built from its pieces. */
@@ -119,11 +107,6 @@ a {
   right: 0.2rem;
   background-image: url("img/stone/ivy-right.webp");
 }
-#top-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 0;
-}
 #top-nav a {
   border-style: solid;
   border-color: transparent;
@@ -144,34 +127,25 @@ a {
   &[aria-current] {
     text-shadow: 0 0 0.3em rgb(255 235 190 / 90%);
   }
-}
-
-/* At desktop sizes the engraved ledge provides the three stone tabs.
-   Narrow screens use the existing sliced stone pieces to keep links tall. */
-@media all {
-  #top-nav {
-    padding-bottom: 0;
-    & .nav-art {
-      display: block;
-      position: absolute;
-      z-index: -1;
-      left: 50%;
-      translate: -50% 0;
-      height: auto;
-      pointer-events: none;
-    }
-  }
-  #top-nav .bar,
-  #top-nav::before,
-  #top-nav::after {
-    display: none;
-  }
-  #top-nav a {
+  @media all {
     border: 0;
     &:hover,
     &[aria-current] {
       background: rgb(255 247 216 / 25%);
     }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* At desktop sizes the engraved ledge provides the three stone tabs.
+   Narrow screens use the existing sliced stone pieces to keep links tall. */
+@media all {
+  #top-nav .bar,
+  #top-nav::before,
+  #top-nav::after {
+    display: none;
   }
 }
 #top-nav a:focus-visible {
@@ -189,6 +163,19 @@ a {
   margin: 0.7rem auto 3rem;
   max-width: 880px;
   padding-inline: 1rem;
+  @media (width >= 761px) and (width <= 1000px) {
+    grid-template:
+      "content content" auto
+      "left right" auto
+      / minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1.5rem;
+  }
+  @media (width <= 760px) {
+    margin-top: 0.6rem;
+  }
+  @media (width <= 760px) {
+    padding-inline: 0;
+  }
 }
 
 #content {
@@ -196,15 +183,16 @@ a {
   --panel-padding: 2rem;
   position: relative;
   min-width: 0;
+  border: 0;
+  border-image: none;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  @media (width <= 760px) {
+    --panel-padding: 1.2rem;
+  }
 }
 /* The heading forms the top band of each framed sidebar box. */
-.panel-heading {
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 1rem;
-  border-bottom: 3px double #344365;
-  background: transparent;
-}
 #content .panel-heading h1::after {
   display: none;
 }
@@ -240,6 +228,10 @@ a {
 #about #content > h2::after {
   content: "";
   display: block;
+  height: 1px;
+  border: 0;
+  margin-top: 0.35rem;
+  background: var(--rule);
 }
 
 .empty {
@@ -247,23 +239,6 @@ a {
 }
 
 @media (width <= 760px) {
-  #page {
-    padding: 0 0.75rem;
-    --bar: 1.6rem;
-  }
-  #sky {
-    & h1 {
-      translate: -50% -50%;
-      text-align: center;
-    }
-    & h1 small {
-      padding-left: 0.2em;
-    }
-    & .cloudscape {
-      left: 0;
-      translate: 0;
-    }
-  }
   #top-nav {
     & .bar {
       display: flex;
@@ -272,9 +247,6 @@ a {
     & a {
       border-image-width: 11px 12px;
     }
-  }
-  #content {
-    --panel-padding: 1.2rem;
   }
   .pagination {
     font-size: 0.9rem;
@@ -286,21 +258,27 @@ a {
 }
 
 .news {
-  margin: 0 0 1.75rem;
+  margin: 0 0 0.8rem;
   & h2 a {
     text-decoration: none;
   }
   & .date {
     margin-bottom: 0.75rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: #42526b;
   }
   & li {
     margin-bottom: 0.5rem;
   }
-  & hr {
-    margin: 1.75rem 0 0;
+  & p {
+    margin: 0.5rem 0;
   }
-  &:last-of-type hr {
-    display: none;
+  & img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1rem 0;
   }
 }
 
@@ -312,8 +290,6 @@ hr {
    line and its centre diamond. */
 hr,
 #content h1::after,
-#project #content > h2::after,
-#about #content > h2::after,
 .comment::before {
   --rule-h: 11px;
   display: block;
@@ -372,9 +348,6 @@ img.flag {
   width: 1.6rem;
   vertical-align: bottom;
 }
-#about td.name {
-  width: 25%;
-}
 
 #featured-images #content ul {
   list-style-type: none;
@@ -427,6 +400,13 @@ img.flag {
   margin: 0 0 1.5rem;
   padding: 0;
   list-style: none;
+  @media (width <= 1000px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  @media (width <= 760px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.3rem 0.8rem;
+  }
 }
 #projects li.project {
   min-width: 0;
@@ -434,47 +414,19 @@ img.flag {
     text-decoration: none;
     color: var(--ink);
   }
-}
-.project-card-copy {
-  padding-top: 0.6rem;
-  & p {
-    margin: 0 0 0.4rem;
-    line-height: 1.35;
+  & > a:hover h3 {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
-}
-.project-card-meta {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.8rem;
-  & .flag {
-    width: 1.1rem;
-    height: 0.75rem;
+  & > a:hover .cover {
+    border-color: var(--accent);
+    box-shadow: 0 2px 8px rgb(22 32 90 / 12%);
   }
-}
-#projects li.project > a:hover h3 {
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-}
-#projects li.project > a:hover .cover {
-  border-color: var(--accent);
-  box-shadow: 0 2px 8px rgb(22 32 90 / 12%);
 }
 #project #project-synopsis {
   font-size: 1.05rem;
-}
-#project #project-notes {
-  margin-top: 1.25rem;
-  padding: 0.8rem 1rem;
-  border-left: 2px solid #bbb3a2;
-  background: rgb(22 32 90 / 3%);
-  font-size: 0.9rem;
-  & h3 {
-    margin: 0 0 0.3rem;
+  @media (width <= 760px) {
     font-size: 1rem;
-  }
-  & p {
-    margin: 0;
   }
 }
 #content .downloads > h2,
@@ -490,45 +442,16 @@ img.flag {
   margin-top: 0.5rem;
 }
 .download-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1rem;
-  list-style: none;
-  margin: 0 0 0 auto;
-  padding: 0;
   & a {
-    font-size: 1rem;
-    font-weight: 600;
     text-decoration-thickness: 1px;
   }
-}
-.release .btih code {
-  font-size: 0.75rem;
-  user-select: all;
-  overflow-wrap: anywhere;
-}
-@media (width <= 1000px) {
-  #projects #content ul.projects {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  @media (width <= 760px) {
+    width: 100%;
   }
 }
 @media (width <= 760px) {
-  #projects #content ul.projects {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.3rem 0.8rem;
-  }
   #project .panel-heading p {
     display: none;
-  }
-  #project #project-synopsis {
-    font-size: 1rem;
-  }
-  .download-links {
-    width: 100%;
-    margin-left: 0;
-  }
-  .release header {
-    gap: 0.2rem 0.7rem;
   }
 }
 
@@ -602,15 +525,7 @@ input:focus {
     padding-top: 1.1rem;
   }
   & header {
-    display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.2rem 0.9rem;
-  }
-  & .episodes {
-    font-size: 1.15rem;
-    font-weight: 600;
-    color: var(--ink);
   }
   & .date,
   & .btih,
@@ -644,8 +559,6 @@ input:focus {
     background: rgb(22 32 90 / 4.5%);
   }
   & .btih {
-    margin: 0.4rem 0 0 0.45rem;
-    font-size: 0.8rem;
     overflow-wrap: anywhere;
   }
   & .takedown {
@@ -733,21 +646,6 @@ img[loading="lazy"] {
     opacity: 0.4;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  #top-nav a {
-    transition: none;
-  }
-}
-
-@media (width >= 761px) and (width <= 1000px) {
-  #columns {
-    grid-template:
-      "content content" auto
-      "left right" auto
-      / minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 1.5rem;
-  }
-}
 #project #project-notes summary {
   cursor: pointer;
   color: var(--muted);
@@ -778,11 +676,6 @@ img[loading="lazy"] {
   right: -0.35rem;
   bottom: -0.45rem;
 }
-@media (width <= 760px) {
-  #content {
-    border-image-width: 34px;
-  }
-}
 
 /* Compact castle masthead and open, single-column reading layout. */
 #top-header {
@@ -792,25 +685,78 @@ img[loading="lazy"] {
   margin-inline: auto;
 }
 #sky {
+  position: relative;
+  z-index: 0;
   height: clamp(90px, 12cqw, 150px);
   max-height: none;
   margin-top: 0.5rem;
+  & img {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+  }
   & .cloudscape {
+    left: 50%;
+    translate: -50% 0;
     width: 100%;
     bottom: -2cqw;
+    scale: -1 1;
   }
   & h1 {
+    position: absolute;
+    z-index: 1;
+    translate: -50% -46%;
+    margin: 0;
+    font-family: var(--blackletter);
+    text-align: center;
+    font-weight: 700;
+    white-space: nowrap;
     top: 46%;
+    left: 36%;
+    font-size: clamp(2.1rem, 6cqw, 3.9rem);
+    -webkit-text-stroke: 0.025em currentcolor;
+    paint-order: stroke fill;
+    line-height: 0.95;
+  }
+  & h1 a {
+    color: var(--ink);
+    text-decoration: none;
+    text-shadow:
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 3px #fff,
+      0 0 6px #fff,
+      0 0 6px #fff,
+      0 0 6px #fff,
+      0 0 10px #fff,
+      0 0 10px #fff;
+  }
+  & h1 small {
+    display: block;
+    font-size: 0.55em;
+    -webkit-text-stroke: 0.02em currentcolor;
+  }
+  @media (width <= 760px) {
+    & h1 {
+      translate: -50% -50%;
+      text-align: center;
+    }
+    & h1 small {
+      padding-left: 0.2em;
+    }
+    & .cloudscape {
+      left: 0;
+      translate: 0;
+      width: 110%;
+      bottom: -0.5rem;
+    }
   }
 }
-#content {
-  border: 0;
-  border-image: none;
-  border-radius: 0;
-  background: none;
-  padding: 0;
-}
 .panel-heading {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+  background: transparent;
   display: block;
   margin: 0 0 0.7rem;
   padding: 0;
@@ -830,36 +776,6 @@ img[loading="lazy"] {
   font-weight: 700;
   font-size: 1.35rem;
   margin: 1.4rem 0 0.15rem;
-}
-.news {
-  margin-bottom: 0.8rem;
-  & .date {
-    text-align: center;
-    font-size: 0.8rem;
-    color: #42526b;
-  }
-  & p {
-    margin: 0.5rem 0;
-  }
-  & img {
-    max-width: 100%;
-    height: auto;
-  }
-  & hr {
-    border: 0;
-    height: 1px;
-    background: rgb(22 32 90 / 25%);
-    margin-top: 1.6rem;
-  }
-}
-@media (width <= 760px) {
-  #columns {
-    margin-top: 0.6rem;
-  }
-  #sky .cloudscape {
-    width: 110%;
-    bottom: -0.5rem;
-  }
 }
 
 /* The engraved navbar supplies its own ivy. */
@@ -903,52 +819,25 @@ img[loading="lazy"] {
 }
 
 /* Lily shares the compact masthead without covering the title. */
-@media (width <= 760px) {
-  #sky h1 {
-    top: 46%;
-  }
-}
 
 /* Simplified layout: one column on the sky, the shows as the home page,
    one quiet line of footer. */
-.news .date,
-.project-card-copy p,
-.project-card-meta,
-.catalogue-section > h2 small {
-  color: #33425a;
-}
 
 /* Home: Lily welcomes people back. */
-.welcome .bubble {
-  margin-bottom: 1.2rem;
-  border: 3px solid var(--ink);
-  box-shadow: 0 3px 0 rgb(22 32 90 / 25%);
-  border-width: 2px;
-  border-radius: 1.3rem;
-  border-color: var(--heading);
-}
-.welcome .bubble::before,
-.welcome .bubble::after {
-  content: "";
-  position: absolute;
-  top: 55%;
-  border-style: solid;
-}
 .welcome-links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.8rem 1.4rem;
+  @media (width <= 760px) {
+    width: 100%;
+  }
+  @media (width <= 760px) {
+    justify-content: flex-start;
+  }
 }
 
 /* Footer: Lily rests her chin on the line. */
-
-@media (width <= 760px) {
-  .welcome .bubble::before,
-  .welcome .bubble::after {
-    display: none;
-  }
-}
 /* The render stops at her standing boot; let it fade into the sky. */
 
 /* Phones get the same engraved ledge as desktop, scaled to the width,
@@ -968,9 +857,6 @@ body {
   #top-nav::after {
     display: none;
   }
-  #top-nav ul {
-    gap: 0;
-  }
   #top-nav a {
     min-height: 0;
     border: 0;
@@ -978,13 +864,6 @@ body {
 }
 
 /* Round 1 of the critique. */
-.news .date,
-.project-card-copy p,
-.project-card-meta,
-.catalogue-section > h2 small,
-#bottom {
-  color: #26324d;
-}
 /* Home: art and copy on two equal columns. */
 .welcome {
   display: grid;
@@ -992,6 +871,11 @@ body {
   margin: 0.5rem 0 1.5rem;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 1.5rem 2.5rem;
+  @media (width <= 760px) {
+    grid-template-columns: 1fr;
+    text-align: left;
+    justify-items: start;
+  }
 }
 .welcome-lily {
   display: block;
@@ -999,6 +883,10 @@ body {
   width: 92%;
   justify-self: center;
   mask-image: none;
+  @media (width <= 760px) {
+    width: 11.5rem;
+    justify-self: center;
+  }
 }
 /* Page titles start where the text starts. */
 .panel-heading,
@@ -1009,10 +897,18 @@ body {
 }
 /* Release notes: a plain fold, like the file lists. */
 #project #project-notes {
+  font-size: 0.9rem;
   border: 0;
   background: none;
   padding: 0;
   margin: 1rem 0;
+  & h3 {
+    margin: 0 0 0.3rem;
+    font-size: 1rem;
+  }
+  & p {
+    margin: 0;
+  }
   & summary {
     color: var(--ink);
     font-weight: 600;
@@ -1026,24 +922,20 @@ body {
   height: 100%;
 }
 .project-card-copy {
+  padding-top: 0.6rem;
   display: flex;
   flex: 1;
   flex-direction: column;
   & p {
+    margin: 0 0 0.4rem;
+    line-height: 1.35;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    -webkit-line-clamp: 3;
   }
 }
 /* About: one width for the name column in every table. */
-#about td.flag {
-  padding-right: 0;
-  width: 1.6rem;
-  padding-left: 0;
-}
-#about td.name {
-  width: 9rem;
-}
 #about .our-banner {
   display: block;
 }
@@ -1061,20 +953,8 @@ body {
   }
   & h1 {
     margin-top: 0;
-    font-size: 2rem;
   }
-}
-@media (width <= 760px) {
-  .welcome {
-    grid-template-columns: 1fr;
-    text-align: left;
-    justify-items: start;
-  }
-  .welcome-lily {
-    width: 11.5rem;
-    justify-self: center;
-  }
-  .lost {
+  @media (width <= 760px) {
     flex-direction: column;
     text-align: center;
     gap: 1rem;
@@ -1115,22 +995,20 @@ body {
   }
 }
 .project-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
   margin-top: 0.2rem;
+  & .flag {
+    width: 1.1rem;
+    height: 0.75rem;
+  }
 }
 /* Project: the cover sits in the synopsis and the text flows under it,
    so no empty band opens beside a long synopsis. */
 /* One kind of section rule: a faint line, no diamond. */
-#project #content > h2::after,
-#about #content > h2::after {
-  height: 1px;
-  margin-top: 0.35rem;
-  background: rgb(22 32 90 / 25%);
-}
 /* News images sit with the text. */
-.news img {
-  display: block;
-  margin: 1rem 0;
-}
 .pagination .step-links {
   display: flex;
   flex-wrap: wrap;
@@ -1143,41 +1021,32 @@ details > summary {
 }
 /* Footer: the line and Lily on the content's edges. */
 #bottom {
-  margin: 3rem auto 0;
-  padding: 1rem 1rem 2rem;
-  border-top: 1px solid #8fa6c8;
-  text-align: center;
-  font-size: 0.9rem;
-  padding-top: 1.2rem;
-  margin-top: 6rem;
-  box-sizing: border-box;
   max-width: 880px;
-  padding-inline: 0;
-  border-top-color: var(--rule);
+  margin: 6rem auto 0;
+  padding: 1.2rem 0 2rem;
+  box-sizing: border-box;
+  border-top: 1px solid var(--rule);
+  text-align: center;
+  color: var(--muted);
+  & .footer-name {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
   & p {
     margin: 0 0 0.3rem;
   }
 }
 @media (width <= 760px) {
-  #page {
-    padding-inline: 0.4rem;
-  }
   #columns,
   #bottom {
     margin-inline: 0.6rem;
   }
-  #columns {
-    padding-inline: 0;
-  }
   /* The nav labels sit on the slabs; the whole ledge is the tap target. */
   #top-nav li {
     align-items: stretch;
-  }
-  .welcome .bubble {
-    justify-self: center;
-  }
-  .welcome-links {
-    width: 100%;
   }
 }
 @media (width <= 760px) {
@@ -1188,9 +1057,6 @@ details > summary {
       background: none;
     }
   }
-  .welcome .bubble {
-    margin-inline: auto;
-  }
 }
 
 /* Round 3 of the critique. */
@@ -1200,9 +1066,6 @@ details > summary {
     display: inline-block;
     padding: 0.3rem 0;
   }
-}
-.project-card-copy p {
-  -webkit-line-clamp: 3;
 }
 #projects .cover img {
   object-position: top;
@@ -1215,17 +1078,15 @@ details > summary {
 #home #bottom {
   margin-top: 3rem;
 }
-@media (width <= 760px) {
-  .welcome-links {
-    justify-content: flex-start;
-  }
-}
 
 /* Type pass: a normal 16px base and one serif everywhere (the nav's
    Garamond); blackletter only in the wordmark. */
 html {
   font-size: 100%;
   line-height: 1.55;
+  @media (width <= 760px) {
+    font-size: 100%;
+  }
 }
 body,
 #content .panel-heading h1,
@@ -1280,13 +1141,10 @@ a.stone-button {
   border-image-width: 9px 11px;
   font-size: 1.1rem;
   &:hover {
-    border-image-source: url("img/stone/button-active.webp");
+    filter: brightness(1.06);
   }
 }
 @media (width <= 760px) {
-  html {
-    font-size: 100%;
-  }
   body,
   .news {
     font-size: 1.0625rem;
@@ -1342,6 +1200,11 @@ a.stone-button {
     --hovered-link-text-color: #c8d6ff;
     --bubble: #222740;
   }
+  @media (prefers-color-scheme: dark) {
+    --ink: #f0e3c4;
+    --muted: #a9adc4;
+    --accent: #9fb6ff;
+  }
 }
 #content,
 #content p,
@@ -1353,8 +1216,7 @@ a.stone-button {
 #content h2,
 #content h3,
 #content .panel-heading h1,
-#content .news h2,
-#bottom .footer-name {
+#content .news h2 {
   color: var(--heading);
 }
 .news .date,
@@ -1362,8 +1224,7 @@ a.stone-button {
 .project-card-meta,
 .catalogue-section > h2 small,
 .panel-heading p,
-.date,
-#bottom {
+.date {
   color: var(--meta);
 }
 #content a,
@@ -1380,24 +1241,6 @@ a.stone-button {
 #content .project-card-copy h3,
 #projects li.project > a {
   color: var(--heading);
-}
-#project #content > h2::after,
-#about #content > h2::after,
-.news hr {
-  background: var(--rule);
-}
-.welcome .bubble::before {
-  left: -1.3rem;
-  border-width: 0.7rem 1.3rem 0.7rem 0;
-  border-color: transparent var(--ink) transparent transparent;
-  border-right-color: var(--heading);
-}
-.welcome .bubble::after {
-  left: -0.85rem;
-  margin-top: 0.22rem;
-  border-width: 0.48rem 0.9rem 0.48rem 0;
-  border-color: transparent #fffdf8 transparent transparent;
-  border-right-color: var(--bubble);
 }
 /* The stone keeps its navy lettering in both themes. */
 #top-nav a,
@@ -1416,13 +1259,6 @@ a.stone-button:visited {
     border-color: #3a4166;
   }
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ink: #f0e3c4;
-    --muted: #a9adc4;
-    --accent: #9fb6ff;
-  }
-}
 #content a.stone-button,
 #content a.stone-button:visited,
 #content a.stone-button:hover {
@@ -1432,12 +1268,21 @@ a.stone-button:visited {
 /* Page: soft paper under everything; the sky is a band at the top that
    fades into it. */
 body {
+  overflow-y: scroll;
+  margin: 0;
+  padding: 0;
   color: var(--text-color);
   position: relative;
   background: var(--page) url("img/ui/paper-texture.webp") repeat;
   background-size: 512px;
   background-blend-mode: multiply;
   font-size: 1.25rem;
+  @media (prefers-color-scheme: dark) {
+    background-color: #1d2136;
+  }
+  @media (width <= 760px) {
+    font-size: 1.125rem;
+  }
 }
 body::before {
   content: "";
@@ -1455,17 +1300,9 @@ body::before {
     height: 14rem;
   }
 }
-@media (prefers-color-scheme: dark) {
-  body {
-    background-color: #1d2136;
-  }
-}
 /* The header is castles and clouds only; the wordmark sits in the middle
    of the clear sky to the right of the castle. */
 /* The castle stands on the right; the wordmark opens on the left. */
-#sky .cloudscape {
-  scale: -1 1;
-}
 
 /* Lily in the body: beside a page's title, or floated into its text. */
 .panel-heading.with-lily {
@@ -1487,28 +1324,20 @@ body::before {
 }
 
 /* Header: a bigger, heavier wordmark; the end labels clear the ivy. */
-#sky h1 {
-  left: 36%;
-  font-size: clamp(2.1rem, 6cqw, 3.9rem);
-  -webkit-text-stroke: 0.025em currentcolor;
-  paint-order: stroke fill;
-  line-height: 0.95;
-  @media (width <= 760px) {
-    left: 36%;
-  }
-  & small {
-    font-size: 0.55em;
-    -webkit-text-stroke: 0.02em currentcolor;
-  }
-}
 /* The nav is one plain slab (ledge/base.webp) with ivy at both ends.
    Labels share the clear stone between the ivy evenly; a seam overlay
    (ledge/divider.webp) sits between them, and cracks and sprigs from
    ledge/ are pasted on top where we like. Art coordinates map to the
    nav box as x_nav = x_art / 2172 * 122% - 11%. */
 #top-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 0;
   left: 11.5%;
   width: 76.4%;
+  @media (width <= 760px) {
+    gap: 0;
+  }
 }
 #top-nav li {
   flex: 1 1 0;
@@ -1588,16 +1417,6 @@ body::before {
   right: 0;
   translate: 50% 0;
 }
-#top-nav .deco-vine {
-  scale: -1 1;
-  top: 8.5%;
-  width: 5%;
-  z-index: 3;
-  @media (width <= 760px) {
-    width: 3.6%;
-    top: 11%;
-  }
-}
 #top-nav a:hover,
 #top-nav a[aria-current] {
   background: none;
@@ -1628,10 +1447,6 @@ body::before {
       width: 100%;
       top: 0.2%;
       height: 42.6%;
-    }
-    & .deco-vine {
-      top: 13%;
-      width: 6.5%;
     }
     & .deco-crack {
       left: 26.8%;
@@ -1668,17 +1483,15 @@ body::before {
   width: 9rem;
   height: auto;
   margin: -0.4rem 0 0.6rem 1.2rem;
+  @media (width <= 760px) {
+    width: 6.5rem;
+  }
 }
 #project .downloads {
   display: flow-root;
   border-top: none;
   padding-top: 0;
   border-bottom: none;
-}
-@media (width <= 760px) {
-  .lily-sticker {
-    width: 6.5rem;
-  }
 }
 /* Lily lies on a short plain rule of her own, a little wider than her. */
 .panel-heading.with-lily .lily-perch {
@@ -1698,9 +1511,6 @@ body::before {
 }
 
 /* Sticker sheet (one coherent set). */
-#news article.news hr {
-  display: none;
-}
 
 /* Project page: release info and file list. */
 .release-info {
@@ -1767,11 +1577,6 @@ body::before {
     color: var(--meta, #555);
   }
 }
-@media (width <= 760px) {
-  body {
-    font-size: 1.125rem;
-  }
-}
 
 /* Release head: what it is, how big, where to get it. Details follow. */
 #project .release-head {
@@ -1782,7 +1587,6 @@ body::before {
     "links";
   align-items: end;
   gap: 0.6rem 1.5rem;
-  margin-bottom: 1.6rem;
 }
 #project .release-what {
   grid-area: what;
@@ -1802,29 +1606,16 @@ body::before {
 #project .release-info {
   font-size: 0.95rem;
   color: var(--meta, #555);
-}
-#project .release-head .download-links {
-  grid-area: links;
-  display: flex;
-  flex-wrap: wrap;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  gap: 0.4rem 1.4rem;
-  & a {
-    font-size: 1.1rem;
-    font-weight: 600;
+  & .btih code {
+    font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+    font-size: 0.85em;
+    user-select: all;
+    overflow-wrap: anywhere;
   }
-}
-#project .release-info .btih code {
-  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
-  font-size: 0.85em;
-  user-select: all;
-  overflow-wrap: anywhere;
-}
-#project .release-info dd.btih {
-  margin: 0;
-  font-size: inherit;
+  & dd.btih {
+    margin: 0;
+    font-size: inherit;
+  }
 }
 
 /* Lily peeks over the rule above the downloads, like the footer one. */
@@ -1882,15 +1673,7 @@ body::before {
 #news article.news li {
   font-size: 1.25rem;
   line-height: 1.55;
-}
-@media (width <= 760px) {
-  #project-synopsis,
-  #project-synopsis p,
-  #project-notes,
-  #project-notes p,
-  #news article.news,
-  #news article.news p,
-  #news article.news li {
+  @media (width <= 760px) {
     font-size: 1.125rem;
   }
 }
@@ -1907,9 +1690,17 @@ body::before {
   & .release-info {
     margin: 0.2rem 0 0;
   }
+  @media (width <= 760px) {
+    grid-template-columns: 1fr;
+  }
 }
 #project .release-head .download-links {
-  flex-direction: column;
+  grid-area: links;
+  display: flex;
+  flex-flow: column wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   gap: 0.7rem;
   margin-top: 0.4rem;
   & a.dl-link {
@@ -1922,11 +1713,6 @@ body::before {
   & a.dl-link img {
     width: 1.5rem;
     height: 1.5rem;
-  }
-}
-@media (width <= 760px) {
-  #project .release-top {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1999,6 +1785,9 @@ body::before {
   gap: 1.5rem 2.75rem;
   align-items: stretch;
   margin-bottom: 0;
+  @media (width <= 760px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 #project .show-side .cover {
   display: block;
@@ -2007,6 +1796,9 @@ body::before {
     width: 100%;
     height: auto;
     border-radius: 3px;
+  }
+  @media (width <= 760px) {
+    max-width: 14rem;
   }
 }
 #project .show-side .release-head {
@@ -2026,15 +1818,7 @@ body::before {
     aspect-ratio: auto;
     object-fit: initial;
   }
-}
-@media (width <= 760px) {
-  #project .show {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  #project .show-side .cover {
-    max-width: 14rem;
-  }
-  #project .project-gallery ul.screenshots {
+  @media (width <= 760px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -2099,12 +1883,15 @@ table.torrents {
   }
   & td.get {
     white-space: nowrap;
+    width: 1%;
+    padding-left: 1rem;
   }
   & td.get a {
     display: inline-block;
     margin-left: 0.35rem;
     line-height: 0;
     opacity: 0.75;
+    vertical-align: middle;
   }
   & td.get a:hover {
     opacity: 1;
@@ -2139,24 +1926,10 @@ table.torrents {
 }
 /* The sprig moves to the seam between Shows and Releases. */
 /* With five labels no seam has room for the sprig. */
-#top-nav .deco-vine {
-  left: 42.2%;
-  display: none;
-  @media (width <= 760px) {
-    left: 40.3%;
-  }
-}
 table.torrents td.name {
   font-family: var(--mono, ui-monospace, monospace);
   font-size: 0.82rem;
   overflow-wrap: anywhere;
-}
-table.torrents td.get {
-  width: 1%;
-  padding-left: 1rem;
-  & a {
-    vertical-align: middle;
-  }
 }
 #project .show-side ul.elsewhere li a + a {
   margin-left: 0.3em;
@@ -2287,6 +2060,9 @@ dialog.lightbox img {
   max-width: calc(100vw - 9rem);
   max-height: calc(100vh - 5rem);
   border-radius: 3px;
+  @media (width <= 760px) {
+    max-width: 100vw;
+  }
 }
 dialog.lightbox button {
   position: absolute;
@@ -2327,9 +2103,6 @@ dialog.lightbox .count {
   opacity: 0.75;
 }
 @media (width <= 760px) {
-  dialog.lightbox img {
-    max-width: 100vw;
-  }
   dialog.lightbox .prev,
   dialog.lightbox .next {
     top: auto;
@@ -2381,21 +2154,14 @@ dialog.lightbox:focus {
 
 /* The home page's main button is cut from the same sandstone as the nav
    slabs (ledge/divider.webp ends around the base slab's face). */
-a.stone-button:hover {
-  filter: brightness(1.06);
-}
 
 /* Lily says it herself: an inked bubble beside her head, its tail at her
    mouth. Positions are in % of her picture. */
 .welcome-art {
   position: relative;
 }
-.welcome .bubble,
-.welcome .bubble::before,
-.welcome .bubble::after {
-  all: unset;
-}
 .welcome .bubble {
+  all: unset;
   position: absolute;
   left: 68%;
   top: -3%;
@@ -2420,17 +2186,6 @@ a.stone-button:hover {
 }
 
 /* The wordmark stands out from the clouds behind it. */
-#sky h1 a {
-  text-shadow:
-    0 0 3px #fff,
-    0 0 3px #fff,
-    0 0 3px #fff,
-    0 0 6px #fff,
-    0 0 6px #fff,
-    0 0 6px #fff,
-    0 0 10px #fff,
-    0 0 10px #fff;
-}
 a.stone-button,
 a.stone-button:hover {
   padding: 0.3rem 1.3rem 0.35rem;
@@ -2445,23 +2200,3 @@ a.stone-button:hover {
 
 /* The footer stays quiet: one small line of plain text, kept at the bottom
    of the window on short pages instead of floating under the content. */
-#page {
-  min-height: 100vh;
-  padding-bottom: 9rem;
-  & > #bottom {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-  }
-}
-#bottom {
-  color: var(--muted);
-  & .footer-name {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: 0.95rem;
-    font-weight: 400;
-    color: var(--muted);
-  }
-}

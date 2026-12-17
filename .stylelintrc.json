@@ -9,8 +9,7 @@
     "declaration-empty-line-before": null,
     "rule-empty-line-before": null,
     "csstools/use-nesting": "always",
-    "no-descending-specificity": null,
-    "no-duplicate-selectors": null
+    "no-descending-specificity": null
   },
   "plugins": [
     "stylelint-use-nesting"
