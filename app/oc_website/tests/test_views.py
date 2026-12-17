@@ -259,7 +259,7 @@ def test_release_links_have_readable_labels(url: str, label: str) -> None:
 def test_missing_page_shows_lost_lily(client: Client) -> None:
     response = client.get("/no-such-page/")
     assert response.status_code == 404
-    assert b"img/lily/lost-404-v7.webp" in response.content
+    assert b"img/lily/lost-404-v8.webp" in response.content
 
 
 @pytest.mark.django_db

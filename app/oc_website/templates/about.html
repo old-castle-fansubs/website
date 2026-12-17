@@ -43,32 +43,9 @@ credited on the page of the show.</p>
 <p>Some shows were taken down at the request of their rights holders; they
 are listed on the <a href='{% url 'takedowns' %}'>takedowns</a> page.</p>
 
-<h2>Friends</h2>
-
-<ul id='friends'>
-  <li>
-    <a href='https://southwindsubs.wordpress.com/'>
-      <img src='{% static 'img/banners/south-wind-subs.png' %}' alt='South Wind Subs'/>
-    </a>
-    <p>Joint releases of Wandering Girl Nell and Lassie.</p>
-  </li>
-  <li>
-    <a href='https://johnnyenglishsubs.wordpress.com/'>
-      <img src='{% static 'img/banners/johnny.png' %}' alt='Johnny English Subs'/>
-    </a>
-    <p>The Blu-ray rips of the Attack No. 1 films and Saint Tail.</p>
-  </li>
-  <li>
-    <a href='https://bad.pink/'>
-      <img src='{% static 'img/banners/bad-pink.png' %}' srcset='{% static 'img/banners/bad-pink@2x.png' %} 2x' width='150' height='50' alt='bad.pink'/>
-    </a>
-    <p>Dash's own site: a blog, projects and other stuff.</p>
-  </li>
-</ul>
-
 <h2>Contact</h2>
 
-<img class='lily-sticker' src='{% static 'img/lily/s-about-mail-v6.webp' %}' width='400' height='426' alt='Lily holding up a sealed letter, a pigeon on her shoulder'/>
+<img class='lily-sticker' src='{% static 'img/lily/s-about-mail-v7.webp' %}' width='396' height='423' alt='Lily holding up a sealed letter, a pigeon on her shoulder'/>
 
 <p>Spotted a typo, know a show that deserves subs, or just want to say hi? Lily's pigeon delivers to <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a>, and every letter gets read.</p>
 
@@ -77,5 +54,15 @@ are listed on the <a href='{% url 'takedowns' %}'>takedowns</a> page.</p>
 <p><img class='our-banner' src='{% static 'img/banners/old-castle.png' %}' srcset='{% static 'img/banners/old-castle@2x.png' %} 2x' width='150' height='50' alt='Old Castle'/></p>
 
 <pre class='banner-html'><code>&lt;a href="https://oldcastle.moe/"&gt;&lt;img src="https://oldcastle.moe{% static 'img/banners/old-castle.png' %}" srcset="https://oldcastle.moe{% static 'img/banners/old-castle@2x.png' %} 2x" width="150" height="50" alt="Old Castle"&gt;&lt;/a&gt;</code></pre>
+
+<h2>Friends</h2>
+
+<p>Fellow fansubbers and kindred spirits who keep old anime alive. Hover a banner to see who's who.</p>
+
+<ul id='friends'>
+  <li><a href='https://southwindsubs.wordpress.com/' title='South Wind Subs: joint releases of Wandering Girl Nell and Lassie'><img src='{% static 'img/banners/south-wind-subs.png' %}' width='150' height='50' alt='South Wind Subs'/></a></li>
+  <li><a href='https://johnnyenglishsubs.wordpress.com/' title='Johnny English Subs: the Blu-ray rips of the Attack No. 1 films and Saint Tail'><img src='{% static 'img/banners/johnny.png' %}' width='150' height='50' alt='Johnny English Subs'/></a></li>
+  <li><a href='https://bad.pink/' title="bad.pink: Dash's own site, with a blog, projects and other stuff"><img src='{% static 'img/banners/bad-pink.png' %}' srcset='{% static 'img/banners/bad-pink@2x.png' %} 2x' width='150' height='50' alt='bad.pink'/></a></li>
+</ul>
 
 {% endblock %}

@@ -1,18 +1,3 @@
-:root {
-  --ink: #16205a;
-  --muted: #474d78;
-  --accent: #2c4fae;
-
-  --background-color: #fff;
-  --input-background-color: #fffdf8;
-  --button-background-color-disabled: #c9c6c0;
-  --button-text-color-disabled: #6d6878;
-  --blockquote-background-color: rgb(44 79 174 / 7%);
-
-  --serif: "EB Garamond", "Garamond", "Georgia", serif;
-  --blackletter: "UnifrakturCook", "Pirata One", serif;
-}
-
 /* Every frame, button and rule below is art from img/stone, cut from the
    generated asset sheets and drawn with border-image (9-slice) or as
    backgrounds: the borders they ride on are transparent, so no CSS-drawn
@@ -212,87 +197,7 @@ a {
   position: relative;
   min-width: 0;
 }
-.sidebar {
-  padding-top: 0;
-  font-size: 0.95rem;
-}
 /* The heading forms the top band of each framed sidebar box. */
-.sidebar section {
-  padding: 0 0.8rem 0.85rem;
-  border: 6px solid transparent;
-  border-radius: 20px;
-  border-image: url("img/stone/frame-medieval.webp") 30% / 52px round;
-  /* Warm cream paper: the texture multiplied over a parchment tone, then
-     lifted with a light cream wash. */
-  background:
-    linear-gradient(#fff9eddd, #fff9eddd) padding-box,
-    #fff5e4 url("img/ui/paper-texture.webp") repeat padding-box;
-  background-size: auto, 512px;
-  background-blend-mode: normal, multiply;
-  & + section {
-    margin-top: 2rem;
-  }
-}
-.sidebar h2 {
-  margin: 0 -0.8rem 0.8rem;
-  padding: 0.5rem 0.8rem 0.45rem;
-  border: 0;
-  border-bottom: 3px double #344365;
-  background: transparent;
-  font-family: var(--serif);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.25;
-  text-align: center;
-  color: var(--ink);
-}
-.sidebar ul {
-  margin: 0;
-  padding: 0 0 0 0.3rem;
-  list-style: none;
-}
-.sidebar li {
-  margin: 0.2rem 0;
-  padding-left: 1.1rem;
-  background: url("img/stone/bullet.webp") no-repeat left 0.45em / auto 0.6rem;
-}
-.sidebar a {
-  text-decoration: none;
-  &:hover,
-  &[aria-current] {
-    text-decoration: underline;
-    color: var(--hovered-link-text-color);
-  }
-}
-.sidebar .friends {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  & h2 {
-    align-self: stretch;
-    margin-bottom: 0;
-  }
-  & a {
-    line-height: 0;
-  }
-  & img {
-    border: 3px solid transparent;
-    border-image: url("img/ui/frame-thumb.webp") 38 / 13px stretch;
-  }
-}
-.sidebar .status dl {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.15rem 0.5rem;
-  margin: 0;
-  padding: 0 0.3rem;
-}
-.sidebar .status dd {
-  margin: 0;
-  font-weight: 700;
-  color: var(--ink);
-}
 .panel-heading {
   flex-wrap: wrap;
   align-items: baseline;
@@ -302,9 +207,6 @@ a {
 }
 #content .panel-heading h1::after {
   display: none;
-}
-.panel-heading p {
-  margin: 0;
 }
 .panel-heading .flag {
   width: 1.3rem;
@@ -332,12 +234,6 @@ a {
 }
 
 /* The colophon repeats the content's divider and the header's lettering. */
-#bottom {
-  & .contact {
-    margin-top: 0.2rem;
-    font-size: 0.9rem;
-  }
-}
 
 /* Section headings below the title carry the same rule, lighter. */
 #project #content > h2::after,
@@ -368,10 +264,6 @@ a {
       translate: 0;
     }
   }
-  #content,
-  .sidebar section {
-    border-image-width: 34px;
-  }
   #top-nav {
     & .bar {
       display: flex;
@@ -383,12 +275,6 @@ a {
   }
   #content {
     --panel-padding: 1.2rem;
-  }
-  .sidebar {
-    padding: 1.75rem 0 0;
-    & section + section {
-      margin-top: 1.4rem;
-    }
   }
   .pagination {
     font-size: 0.9rem;
@@ -434,8 +320,8 @@ hr,
   height: var(--rule-h);
   border: 0;
   background:
-    url("img/stone/divider-diamond.webp") center / auto 100% no-repeat,
-    url("img/stone/divider-line.webp") center / 100% 70% no-repeat;
+    var(--divider-diamond) center / auto 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% var(--line-width) no-repeat;
 }
 
 blockquote {
@@ -485,13 +371,6 @@ figure {
 img.flag {
   width: 1.6rem;
   vertical-align: bottom;
-}
-#about #content h2 {
-  margin-top: 2rem;
-
-  & small {
-    font-weight: normal;
-  }
 }
 #about td.name {
   width: 25%;
@@ -556,15 +435,6 @@ img.flag {
     color: var(--ink);
   }
 }
-#projects .cover {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #f1ecdf;
-  & img {
-    display: block;
-  }
-}
 .project-card-copy {
   padding-top: 0.6rem;
   & p {
@@ -590,17 +460,8 @@ img.flag {
   border-color: var(--accent);
   box-shadow: 0 2px 8px rgb(22 32 90 / 12%);
 }
-#project .tagline {
-  margin: 0 0 1rem;
-  font-size: 1.3rem;
-  line-height: 1.25;
-  color: var(--ink);
-}
 #project #project-synopsis {
   font-size: 1.05rem;
-}
-#project .elsewhere {
-  flex-wrap: wrap;
 }
 #project #project-notes {
   margin-top: 1.25rem;
@@ -658,11 +519,6 @@ img.flag {
   }
   #project .panel-heading p {
     display: none;
-  }
-
-  #project .tagline {
-    font-size: 0.95rem;
-    margin-bottom: 0.4rem;
   }
   #project #project-synopsis {
     font-size: 1rem;
@@ -742,7 +598,7 @@ input:focus {
     padding: 0.75rem 0 0.9rem;
   }
   & > li + li {
-    background: url("img/stone/divider-line.webp") top center / 100% 9px no-repeat;
+    border-top: var(--line-width) solid var(--line);
     padding-top: 1.1rem;
   }
   & header {
@@ -840,13 +696,21 @@ input:focus {
   list-style-type: none;
   margin: 0;
   padding: 0;
-  & li {
-    padding: 0;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-size: inherit;
   & a {
-    display: inline-block;
     margin: 0;
     padding: 0;
+  }
+  & li {
+    padding: 0;
+    margin: 0;
+  }
+  & a,
+  & img {
+    display: block;
   }
 }
 
@@ -857,12 +721,9 @@ input:focus {
 img[loading="lazy"] {
   background: url("/static/img/small_castle.png") no-repeat center;
 }
-
 .pagination {
   margin-top: 2rem;
   text-align: center;
-}
-.pagination {
   white-space: nowrap;
   & .current,
   & a {
@@ -885,9 +746,6 @@ img[loading="lazy"] {
       "left right" auto
       / minmax(0, 1fr) minmax(0, 1fr);
     gap: 0 1.5rem;
-  }
-  .sidebar {
-    padding-top: 2rem;
   }
 }
 #project #project-notes summary {
@@ -920,19 +778,8 @@ img[loading="lazy"] {
   right: -0.35rem;
   bottom: -0.45rem;
 }
-#bottom .contact {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.3rem 1rem;
-}
-
-.sidebar section {
-  border-image-width: 44px;
-}
 @media (width <= 760px) {
-  #content,
-  .sidebar section {
+  #content {
     border-image-width: 34px;
   }
 }
@@ -994,8 +841,15 @@ img[loading="lazy"] {
   & p {
     margin: 0.5rem 0;
   }
+  & img {
+    max-width: 100%;
+    height: auto;
+  }
   & hr {
-    margin-top: 1rem;
+    border: 0;
+    height: 1px;
+    background: rgb(22 32 90 / 25%);
+    margin-top: 1.6rem;
   }
 }
 @media (width <= 760px) {
@@ -1063,19 +917,8 @@ img[loading="lazy"] {
 .catalogue-section > h2 small {
   color: #33425a;
 }
-#bottom {
-  margin: 3rem auto 0;
-  padding: 1rem 1rem 2rem;
-  border-top: 1px solid #8fa6c8;
-  text-align: center;
-  font-size: 0.9rem;
-}
 
 /* Home: Lily welcomes people back. */
-.welcome-copy p {
-  margin: 0 0 0.9rem;
-  line-height: 1.5;
-}
 .welcome .bubble {
   margin-bottom: 1.2rem;
   border: 3px solid var(--ink);
@@ -1097,25 +940,8 @@ img[loading="lazy"] {
   align-items: center;
   gap: 0.8rem 1.4rem;
 }
-a.stone-button {
-  display: inline-block;
-  border: 12px solid transparent;
-  border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px;
-  font-family: var(--serif);
-  font-weight: 600;
-  text-decoration: none;
-  &:hover {
-    border-image-source: url("img/stone/button-active.webp");
-  }
-}
 
 /* Footer: Lily rests her chin on the line. */
-#bottom {
-  padding-top: 1.2rem;
-  & p {
-    margin: 0 0 0.3rem;
-  }
-}
 
 @media (width <= 760px) {
   .welcome .bubble::before,
@@ -1181,18 +1007,6 @@ body {
 .news .date {
   text-align: left;
 }
-.news {
-  & img {
-    max-width: 100%;
-    height: auto;
-  }
-  & hr {
-    border: 0;
-    height: 1px;
-    background: rgb(22 32 90 / 25%);
-    margin-top: 1.6rem;
-  }
-}
 /* Release notes: a plain fold, like the file lists. */
 #project #project-notes {
   border: 0;
@@ -1238,10 +1052,10 @@ body {
 .lost {
   display: flex;
   align-items: center;
-  gap: 2.5rem;
+  gap: 3.5rem;
   margin: 1rem 0 2rem;
   & img {
-    width: 11rem;
+    width: 8.875rem;
     height: auto;
     flex: none;
   }
@@ -1265,7 +1079,7 @@ body {
     text-align: center;
     gap: 1rem;
     & img {
-      width: 7rem;
+      width: 5.625rem;
     }
   }
 }
@@ -1280,15 +1094,21 @@ body {
   color: #2b3558;
 }
 .panel-heading p {
+  margin: 0;
   margin-top: 0.35rem;
 }
 /* Releases: every cover in the same 3:4 box, so titles line up; the
    flags follow the text. */
 #projects .cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1ecdf;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
   & img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -1323,11 +1143,20 @@ details > summary {
 }
 /* Footer: the line and Lily on the content's edges. */
 #bottom {
+  margin: 3rem auto 0;
+  padding: 1rem 1rem 2rem;
+  border-top: 1px solid #8fa6c8;
+  text-align: center;
+  font-size: 0.9rem;
+  padding-top: 1.2rem;
   margin-top: 6rem;
   box-sizing: border-box;
   max-width: 880px;
   padding-inline: 0;
   border-top-color: var(--rule);
+  & p {
+    margin: 0 0 0.3rem;
+  }
 }
 @media (width <= 760px) {
   #page {
@@ -1366,6 +1195,7 @@ details > summary {
 
 /* Round 3 of the critique. */
 #project .elsewhere {
+  flex-wrap: wrap;
   & a {
     display: inline-block;
     padding: 0.3rem 0;
@@ -1425,11 +1255,6 @@ body,
   font-size: 1.1rem;
   font-weight: 600;
 }
-#project .tagline {
-  margin-top: 0.4rem;
-  font-size: 1.3rem;
-  line-height: 1.35;
-}
 .news .date,
 .project-card-copy p,
 .catalogue-section > h2 small,
@@ -1438,14 +1263,25 @@ body,
   font-size: 1rem;
 }
 .welcome-copy p {
+  margin: 0 0 0.9rem;
+  line-height: 1.5;
   font-size: 1.2rem;
 }
 /* The bubble talks like the rest of the page. */
 a.stone-button {
+  display: inline-block;
+  border: 12px solid transparent;
+  border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px;
+  font-family: var(--serif);
+  font-weight: 600;
+  text-decoration: none;
   padding: 0.25rem 1.1rem 0.3rem;
   border-width: 9px;
   border-image-width: 9px 11px;
   font-size: 1.1rem;
+  &:hover {
+    border-image-source: url("img/stone/button-active.webp");
+  }
 }
 @media (width <= 760px) {
   html {
@@ -1464,6 +1300,18 @@ a.stone-button {
    plain page under the nav, so text never sits on the texture. Dark
    follows the system setting: a night sky behind the same art. */
 :root {
+  --ink: #16205a;
+  --muted: #474d78;
+  --accent: #2c4fae;
+
+  --background-color: #fff;
+  --input-background-color: #fffdf8;
+  --button-background-color-disabled: #c9c6c0;
+  --button-text-color-disabled: #6d6878;
+  --blockquote-background-color: rgb(44 79 174 / 7%);
+
+  --serif: "EB Garamond", "Garamond", "Georgia", serif;
+  --blackletter: "UnifrakturCook", "Pirata One", serif;
   color-scheme: light dark;
   --page: #fffcf6;
   --sky: #c9e2fa;
@@ -1475,7 +1323,14 @@ a.stone-button {
   --visited-link-text-color: #4a3590;
   --hovered-link-text-color: #3d6ad6;
   --bubble: #fffdf8;
+  /* The rules' ink: navy on paper, cream at night. Plain lines are
+     borders; only the diamond is drawn. */
+  --line: #16205a;
+  --line-width: 1.5px;
+  --divider-diamond: url("img/stone/divider-diamond.webp");
   @media (prefers-color-scheme: dark) {
+    --line: var(--rule);
+    --divider-diamond: url("img/stone/divider-diamond-night.webp");
     --page: #151827;
     --sky: #2b3a66;
     --text-color: #e4e0d6;
@@ -1611,12 +1466,6 @@ body::before {
 #sky .cloudscape {
   scale: -1 1;
 }
-#sky h1 {
-  left: 36%;
-  @media (width <= 760px) {
-    left: 36%;
-  }
-}
 
 /* Lily in the body: beside a page's title, or floated into its text. */
 .panel-heading.with-lily {
@@ -1629,15 +1478,24 @@ body::before {
   height: auto;
 }
 #about #content h2 {
+  margin-top: 2rem;
   clear: both;
+
+  & small {
+    font-weight: normal;
+  }
 }
 
 /* Header: a bigger, heavier wordmark; the end labels clear the ivy. */
 #sky h1 {
+  left: 36%;
   font-size: clamp(2.1rem, 6cqw, 3.9rem);
   -webkit-text-stroke: 0.025em currentcolor;
   paint-order: stroke fill;
   line-height: 0.95;
+  @media (width <= 760px) {
+    left: 36%;
+  }
   & small {
     font-size: 0.55em;
     -webkit-text-stroke: 0.02em currentcolor;
@@ -1661,9 +1519,6 @@ body::before {
   z-index: 0;
   height: auto;
   pointer-events: none;
-}
-#top-nav .deco-vine {
-  scale: -1 1;
 }
 @media (width <= 760px) {
   #top-nav a {
@@ -1702,14 +1557,6 @@ body::before {
 }
 /* The sprig grows out of the middle seam: its cut stem end (left edge
    once mirrored, 36% down) sits under the divider at the slab's middle. */
-#top-nav .deco-vine {
-  top: 8.5%;
-  width: 5%;
-  @media (width <= 760px) {
-    width: 3.6%;
-    top: 11%;
-  }
-}
 
 /* Seams. Each divider is the original seam between two touching slabs
    (ledge/divider.webp, 31 x 110 art px, with its own transparent notch);
@@ -1742,7 +1589,14 @@ body::before {
   translate: 50% 0;
 }
 #top-nav .deco-vine {
+  scale: -1 1;
+  top: 8.5%;
+  width: 5%;
   z-index: 3;
+  @media (width <= 760px) {
+    width: 3.6%;
+    top: 11%;
+  }
 }
 #top-nav a:hover,
 #top-nav a[aria-current] {
@@ -1826,9 +1680,21 @@ body::before {
     width: 6.5rem;
   }
 }
-.panel-heading.with-lily .lily-recline {
+/* Lily lies on a short plain rule of her own, a little wider than her. */
+.panel-heading.with-lily .lily-perch {
+  flex: none;
   width: min(16rem, 45%);
-  margin-bottom: -0.3rem;
+  & .lily-recline {
+    display: block;
+    width: 100%;
+  }
+  & hr.plain {
+    width: auto;
+    margin: 0 -1.25rem;
+    @media (width <= 760px) {
+      margin: 0 -0.5rem;
+    }
+  }
 }
 
 /* Sticker sheet (one coherent set). */
@@ -1856,10 +1722,13 @@ body::before {
   height: 0.8em;
   vertical-align: baseline;
 }
+
+/* A notch bigger: the owner's screens found 18px small. */
 #project table.files {
   width: 100%;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
+  font-size: 0.98rem;
   & caption {
     text-align: left;
     font-weight: 600;
@@ -1898,11 +1767,6 @@ body::before {
     color: var(--meta, #555);
   }
 }
-
-/* A notch bigger: the owner's screens found 18px small. */
-#project table.files {
-  font-size: 0.98rem;
-}
 @media (width <= 760px) {
   body {
     font-size: 1.125rem;
@@ -1935,28 +1799,22 @@ body::before {
 #project .release-size {
   white-space: nowrap;
 }
-#project .release-head .download-links {
-  grid-area: links;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-#project .release-head .download-links {
-  gap: 0.4rem 1.4rem;
-  & a {
-    font-size: 1.1rem;
-    font-weight: 600;
-  }
-}
 #project .release-info {
   font-size: 0.95rem;
   color: var(--meta, #555);
 }
 #project .release-head .download-links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
   gap: 0.4rem 1.4rem;
+  & a {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
 }
 #project .release-info .btih code {
   font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
@@ -2082,8 +1940,7 @@ body::before {
   margin: 2.2rem 0 1.6rem;
   & span {
     flex: 1;
-    height: 8px;
-    background: url("img/stone/divider-line.webp") center / 100% 100% no-repeat;
+    border-top: var(--line-width) solid var(--line);
   }
   & img {
     width: 3.4rem;
@@ -2164,6 +2021,11 @@ body::before {
 #project .project-gallery ul.screenshots {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.7rem;
+  align-items: start;
+  & img {
+    aspect-ratio: auto;
+    object-fit: initial;
+  }
 }
 @media (width <= 760px) {
   #project .show {
@@ -2207,20 +2069,6 @@ body::before {
 }
 
 /* Pilot: each episode's own torrent, beside its file in the batch list. */
-#project table.files td.single {
-  width: 1%;
-  padding-left: 1.2rem;
-  white-space: nowrap;
-  & a {
-    display: inline-block;
-    margin-left: 0.35rem;
-    line-height: 0;
-    opacity: 0.7;
-  }
-  & a:hover {
-    opacity: 1;
-  }
-}
 
 /* The raw list of every torrent. */
 table.torrents {
@@ -2290,15 +2138,13 @@ table.torrents {
     );
 }
 /* The sprig moves to the seam between Shows and Releases. */
+/* With five labels no seam has room for the sprig. */
 #top-nav .deco-vine {
   left: 42.2%;
+  display: none;
   @media (width <= 760px) {
     left: 40.3%;
   }
-}
-/* With five labels no seam has room for the sprig. */
-#top-nav .deco-vine {
-  display: none;
 }
 table.torrents td.name {
   font-family: var(--mono, ui-monospace, monospace);
@@ -2316,13 +2162,6 @@ table.torrents td.get {
   margin-left: 0.3em;
 }
 /* Thumbnails keep each show's own frame shape: 4:3, or the films' scope. */
-#project .project-gallery ul.screenshots {
-  align-items: start;
-  & img {
-    aspect-ratio: auto;
-    object-fit: initial;
-  }
-}
 
 /* On a show page the batch row is the one to grab. */
 #project table.torrents {
@@ -2366,9 +2205,10 @@ table.torrents td.get {
 }
 /* A plain line, without the sheet divider's diamond. */
 hr.plain {
-  height: 8px;
-  margin: 0 0 1.6rem;
-  background: url("img/stone/divider-line.webp") center / 100% 100% no-repeat;
+  height: 0;
+  margin: 0 0 1.75rem;
+  border-top: var(--line-width) solid var(--line);
+  background: none;
 }
 
 /* Lily stands at the foot of the synopsis column: beside a tall cover
@@ -2384,7 +2224,7 @@ hr.plain {
     display: block;
     width: 8rem;
     height: auto;
-    margin: auto auto -6px;
+    margin: auto auto 0;
     padding-top: 1.5rem;
     position: relative;
     z-index: 1;
@@ -2529,19 +2369,8 @@ dialog.lightbox:focus {
 }
 
 /* Each friend's banner with a line on what we did together. */
-#about #friends {
-  font-size: inherit;
-  & li {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    align-items: center;
-    gap: 1.2rem;
-    margin: 0 0 0.8rem;
-  }
-  & li p {
-    margin: 0;
-  }
-}
+/* Friends' banners sit side by side, as on an old link page; each says
+   who they are in its tooltip. */
 #about pre.banner-html {
   margin: 0 0 1.5rem;
   white-space: pre-wrap;
@@ -2584,6 +2413,10 @@ a.stone-button:hover {
     left: 66%;
     top: -5%;
   }
+}
+/* The bubble is drawn paper, so its ink stays navy in both themes. */
+#content .welcome .bubble {
+  color: #16205a;
 }
 
 /* The wordmark stands out from the clouds behind it. */
