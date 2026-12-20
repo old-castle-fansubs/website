@@ -18,6 +18,7 @@ LANGUAGE_NAMES = {
     "dut": "Dutch",
     "nld": "Dutch",
     "en": "English",
+    "ja": "Japanese",
     "pl": "Polish",
     "ro": "Romanian",
     "it": "Italian",

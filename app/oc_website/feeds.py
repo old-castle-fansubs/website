@@ -50,7 +50,9 @@ def _release_entry(request: HttpRequest, release: ProjectRelease) -> Entry:
     if release.size:
         lines.append(escape(filesizeformat(release.size)))
     if not project.takedown_request:
-        lines.append(" · ".join(f"<a href='{escape(link.url)}'>{escape(link.label)}</a>" for link in release.live_links))
+        lines.append(
+            " · ".join(f"<a href='{escape(link.url)}'>{escape(link.label)}</a>" for link in release.live_links)
+        )
     return Entry(
         title=f"Release: {release.name}",
         link=request.build_absolute_uri(reverse("project", args=[project.slug])),
