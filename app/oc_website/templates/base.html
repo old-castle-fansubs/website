@@ -17,6 +17,7 @@
   <link rel='preload' href='{% static 'fonts/unifrakturcook-700-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
   <link rel='preload' href='{% static 'fonts/newsreader-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
   <link rel='preload' href='{% static 'fonts/bitter-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
+  <link rel='alternate' type='application/atom+xml' title='Old Castle: news and releases' href='{% url 'feed' %}'/>
   <link rel='stylesheet' href='{% static 'fonts/fonts.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'style.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'comments.css' %}?{% deployment_id %}'/>
@@ -56,7 +57,7 @@
 
     <footer id='bottom'>
       <p class='footer-name'>Old Castle anime fansubs</p>
-      <p><a href='{% url 'news' %}'>News</a> · <a href='{% url 'about' %}'>About</a> · <a href='{% url 'takedowns' %}'>Takedowns</a> · <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
+      <p><a href='{% url 'news' %}'>News</a> · <a href='{% url 'about' %}'>About</a> · <a href='{% url 'takedowns' %}'>Takedowns</a> · <a href='{% url 'feed' %}'>RSS</a> · <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
       {% if user.is_staff %}
         <p class='staff'>
           <a href='{% url 'guest_book' %}'>Guest book</a> ·

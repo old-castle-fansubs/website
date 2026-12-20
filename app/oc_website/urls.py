@@ -5,6 +5,7 @@ from django.contrib.staticfiles.urls import staticfiles_urlpatterns
 from django.urls import path
 
 from oc_website import views
+from oc_website.feeds import LatestFeed
 
 urlpatterns = [
     path("admin/", admin.site.urls),
@@ -19,6 +20,7 @@ urlpatterns += [
 urlpatterns += [
     path("news/", views.view_news, name="news"),
     path("news/<int:news_id>/", views.view_news, name="news"),
+    path("feed/", LatestFeed(), name="feed"),
 ]
 
 # about

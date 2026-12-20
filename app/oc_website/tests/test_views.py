@@ -334,3 +334,36 @@ def test_takedowns_lists_each_show(client: Client) -> None:
 @pytest.mark.django_db
 def test_takedowns_without_any(client: Client) -> None:
     assert "Nothing has been taken down so far." in client.get("/takedowns/").content.decode()
+
+
+@pytest.mark.django_db
+def test_feed_mixes_news_and_releases_newest_first(content: dict[str, int]) -> None:
+    news = News.objects.get(pk=content["news"])
+    news.content = "<img src='/uploads/news/lily.webp'/>"
+    news.save()
+    release = ProjectRelease.objects.get()
+    release.release_date = PAST + timedelta(days=1)
+    release.save()
+    News.objects.create(publication_date=datetime(2099, 1, 1, tzinfo=UTC), title="Future", author="dash", content="")
+
+    response = Client().get("/feed/")
+
+    assert response.status_code == 200
+    assert response["Content-Type"].startswith("application/atom+xml")
+    body = response.content.decode()
+    assert body.index("Release: glass-mask-01.mkv") < body.index("<title>Hello</title>")
+    assert "http://testserver/uploads/news/lily.webp" in body
+    assert "http://testserver/project/glass-mask/" in body
+    assert "Future" not in body
+
+
+@pytest.mark.django_db
+def test_feed_leaves_out_hidden_and_linkless_releases(content: dict[str, int]) -> None:
+    project = Project.objects.get()
+    ProjectRelease.objects.create(project=project, release_date=PAST + timedelta(days=2))
+    hidden = ProjectRelease.objects.create(project=project, release_date=PAST + timedelta(days=3), is_visible=False)
+    ProjectReleaseLink.objects.create(release=hidden, url="https://nyaa.si/view/1")
+
+    body = Client().get("/feed/").content.decode()
+
+    assert body.count("<entry>") == 2
