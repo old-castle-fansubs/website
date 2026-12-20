@@ -15,8 +15,8 @@
   <link rel='preload' href='{% static 'style.css' %}?{% deployment_id %}' as='style'/>
   <link rel='preload' href='{% static 'comments.css' %}?{% deployment_id %}' as='style'/>
   <link rel='preload' href='{% static 'fonts/unifrakturcook-700-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
-  <link rel='preload' href='{% static 'fonts/eb-garamond-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
-  <link rel='preload' href='{% static 'fonts/eb-garamond-italic-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='{% static 'fonts/newsreader-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
+  <link rel='preload' href='{% static 'fonts/bitter-latin.woff2' %}' as='font' type='font/woff2' crossorigin/>
   <link rel='stylesheet' href='{% static 'fonts/fonts.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'style.css' %}?{% deployment_id %}'/>
   <link rel='stylesheet' href='{% static 'comments.css' %}?{% deployment_id %}'/>
@@ -30,7 +30,7 @@
         <h1>
           <a href='{% url 'home' %}'>Old Castle <small>anime fansubs</small></a>
         </h1>
-        <img class='cloudscape' src='{% static 'img/stone/header-castle.webp' %}' width='2172' height='724' alt=''/>
+        <img class='cloudscape' src='{% static 'img/stone/header-castle-toei.webp' %}' width='2172' height='724' alt=''/>
       </div>
       <nav id='top-nav' aria-label='Main navigation'>
         <img class='nav-art' src='{% static 'img/stone/ledge/base.webp' %}' width='2172' height='724' alt=''/>
@@ -55,7 +55,7 @@
     </div>
 
     <footer id='bottom'>
-      <p class='footer-name'>Old Castle fansub group</p>
+      <p class='footer-name'>Old Castle anime fansubs</p>
       <p><a href='{% url 'news' %}'>News</a> · <a href='{% url 'about' %}'>About</a> · <a href='{% url 'takedowns' %}'>Takedowns</a> · <a href='mailto:contact@oldcastle.moe'>contact@oldcastle.moe</a></p>
       {% if user.is_staff %}
         <p class='staff'>
@@ -67,5 +67,6 @@
     </footer>
   </div>
   {% endwith %}
+  <script src='{% static 'snow.js' %}?{% deployment_id %}' defer></script>
 </body>
 </html>

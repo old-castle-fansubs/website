@@ -160,7 +160,8 @@ a {
   gap: 0 2rem;
   align-items: start;
   display: block;
-  margin: 0.7rem auto 3rem;
+  /* The paper starts behind the ledge, so it hangs from the nav. */
+  margin: -4.75rem auto 3rem;
   max-width: 880px;
   padding-inline: 1rem;
   @media (width >= 761px) and (width <= 1000px) {
@@ -171,7 +172,7 @@ a {
     gap: 0 1.5rem;
   }
   @media (width <= 760px) {
-    margin-top: 0.6rem;
+    margin-top: -2.5rem;
   }
   @media (width <= 760px) {
     padding-inline: 0;
@@ -186,10 +187,17 @@ a {
   border: 0;
   border-image: none;
   border-radius: 0;
-  background: none;
-  padding: 0;
+  /* A sheet of paper laid over the sky. */
+  background: var(--page) url("img/ui/paper-texture.webp") repeat;
+  background-size: 512px;
+  background-blend-mode: multiply;
+  padding: 3.75rem 2.5rem 2rem;
+  @media (prefers-color-scheme: dark) {
+    background-color: #1d2136;
+  }
   @media (width <= 760px) {
     --panel-padding: 1.2rem;
+    padding: 2.2rem 1rem 1.2rem;
   }
 }
 /* The heading forms the top band of each framed sidebar box. */
@@ -278,7 +286,7 @@ a {
     max-width: 100%;
     height: auto;
     display: block;
-    margin: 1rem 0;
+    margin: 1rem auto;
   }
 }
 
@@ -811,7 +819,9 @@ img[loading="lazy"] {
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 0;
+      /* Newsreader's box has deep descenders: push the capitals down to
+         the middle of the slab. */
+      padding: 0.28em 0 0;
       line-height: 1;
       font-size: clamp(1.1rem, 2.4cqw, 1.45rem);
     }
@@ -882,6 +892,7 @@ body {
   height: auto;
   width: 92%;
   justify-self: center;
+  margin: 2rem 0 2.5rem;
   mask-image: none;
   @media (width <= 760px) {
     width: 11.5rem;
@@ -1030,7 +1041,7 @@ details > summary {
   color: var(--muted);
   & .footer-name {
     margin: 0;
-    font-family: var(--serif);
+    font-family: var(--body);
     font-size: 0.95rem;
     font-weight: 400;
     color: var(--muted);
@@ -1079,22 +1090,24 @@ details > summary {
   margin-top: 3rem;
 }
 
-/* Type pass: a normal 16px base and one serif everywhere (the nav's
-   Garamond); blackletter only in the wordmark. */
+/* Type pass: a 95% base, Bitter for reading, Newsreader for headings, the
+   nav and the bubble; blackletter only in the wordmark. */
 html {
-  font-size: 100%;
+  font-size: 95%;
   line-height: 1.55;
-  @media (width <= 760px) {
-    font-size: 100%;
-  }
 }
 body,
+.project-card-copy,
+#bottom {
+  font-family: var(--body);
+}
+h1,
+h2,
+h3,
 #content .panel-heading h1,
 #content .news h2,
 #content h2,
-#content h3,
-.project-card-copy,
-#bottom {
+#content h3 {
   font-family: var(--serif);
 }
 #content .panel-heading h1,
@@ -1133,7 +1146,7 @@ a.stone-button {
   display: inline-block;
   border: 12px solid transparent;
   border-image: url("img/stone/button.webp") 24 28 fill / 12px 14px;
-  font-family: var(--serif);
+  font-family: var(--body);
   font-weight: 600;
   text-decoration: none;
   padding: 0.25rem 1.1rem 0.3rem;
@@ -1168,11 +1181,12 @@ a.stone-button {
   --button-text-color-disabled: #6d6878;
   --blockquote-background-color: rgb(44 79 174 / 7%);
 
-  --serif: "EB Garamond", "Garamond", "Georgia", serif;
+  --serif: "Newsreader", "Georgia", serif;
+  --body: "Bitter", "Georgia", serif;
   --blackletter: "UnifrakturCook", "Pirata One", serif;
   color-scheme: light dark;
   --page: #fffcf6;
-  --sky: #c9e2fa;
+  --sky: #c1d9f0;
   --text-color: #1d2033;
   --heading: #16205a;
   --meta: #4a4f68;
@@ -1265,39 +1279,18 @@ a.stone-button:visited {
   color: #16205a;
 }
 
-/* Page: soft paper under everything; the sky is a band at the top that
-   fades into it. */
+/* Page: flat poster-paint sky behind everything; the content sits on a
+   sheet of paper laid over it. */
 body {
   overflow-y: scroll;
   margin: 0;
   padding: 0;
   color: var(--text-color);
   position: relative;
-  background: var(--page) url("img/ui/paper-texture.webp") repeat;
-  background-size: 512px;
-  background-blend-mode: multiply;
+  background: var(--sky);
   font-size: 1.25rem;
-  @media (prefers-color-scheme: dark) {
-    background-color: #1d2136;
-  }
   @media (width <= 760px) {
     font-size: 1.125rem;
-  }
-}
-body::before {
-  content: "";
-  display: block;
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  height: 25rem;
-  background: var(--sky) url("img/ui/sky-texture.webp") repeat top / 640px;
-  background-blend-mode: multiply;
-  mask-image: linear-gradient(to bottom, #000 40%, transparent);
-  pointer-events: none;
-  /* The header is shorter on phones, so the sky fades out sooner. */
-  @media (width <= 760px) {
-    height: 14rem;
   }
 }
 /* The header is castles and clouds only; the wordmark sits in the middle
@@ -1637,7 +1630,7 @@ body::before {
 }
 #project table.files td.episode .title {
   display: block;
-  font-family: var(--serif);
+  font-family: var(--body);
   font-size: 1.02rem;
 }
 #project table.files td.episode .name {
@@ -2159,16 +2152,18 @@ dialog.lightbox:focus {
    mouth. Positions are in % of her picture. */
 .welcome-art {
   position: relative;
+  display: block;
+  text-decoration: none;
 }
 .welcome .bubble {
   all: unset;
   position: absolute;
   left: 68%;
-  top: -3%;
+  top: calc(-3% + 1.5rem);
   z-index: 1;
   display: block;
   width: max-content;
-  padding: 0.55em 1.1em 1.25em 1.25em;
+  padding: 0.72em 1.2em 1.08em;
   background: url("img/ui/bubble.svg") center / 100% 100% no-repeat;
   font-family: var(--serif);
   font-size: clamp(1.3rem, 2.8cqw, 1.9rem);
@@ -2177,7 +2172,7 @@ dialog.lightbox:focus {
   white-space: nowrap;
   @media (width <= 760px) {
     left: 66%;
-    top: -5%;
+    top: calc(-5% + 1.5rem);
   }
 }
 /* The bubble is drawn paper, so its ink stays navy in both themes. */
@@ -2200,3 +2195,20 @@ a.stone-button:hover {
 
 /* The footer stays quiet: one small line of plain text, kept at the bottom
    of the window on short pages instead of floating under the content. */
+
+/* Snow (snow.js): flakes fall over everything but never catch clicks. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  & span {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #fff;
+    line-height: 1;
+    will-change: transform;
+  }
+}

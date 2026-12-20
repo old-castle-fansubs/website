@@ -19,7 +19,7 @@
       {% if project.notes %}
         <section id='project-notes'>{{ project.notes|safe }}</section>
       {% endif %}
-      {% if top %}<img class='handover' src='{% static 'img/lily/s-project-handover-v7.webp' %}' width='420' height='446' alt='Lily holding out a VHS tape'/>{% endif %}
+      {% if top %}<img class='handover' src='{% static 'img/lily/handover/'|add:handover.0|add:'-p2.webp' %}' width='272' height='288' alt='{{ handover.1 }}'/>{% endif %}
     </div>
   </div>
 

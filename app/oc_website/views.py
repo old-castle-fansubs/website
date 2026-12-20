@@ -1,4 +1,5 @@
 import functools
+import random
 import re
 from collections.abc import Callable
 from typing import Any
@@ -46,7 +47,9 @@ def staff_only(
 
 
 def view_home(request: HttpRequest) -> HttpResponse:
-    return render(request, "home.html")
+    # Lily's "We're back!" points at the latest published post.
+    latest_news = News.objects.filter(publication_date__lte=timezone.now()).first()
+    return render(request, "home.html", context=dict(latest_news=latest_news))
 
 
 def view_projects(request: HttpRequest) -> HttpResponse:
@@ -88,6 +91,14 @@ def _spread(items: list[Any], limit: int) -> list[Any]:
     return [items[round(k * step)] for k in range(limit)]
 
 
+# Lily hands over the files in one of these poses, picked anew on each visit.
+HANDOVERS = [
+    ("mouth", "Lily carrying a VHS tape in her teeth"),
+    ("peek", "Lily peeking over a VHS tape"),
+    ("salute", "Lily saluting, a VHS tape under her arm"),
+    ("toss", "Lily tossing a VHS tape"),
+]
+
 # Pages that were split up keep their old address.
 PROJECT_REDIRECTS = {"an1m": "an1m1"}
 
@@ -120,6 +131,7 @@ def view_project(request: HttpRequest, slug: str) -> HttpResponse:
             batch_release=batch,
             torrents=_torrents(project, batch),
             languages=[(code, language_name(code)) for code in languages],
+            handover=random.choice(HANDOVERS),
         ),
     )
 
