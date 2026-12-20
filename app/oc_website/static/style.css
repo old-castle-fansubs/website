@@ -856,6 +856,11 @@ html,
 body {
   overflow-x: clip;
 }
+/* Always keep room for the scrollbar, so a page short enough not to
+   scroll sits where the others do. */
+html {
+  scrollbar-gutter: stable;
+}
 @media (width <= 760px) {
   #top-nav {
     height: auto;
@@ -1282,7 +1287,6 @@ a.stone-button:visited {
 /* Page: flat poster-paint sky behind everything; the content sits on a
    sheet of paper laid over it. */
 body {
-  overflow-y: scroll;
   margin: 0;
   padding: 0;
   color: var(--text-color);
