@@ -114,6 +114,19 @@ STATICFILES_DIRS = [
     BASE_DIR / "oc_website" / "static",
 ]
 STATIC_ROOT = DATA_DIR / "static"
+# Outside DEBUG, collectstatic writes every file a second time under a name
+# with its content hash, and {% static %} links to that name, so a changed
+# file gets a new URL past browser and nginx caches.
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {
+        "BACKEND": (
+            "django.contrib.staticfiles.storage.StaticFilesStorage"
+            if DEBUG
+            else "django.contrib.staticfiles.storage.ManifestStaticFilesStorage"
+        ),
+    },
+}
 
 MEDIA_URL = "/uploads/"
 MEDIA_ROOT = DATA_DIR / "uploads"
