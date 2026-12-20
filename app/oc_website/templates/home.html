@@ -5,7 +5,7 @@
 {% block content %}
   <section class='welcome'>
     <a class='welcome-art' href='{% if latest_news %}{% url 'news' latest_news.id %}{% else %}{% url 'news' %}{% endif %}'>
-      <img class='welcome-lily' src='{% static 'img/lily/home-gate-p2v4.webp' %}' width='727' height='1100' alt='Lily opening a castle door and waving hello'/>
+      <img class='welcome-lily' src='{% static 'img/lily/home-gate.webp' %}' width='727' height='1100' alt='Lily opening a castle door and waving hello'/>
       <span class='bubble'>We're back!</span>
     </a>
     <div class='welcome-copy'>
