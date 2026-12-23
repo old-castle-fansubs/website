@@ -72,12 +72,6 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
         if url not in known_urls:
             ProjectReleaseLink.objects.create(release=release, url=url)
 
-    # A show's first release brings its page up; a scheduled one leaves
-    # that to publish_due, when its time comes.
-    if not project.is_visible and release.is_out:
-        project.is_visible = True
-        project.save()
-
     return release, created
 
 

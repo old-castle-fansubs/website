@@ -386,3 +386,24 @@ def test_scheduled_release_stays_hidden_until_its_date(content: dict[str, int], 
     later.release_date = timezone.now() - timedelta(minutes=1)
     later.save()
     assert b"cd" * 20 in client.get("/project/glass-mask/").content
+
+
+@pytest.mark.django_db
+def test_a_show_is_listed_once_its_first_release_is_out(content: dict[str, int], client: Client) -> None:
+    show = Project.objects.create(
+        title="Mako",
+        slug="mako",
+        status="active",
+        synopsis="A mermaid.",
+        big_image="projects/big/mako.jpg",
+        small_image="projects/small/mako.jpg",
+    )
+    first = ProjectRelease.objects.create(project=show, release_date=timezone.now() + timedelta(days=2))
+    ProjectReleaseLink.objects.create(release=first, url="magnet:?xt=urn:btih:" + "cd" * 20)
+
+    assert b"/project/mako/" not in client.get("/projects/").content
+    assert client.get("/project/mako/").status_code == 200  # its own address works all along
+
+    first.release_date = timezone.now() - timedelta(minutes=1)
+    first.save()
+    assert b"/project/mako/" in client.get("/projects/").content

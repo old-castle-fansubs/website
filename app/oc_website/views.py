@@ -53,7 +53,11 @@ def view_home(request: HttpRequest) -> HttpResponse:
 
 
 def view_projects(request: HttpRequest) -> HttpResponse:
-    projects = Project.objects.filter(is_visible=True).order_by("title")
+    # A show is listed once its first release is out; until then only its
+    # own address leads to its page, which can be linked to ahead of time.
+    projects = (
+        Project.objects.filter(is_visible=True, releases__release_date__lte=timezone.now()).distinct().order_by("title")
+    )
     return render(
         request,
         "projects.html",
