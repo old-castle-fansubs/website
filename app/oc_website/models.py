@@ -9,6 +9,7 @@ from django.contrib.contenttypes.models import ContentType
 from django.db import models
 from django.db.models import Count, IntegerField, OuterRef, Subquery, Value
 from django.db.models.functions import Coalesce
+from django.utils import timezone
 
 from oc_website.fields import MagnetURLField
 from oc_website.markdown import render_markdown
@@ -80,7 +81,10 @@ class Project(models.Model):
     @property
     def languages(self) -> list[str]:
         return list(
-            Language.objects.filter(projectreleasefile__release__project=self)
+            Language.objects.filter(
+                projectreleasefile__release__project=self,
+                projectreleasefile__release__release_date__lte=timezone.now(),
+            )
             .distinct()
             .values_list("name", flat=True)
             .order_by("pk")
@@ -118,19 +122,44 @@ class ProjectExternalLink(models.Model):
 DEAD_HOSTS = {"anidex.info", "nyaa.net"}
 
 
+class ReleaseQuerySet(models.QuerySet):
+    def out(self) -> "ReleaseQuerySet":
+        """The releases whose time has come; a later one is scheduled."""
+        return self.filter(release_date__lte=timezone.now())
+
+    def due(self) -> "ReleaseQuerySet":
+        """Out, with a torrent to post, and not on nyaa.si yet."""
+        return self.out().filter(torrent__isnull=False).exclude(links__url__contains="nyaa.si/view/")
+
+
 class ProjectRelease(models.Model):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="releases")
+    # The site shows a release, and publish_due posts it, from this time on.
     release_date = models.DateTimeField()
     is_visible = models.BooleanField(default=True)
+    # The .torrent, kept until publish_due has posted it to the trackers.
+    # It lives in the database rather than uploads, which are public: the
+    # torrent must not get out before its release date.
+    torrent = models.BinaryField(null=True, blank=True, editable=False)
     # Total size of the torrent's payload, in bytes.
     size = models.BigIntegerField(null=True, blank=True)
     # Technical details archivists look for, as read from the files by the
     # scan_releases command: container, video, audio and subtitle tracks.
     media_info = models.JSONField(default=dict, blank=True)
 
+    objects = ReleaseQuerySet.as_manager()
+
     class Meta:
         ordering = ["-release_date"]
         unique_together = ("project_id", "release_date")
+
+    @property
+    def is_out(self) -> bool:
+        return self.release_date <= timezone.now()
+
+    @property
+    def is_on_nyaa(self) -> bool:
+        return self.links.filter(url__contains="nyaa.si/view/").exists()
 
     @property
     def languages(self) -> list[str]:

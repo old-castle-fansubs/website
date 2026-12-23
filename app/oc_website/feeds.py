@@ -80,7 +80,8 @@ class LatestFeed(Feed):
         now = timezone.now()
         news = News.objects.filter(publication_date__lte=now)[:FEED_SIZE]
         releases = (
-            ProjectRelease.objects.filter(project__is_visible=True, is_visible=True, release_date__lte=now)
+            ProjectRelease.objects.out()
+            .filter(project__is_visible=True, is_visible=True)
             # Drafts left in the admin with nothing to download are not releases.
             .filter(links__isnull=False)
             .distinct()

@@ -1,0 +1,9 @@
+[Unit]
+Description=oldcastle.moe: post due releases every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

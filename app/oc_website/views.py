@@ -68,7 +68,8 @@ def view_projects(request: HttpRequest) -> HttpResponse:
 def view_releases(request: HttpRequest) -> HttpResponse:
     """Every torrent we ever put out, singles and batches, newest first."""
     releases = (
-        ProjectRelease.objects.filter(project__is_visible=True)
+        ProjectRelease.objects.out()
+        .filter(project__is_visible=True)
         # Drafts left in the admin with nothing to download are not releases.
         .filter(links__isnull=False)
         .distinct()
@@ -111,7 +112,7 @@ def view_project(request: HttpRequest, slug: str) -> HttpResponse:
     except Project.DoesNotExist as exc:
         raise Http404("Project does not exist") from exc
 
-    releases = list(project.releases.filter(is_visible=True).prefetch_related("files", "links"))
+    releases = list(project.releases.out().filter(is_visible=True).prefetch_related("files", "links"))
     batch = _complete_batch(project, releases)
     shown = [batch] if batch else releases
     languages = project.languages
@@ -144,7 +145,8 @@ def _torrents(project: Project, batch: ProjectRelease | None) -> list[ProjectRel
     file are returned after the batch.
     """
     releases = list(
-        project.releases.filter(links__isnull=False)
+        project.releases.out()
+        .filter(links__isnull=False)
         .distinct()
         .prefetch_related("files", "links")
         .order_by("release_date")

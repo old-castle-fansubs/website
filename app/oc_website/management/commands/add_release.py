@@ -1,4 +1,5 @@
 import argparse
+import base64
 import json
 import re
 import sys
@@ -25,9 +26,12 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
     """Create the release described by data, or add new links to it.
 
     Running it again for the same project and release date adds only the
-    links the release doesn't have yet, so a publish that failed half way
+    links the release doesn't have yet, so an upload that failed half way
     can be retried. A torrent the site already has under another release
     is refused, so nothing is released twice.
+
+    A release dated in the future is scheduled: the site shows it from its
+    date on, and publish_due posts its torrent to the trackers then.
     """
     try:
         project = Project.objects.get(title=data["project"])
@@ -48,6 +52,9 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
         release_date=release_date,
         defaults={"is_visible": True},
     )
+    if data.get("torrent") and release.torrent is None:
+        release.torrent = base64.b64decode(data["torrent"])
+        release.save(update_fields=["torrent"])
 
     if created:
         for file in data["files"]:
@@ -65,7 +72,9 @@ def add_release(data: dict[str, Any]) -> tuple[ProjectRelease, bool]:
         if url not in known_urls:
             ProjectReleaseLink.objects.create(release=release, url=url)
 
-    if not project.is_visible:
+    # A show's first release brings its page up; a scheduled one leaves
+    # that to publish_due, when its time comes.
+    if not project.is_visible and release.is_out:
         project.is_visible = True
         project.save()
 
@@ -79,6 +88,7 @@ class Command(BaseCommand):
       "project": "Ai no Gakkou Cuore Monogatari",
       "release_date": "2026-12-14T18:00:00+01:00",
       "links": ["magnet:?xt=urn:btih:...", "https://nyaa.si/view/..."],
+      "torrent": "<the .torrent, base64; publish_due posts it>",
       "files": [
         {
           "file_name": "[OldCastle] ... - 01 [14061001].mkv",
@@ -92,7 +102,9 @@ class Command(BaseCommand):
 
 The project is looked up by title. Running it again for the same project
 and release date only adds the links the release doesn't have yet, and a
-torrent the site already has under another release is refused.
+torrent the site already has under another release is refused. A release
+dated in the future stays hidden until then; with a torrent, publish_due
+posts it to the trackers at that time.
 
 With --check nothing is saved: it only reports what it would do.
 """

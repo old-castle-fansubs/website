@@ -1,5 +1,6 @@
 from django import forms
 from django.contrib import admin
+from django.db.models import BooleanField, ExpressionWrapper, Q
 from django.db.models.aggregates import Count, Max
 
 from oc_website.models import (
@@ -81,6 +82,7 @@ class ProjectReleaseAdmin(admin.ModelAdmin):
         "is_visible",
         "is_batch",
         "episode_number",
+        "publish_state",
     ]
     list_filter = ["project"]
     actions = [make_visible, make_invisible]
@@ -91,7 +93,8 @@ class ProjectReleaseAdmin(admin.ModelAdmin):
         queryset = queryset.annotate(
             file_count=Count("files"),
             highest_episode_number=Max("files__episode_number"),
-        )
+            has_torrent=ExpressionWrapper(Q(torrent__isnull=False), output_field=BooleanField()),
+        ).defer("torrent")
         return queryset
 
     def project__title(self, obj):
@@ -102,6 +105,15 @@ class ProjectReleaseAdmin(admin.ModelAdmin):
 
     def episode_number(self, obj):
         return obj.highest_episode_number if obj.file_count == 1 else None
+
+    @admin.display(description="publish")
+    def publish_state(self, obj):
+        """Where publish_due is with it; releases from before it are just out."""
+        if not obj.is_out:
+            return "scheduled"
+        if not obj.has_torrent:
+            return "out"
+        return "on nyaa" if obj.is_on_nyaa else "posting to nyaa"
 
 
 class NewsAttachmentInline(admin.StackedInline):

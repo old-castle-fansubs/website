@@ -8,6 +8,7 @@ dependencies = [
     "gunicorn",
     "markdown",
     "python-dotenv",
+    "requests",
 ]
 
 [dependency-groups]
