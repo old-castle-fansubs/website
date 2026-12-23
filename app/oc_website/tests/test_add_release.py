@@ -1,3 +1,4 @@
+import base64
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -126,3 +127,33 @@ def test_add_release_new_torrent_for_the_same_project(project: Project, tmp_path
 
     call_command("add_release", str(path))
     assert ProjectRelease.objects.count() == 2
+
+
+def schedule(path: Path, release_date: str, torrent: bytes | None = None) -> Path:
+    data = json.loads(path.read_text())
+    data["release_date"] = release_date
+    if torrent is not None:
+        data["torrent"] = base64.b64encode(torrent).decode()
+    path.write_text(json.dumps(data))
+    return path
+
+
+@pytest.mark.django_db
+def test_add_release_keeps_the_torrent(project: Project, tmp_path: Path) -> None:
+    path = schedule(write_release(tmp_path, [MAGNET]), "2026-12-14T18:00:00+01:00", b"d8:announce")
+
+    call_command("add_release", str(path))
+
+    assert bytes(ProjectRelease.objects.get().torrent) == b"d8:announce"
+
+
+@pytest.mark.django_db
+def test_add_release_scheduled_leaves_the_show_hidden(project: Project, tmp_path: Path) -> None:
+    path = schedule(write_release(tmp_path, [MAGNET]), "2099-12-25T19:00:00+01:00", b"d8:announce")
+
+    call_command("add_release", str(path))
+
+    release = ProjectRelease.objects.get()
+    assert not release.is_out
+    project.refresh_from_db()
+    assert not project.is_visible

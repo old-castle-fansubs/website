@@ -4,6 +4,7 @@ import pytest
 from django.contrib.auth.models import User
 from django.contrib.contenttypes.models import ContentType
 from django.test import Client
+from django.utils import timezone
 
 from oc_website.models import (
     AniDBEntry,
@@ -367,3 +368,21 @@ def test_feed_leaves_out_hidden_and_linkless_releases(content: dict[str, int]) -
     body = Client().get("/feed/").content.decode()
 
     assert body.count("<entry>") == 2
+
+
+@pytest.mark.django_db
+def test_scheduled_release_stays_hidden_until_its_date(content: dict[str, int], client: Client) -> None:
+    project = Project.objects.get(slug="glass-mask")
+    later = ProjectRelease.objects.create(project=project, release_date=timezone.now() + timedelta(days=2))
+    ProjectReleaseLink.objects.create(release=later, url="magnet:?xt=urn:btih:" + "cd" * 20)
+    ProjectReleaseFile.objects.create(release=later, file_name="glass-mask-02.mkv", file_version=1, episode_number=2)
+
+    for url in ["/project/glass-mask/", "/releases/", "/feed/"]:
+        response = client.get(url)
+        assert response.status_code == 200
+        assert b"ab" * 20 in response.content, url
+        assert b"cd" * 20 not in response.content, url
+
+    later.release_date = timezone.now() - timedelta(minutes=1)
+    later.save()
+    assert b"cd" * 20 in client.get("/project/glass-mask/").content
