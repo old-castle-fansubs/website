@@ -856,11 +856,6 @@ html,
 body {
   overflow-x: clip;
 }
-/* Always keep room for the scrollbar, so a page short enough not to
-   scroll sits where the others do. */
-html {
-  scrollbar-gutter: stable;
-}
 @media (width <= 760px) {
   #top-nav {
     height: auto;
@@ -1100,6 +1095,9 @@ details > summary {
 html {
   font-size: 95%;
   line-height: 1.55;
+  /* Always keep room for the scrollbar, so a page short enough not to
+     scroll sits where the others do. */
+  scrollbar-gutter: stable;
 }
 body,
 .project-card-copy,
