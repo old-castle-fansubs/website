@@ -88,24 +88,12 @@ def test_posts_a_due_release_once(project: Project, post: FakeNyaa) -> None:
 
 
 @pytest.mark.django_db
-def test_brings_up_the_show_page(project: Project, post: FakeNyaa) -> None:
-    make_release(project, -timedelta(minutes=1))
-
-    call_command("publish_due")
-
-    project.refresh_from_db()
-    assert project.is_visible
-
-
-@pytest.mark.django_db
 def test_leaves_a_scheduled_release_alone(project: Project, post: FakeNyaa) -> None:
     make_release(project, timedelta(hours=2))
 
     call_command("publish_due")
 
     assert post.posts == []
-    project.refresh_from_db()
-    assert not project.is_visible
 
 
 @pytest.mark.django_db

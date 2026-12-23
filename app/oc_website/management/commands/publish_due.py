@@ -23,9 +23,8 @@ class Command(BaseCommand):
 
 A release is due once its release date has passed, if it has a torrent
 (add_release stores it) and no nyaa.si link yet. Each one is posted, and
-the link it gets there is added to the release, so it is posted once. Its
-show's page comes up with it, if it was still hidden. A release nyaa.si
-turns away is tried again on the next run, for three days.
+the link it gets there is added to the release, so it is posted once. A
+release nyaa.si turns away is tried again on the next run, for three days.
 
 nebula runs this every minute (oldcastle-publish.timer), as the account in
 NYAA_SI_USER and NYAA_SI_PASS. It exits non-zero if a post failed.
@@ -48,12 +47,6 @@ NYAA_SI_USER and NYAA_SI_PASS. It exits non-zero if a post failed.
             if options["dry_run"]:
                 self.stdout.write(f"due: {name}")
                 continue
-
-            project = release.project
-            if not project.is_visible:
-                project.is_visible = True
-                project.save(update_fields=["is_visible"])
-                self.stdout.write(f"{project}: page is up")
 
             try:
                 url = nyaa.post(name, bytes(release.torrent), is_batch=release.files.count() > 1)
